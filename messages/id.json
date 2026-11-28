@@ -244,7 +244,7 @@
   "toast.created": "Kegiatan dibuat dan tampil di peta beranda.",
   "setup.notice": "Mode contoh: Supabase belum dihubungkan, jadi yang tampil adalah data contoh dan login belum aktif.",
   "home.locFallback": "Lokasimu tidak tersedia, jarak dihitung dari pusat Jakarta.",
-  "auth.checkEmail": "Akun dibuat. Cek email kamu untuk mengonfirmasi, lalu masuk.",
+  "auth.checkEmail": "Akun dibuat. Cek email kamu (juga folder Spam/Promosi) untuk mengonfirmasi, lalu masuk.",
   "err.generic": "Terjadi kesalahan: {msg}",
   "err.needSupabase": "Fitur ini aktif setelah Supabase dihubungkan.",
   "detail.notFound": "Kegiatan tidak ditemukan.",
@@ -524,5 +524,10 @@
   "ef.thrift_repair": "Thrift, repair café, sewa barang",
   "ef.adiwiyata": "Sekolah Adiwiyata",
   "ef.proklim": "Kampung iklim (ProKlim)",
-  "ef.relawan": "Relawan, pecinta alam, pramuka"
+  "ef.relawan": "Relawan, pecinta alam, pramuka",
+  "auth.noEmail": "Belum menerima email?",
+  "auth.resend": "Kirim ulang email konfirmasi",
+  "auth.resent": "Email konfirmasi dikirim ulang ke {email}. Cek juga folder Spam.",
+  "auth.notConfirmed": "Email kamu belum dikonfirmasi. Buka tautan di email konfirmasi, atau kirim ulang di bawah.",
+  "auth.emailTaken": "Email ini sudah terdaftar. Silakan masuk, atau pakai Lupa password bila lupa kata sandi."
 }

@@ -30,6 +30,9 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  // Email yang boleh dikirimi ulang tautan konfirmasi (setelah daftar, atau saat login ditolak karena belum dikonfirmasi).
+  const [resendEmail, setResendEmail] = useState<string | null>(null);
+  const [resendBusy, setResendBusy] = useState(false);
   const target = safeNext(next);
 
   async function google() {
@@ -38,6 +41,20 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
     const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(target)}`;
     const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
     if (error) setError(t('err.generic', { msg: error.message }));
+  }
+
+  async function resend() {
+    if (!supabase || !resendEmail) return;
+    setResendBusy(true);
+    setError(null);
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: resendEmail,
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(target)}` },
+    });
+    setResendBusy(false);
+    if (error) setError(t('err.generic', { msg: error.message }));
+    else setInfo(t('auth.resent', { email: resendEmail }));
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -49,9 +66,15 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
     setBusy(true);
     setError(null);
     setInfo(null);
+    setResendEmail(null);
     try {
       if (isLogin) {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error?.code === 'email_not_confirmed') {
+          setResendEmail(email);
+          setError(t('auth.notConfirmed'));
+          return;
+        }
         if (error) throw error;
         router.replace(target);
         router.refresh();
@@ -66,11 +89,18 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
           },
         });
         if (error) throw error;
+        // Supabase tidak memberi error untuk email yang sudah terdaftar & dikonfirmasi:
+        // ia mengembalikan user tanpa identities dan tidak mengirim email apa pun.
+        if (data.user && data.user.identities?.length === 0) {
+          setError(t('auth.emailTaken'));
+          return;
+        }
         if (data.session) {
           router.replace(target);
           router.refresh();
         } else {
           setInfo(t('auth.checkEmail'));
+          setResendEmail(email);
         }
       }
     } catch (err) {
@@ -139,6 +169,14 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
         )}
         {error && <p className="alert error" role="alert">{error}</p>}
         {info && <p className="alert success" role="status">{info}</p>}
+        {resendEmail && (
+          <p className="muted" style={{ margin: 0, fontSize: '.9rem' }}>
+            {t('auth.noEmail')}{' '}
+            <button type="button" className="linkish" onClick={resend} disabled={resendBusy}>
+              {t('auth.resend')}
+            </button>
+          </p>
+        )}
         <button className="btn" type="submit" disabled={busy}>
           {kind}
         </button>

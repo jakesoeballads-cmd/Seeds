@@ -256,7 +256,7 @@
   "toast.created": "Aktion erstellt und auf der Karte der Startseite sichtbar.",
   "setup.notice": "Beispielmodus: Supabase ist noch nicht verbunden. Es werden Beispieldaten angezeigt, und die Anmeldung ist deaktiviert.",
   "home.locFallback": "Dein Standort ist nicht verfügbar. Entfernungen werden vom Zentrum Jakartas aus berechnet.",
-  "auth.checkEmail": "Konto erstellt. Bestätige es über die E-Mail und melde dich dann an.",
+  "auth.checkEmail": "Konto erstellt. Bestätige es über die E-Mail (auch im Spam-Ordner nachsehen) und melde dich dann an.",
   "err.generic": "Etwas ist schiefgelaufen: {msg}",
   "err.needSupabase": "Diese Funktion ist verfügbar, sobald Supabase verbunden ist.",
   "detail.notFound": "Aktion nicht gefunden.",
@@ -542,5 +542,10 @@
   "ef.thrift_repair": "Secondhand, Repair-Café, Verleih",
   "ef.adiwiyata": "Adiwiyata-Umweltschulen",
   "ef.proklim": "Klimadörfer (ProKlim)",
-  "ef.relawan": "Freiwillige, Naturfreunde, Pfadfinder"
+  "ef.relawan": "Freiwillige, Naturfreunde, Pfadfinder",
+  "auth.noEmail": "Keine E-Mail erhalten?",
+  "auth.resend": "Bestätigungs-E-Mail erneut senden",
+  "auth.resent": "Bestätigungs-E-Mail erneut an {email} gesendet. Sieh auch im Spam-Ordner nach.",
+  "auth.notConfirmed": "Deine E-Mail ist noch nicht bestätigt. Öffne den Link in der Bestätigungs-E-Mail oder sende sie unten erneut.",
+  "auth.emailTaken": "Diese E-Mail ist bereits registriert. Bitte melde dich an oder nutze „Passwort vergessen“."
 }

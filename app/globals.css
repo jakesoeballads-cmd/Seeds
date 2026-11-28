@@ -526,3 +526,15 @@ a.chip:hover { border-color: var(--action); }
   .chips.scroll::-webkit-scrollbar { display: none; }
   .field-groups .chips.scroll { margin-inline: -14px; padding-inline: 14px; }
 }
+
+/* Tombol yang tampil seperti tautan (mis. "Kirim ulang email konfirmasi") */
+button.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--action);
+  text-decoration: underline;
+  cursor: pointer;
+}
+button.linkish:disabled { opacity: .6; cursor: default; }
