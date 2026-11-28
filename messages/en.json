@@ -259,7 +259,7 @@
   "toast.created": "Activity created and shown on the home map.",
   "setup.notice": "Sample mode: Supabase isn’t connected yet, so sample data is shown and login is disabled.",
   "home.locFallback": "Your location isn’t available, so distances are measured from central Jakarta.",
-  "auth.checkEmail": "Account created. Check your email to confirm it, then log in.",
+  "auth.checkEmail": "Account created. Check your email (including Spam/Promotions) to confirm it, then log in.",
   "err.generic": "Something went wrong: {msg}",
   "err.needSupabase": "This feature works once Supabase is connected.",
   "detail.notFound": "Activity not found.",
@@ -545,5 +545,10 @@
   "ef.thrift_repair": "Thrift, repair cafés, rentals",
   "ef.adiwiyata": "Adiwiyata green schools",
   "ef.proklim": "Climate villages (ProKlim)",
-  "ef.relawan": "Volunteers, nature lovers, scouts"
+  "ef.relawan": "Volunteers, nature lovers, scouts",
+  "auth.noEmail": "Didn't get the email?",
+  "auth.resend": "Resend confirmation email",
+  "auth.resent": "Confirmation email resent to {email}. Check your Spam folder too.",
+  "auth.notConfirmed": "Your email isn't confirmed yet. Open the link in the confirmation email, or resend it below.",
+  "auth.emailTaken": "This email is already registered. Please log in, or use Forgot password."
 }
