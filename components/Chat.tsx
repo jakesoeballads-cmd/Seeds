@@ -10,6 +10,8 @@ import { UNREAD_EVENT } from './UnreadBadge';
 export type ChatTarget = { kind: 'direct'; otherId: string } | { kind: 'activity'; activityId: string; participantId: string };
 
 const POLL_MS = 4000;
+/** Sama dengan batas di database (tahap 2). */
+const MAX_LEN = 2000;
 const COLUMNS = 'id, sender_id, body, created_at, read_at';
 
 /** Percakapan dengan gelembung pesan. Enter mengirim, Shift+Enter membuat baris baru. Pesan baru diambil tiap beberapa detik. */
@@ -77,7 +79,13 @@ export function Chat({ me, target, initial, draft = '', canSend = true }: { me: 
         ? await supabase.rpc('send_direct_message', { p_recipient: target.otherId, p_body: body })
         : await supabase.rpc('send_activity_message', { p_activity: target.activityId, p_participant: target.participantId, p_body: body });
     setBusy(false);
-    if (error) return setError(/mengunci/i.test(error.message) ? t('msg.lockedCant') : t('err.generic', { msg: error.message }));
+    if (error) {
+      const msg = error.message;
+      if (/mengunci/i.test(msg)) return setError(t('msg.lockedCant'));
+      if (/hari ini/i.test(msg)) return setError(t('chat.dailyLimit'));
+      if (/terlalu banyak pesan/i.test(msg)) return setError(t('chat.tooFast'));
+      return setError(t('err.generic', { msg }));
+    }
     setText('');
     if (data) setMessages((prev) => [...prev, data as ChatMessage]);
   }
@@ -105,7 +113,7 @@ export function Chat({ me, target, initial, draft = '', canSend = true }: { me: 
               }
             }}
             rows={2}
-            maxLength={2000}
+            maxLength={MAX_LEN}
             placeholder={t('chat.ph')}
             aria-label={t('chat.label')}
           />
@@ -116,7 +124,12 @@ export function Chat({ me, target, initial, draft = '', canSend = true }: { me: 
       ) : (
         <p className="alert info">{t('msg.lockedCant')}</p>
       )}
-      {canSend && <p className="muted chat-hint">{t('chat.enterHint')}</p>}
+      {canSend && (
+        <p className="muted chat-hint">
+          {t('chat.enterHint')}
+          {text.length >= MAX_LEN - 200 && <> · {text.length}/{MAX_LEN}</>}
+        </p>
+      )}
       {error && (
         <p className="alert error" role="alert">
           {error}
