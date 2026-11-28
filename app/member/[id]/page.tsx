@@ -5,10 +5,11 @@ import { ProgressBar, when } from '@/components/ActivityBits';
 import { Avatar } from '@/components/Avatar';
 import { POINTS, VOLUNTEER_BADGES, badgeInfo } from '@/lib/constants';
 import { getI18n } from '@/lib/i18n-server';
-import { getMember } from '@/lib/social';
+import { getMember, isContact } from '@/lib/social';
+import { ContactButton } from '@/components/ContactButton';
 import { getUser } from '@/lib/supabase/server';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { mdiEmailOutline, mdiHandshake, mdiLock, mdiMapMarker, mdiSprout, mdiTree } from '@mdi/js';
+import { mdiAccountPlusOutline, mdiEmailOutline, mdiHandshake, mdiLock, mdiMapMarker, mdiSprout, mdiTree } from '@mdi/js';
 import { Icon } from '@/components/Icon';
 import { SECTOR_ICONS } from '@/components/EntityBits';
 
@@ -33,6 +34,7 @@ export default async function MemberPage({ params }: Props) {
   const { member: m, activities } = res;
 
   const isOwner = !!user && user.id === m.id;
+  const saved = !isOwner && !m.locked && user ? await isContact(supabase, user.id, m.id) : false;
   const name = m.full_name || (supabase ? t('member.title') : t('member.sampleName'));
   const points = m.attended * POINTS;
   const vb = badgeInfo(VOLUNTEER_BADGES, points);
@@ -83,6 +85,13 @@ export default async function MemberPage({ params }: Props) {
               <Link className="btn small" href={user ? dmPath : `/masuk?next=${encodeURIComponent(dmPath)}`}>
                 <Icon path={mdiEmailOutline} /> {t('member.send')}
               </Link>
+              {user ? (
+                <ContactButton me={user.id} other={m.id} saved={saved} />
+              ) : (
+                <Link className="btn small contact-add" href={`/masuk?next=${encodeURIComponent('/member/' + m.id)}`}>
+                  <Icon path={mdiAccountPlusOutline} /> {t('contact.add')}
+                </Link>
+              )}
             </div>
           )}
           {!isOwner && (

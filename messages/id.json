@@ -529,5 +529,14 @@
   "auth.resend": "Kirim ulang email konfirmasi",
   "auth.resent": "Email konfirmasi dikirim ulang ke {email}. Cek juga folder Spam.",
   "auth.notConfirmed": "Email kamu belum dikonfirmasi. Buka tautan di email konfirmasi, atau kirim ulang di bawah.",
-  "auth.emailTaken": "Email ini sudah terdaftar. Silakan masuk, atau pakai Lupa password bila lupa kata sandi."
+  "auth.emailTaken": "Email ini sudah terdaftar. Silakan masuk, atau pakai Lupa password bila lupa kata sandi.",
+  "contact.add": "Tambah ke kontak",
+  "contact.saved": "Di kontak",
+  "contact.removeHint": "Ketuk untuk menghapus dari kontak",
+  "contact.notReady": "Fitur kontak belum aktif. Admin perlu menjalankan SQL tahap 8.",
+  "contact.title": "Kontak",
+  "contact.empty": "Belum ada kontak. Buka profil member lalu ketuk Tambah ke kontak.",
+  "contact.chat": "Kirim pesan ke {name}",
+  "contact.profile": "Profil",
+  "msg.chats": "Percakapan"
 }

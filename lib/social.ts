@@ -170,3 +170,29 @@ export async function searchEntities(
   }
   return { list: ((data ?? []) as EntityResult[]).map((e) => ({ ...e, entity_fields: e.entity_fields ?? [] })), sample: false };
 }
+
+export type Contact = { id: string; name: string; avatar: string | null; memberType: string | null };
+
+/** Apakah `other` ada di kontak user yang sedang masuk. False bila tabel kontak belum ada (tahap 8 belum dijalankan). */
+export async function isContact(supabase: Supa | null, me: string | undefined, other: string): Promise<boolean> {
+  if (!supabase || !me || me === other) return false;
+  const { data, error } = await supabase.from('contacts').select('contact_id').eq('owner_id', me).eq('contact_id', other).maybeSingle();
+  if (error) return false;
+  return !!data;
+}
+
+/** Kontak milik user, urut nama. RLS hanya mengembalikan baris milik user sendiri. */
+export async function getContacts(supabase: Supa, me: string): Promise<Contact[]> {
+  const { data, error } = await supabase.from('contacts').select('contact_id').eq('owner_id', me).limit(500);
+  if (error || !data?.length) return [];
+  const ids = data.map((r: { contact_id: string }) => r.contact_id);
+  const { data: profiles } = await supabase.from('profiles').select('id, full_name, avatar_url, member_type').in('id', ids);
+  return (profiles ?? [])
+    .map((p: { id: string; full_name: string | null; avatar_url: string | null; member_type: string | null }) => ({
+      id: p.id,
+      name: p.full_name ?? '',
+      avatar: p.avatar_url,
+      memberType: p.member_type,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'id'));
+}
