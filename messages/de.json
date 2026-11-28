@@ -547,5 +547,14 @@
   "auth.resend": "Bestätigungs-E-Mail erneut senden",
   "auth.resent": "Bestätigungs-E-Mail erneut an {email} gesendet. Sieh auch im Spam-Ordner nach.",
   "auth.notConfirmed": "Deine E-Mail ist noch nicht bestätigt. Öffne den Link in der Bestätigungs-E-Mail oder sende sie unten erneut.",
-  "auth.emailTaken": "Diese E-Mail ist bereits registriert. Bitte melde dich an oder nutze „Passwort vergessen“."
+  "auth.emailTaken": "Diese E-Mail ist bereits registriert. Bitte melde dich an oder nutze „Passwort vergessen“.",
+  "contact.add": "Zu Kontakten hinzufügen",
+  "contact.saved": "In Kontakten",
+  "contact.removeHint": "Tippen, um aus den Kontakten zu entfernen",
+  "contact.notReady": "Kontakte sind noch nicht aktiv. Ein Admin muss das SQL für Stufe 8 ausführen.",
+  "contact.title": "Kontakte",
+  "contact.empty": "Noch keine Kontakte. Öffne ein Mitgliedsprofil und tippe auf Zu Kontakten hinzufügen.",
+  "contact.chat": "Nachricht an {name}",
+  "contact.profile": "Profil",
+  "msg.chats": "Unterhaltungen"
 }

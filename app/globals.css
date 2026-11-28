@@ -538,3 +538,19 @@ button.linkish {
   cursor: pointer;
 }
 button.linkish:disabled { opacity: .6; cursor: default; }
+
+/* ───────── Tahap 8: kontak ───────── */
+.btn.contact-add, a.btn.contact-add { background: var(--sekunder); color: var(--on-action); }
+.btn.contact-add:hover { background: var(--sekunder); filter: brightness(1.08); }
+.profile-head .row .btn { display: inline-flex; align-items: center; gap: 6px; }
+.contacts-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.contacts-head h2, .inbox-head { margin: 0; font-size: 1rem; color: var(--muted); font-weight: 700; }
+.contacts { list-style: none; margin: 0; padding: 4px 2px 8px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.contacts li { flex: none; scroll-snap-align: start; }
+.contacts a { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px; color: var(--text); text-decoration: none; font-size: .78rem; font-weight: 600; text-align: center; }
+.contacts a span.contact-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contacts .avatar { width: 56px; height: 56px; box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--sekunder); }
+.contacts a:hover .avatar { filter: brightness(1.05); }
+@media (max-width: 720px) {
+  .profile-head .row .btn { min-width: 240px; justify-content: center; }
+}

@@ -550,5 +550,14 @@
   "auth.resend": "Resend confirmation email",
   "auth.resent": "Confirmation email resent to {email}. Check your Spam folder too.",
   "auth.notConfirmed": "Your email isn't confirmed yet. Open the link in the confirmation email, or resend it below.",
-  "auth.emailTaken": "This email is already registered. Please log in, or use Forgot password."
+  "auth.emailTaken": "This email is already registered. Please log in, or use Forgot password.",
+  "contact.add": "Add to contacts",
+  "contact.saved": "In contacts",
+  "contact.removeHint": "Tap to remove from contacts",
+  "contact.notReady": "Contacts aren't enabled yet. An admin needs to run the stage 8 SQL.",
+  "contact.title": "Contacts",
+  "contact.empty": "No contacts yet. Open a member's profile and tap Add to contacts.",
+  "contact.chat": "Message {name}",
+  "contact.profile": "Profile",
+  "msg.chats": "Conversations"
 }

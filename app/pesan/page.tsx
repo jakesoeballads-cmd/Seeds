@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { Avatar } from '@/components/Avatar';
 import { LocalTime } from '@/components/LocalTime';
 import { getI18n } from '@/lib/i18n-server';
-import { getConversations } from '@/lib/social';
+import { getContacts, getConversations, type Contact } from '@/lib/social';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { getUser } from '@/lib/supabase/server';
 import type { Conversation } from '@/lib/types';
@@ -21,9 +21,10 @@ export default async function InboxPage() {
   if (!user || !supabase) redirect('/masuk?next=/pesan');
 
   let list: Conversation[] = [];
+  let contacts: Contact[] = [];
   let failed = false;
   try {
-    list = await getConversations(supabase, user.id);
+    [list, contacts] = await Promise.all([getConversations(supabase, user.id), getContacts(supabase, user.id).catch(() => [])]);
   } catch (err) {
     console.error('[benih] Gagal memuat pesan:', err);
     failed = true;
@@ -33,6 +34,24 @@ export default async function InboxPage() {
     <section className="card narrow stack tight" style={{ maxWidth: 640 }}>
       <h1>{t('msg.title')}</h1>
       {failed && <p className="alert error">{t('msg.loadFail')}</p>}
+      <div className="contacts-head">
+        <h2>{t('contact.title')}</h2>
+      </div>
+      {contacts.length === 0 ? (
+        <p className="muted">{t('contact.empty')}</p>
+      ) : (
+        <ul className="contacts">
+          {contacts.map((c) => (
+            <li key={c.id}>
+              <Link href={`/pesan/${c.id}`} aria-label={t('contact.chat', { name: c.name || t('member.title') })}>
+                <Avatar name={c.name} src={c.avatar} />
+                <span className="contact-name">{c.name || t('member.title')}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <h2 className="inbox-head">{t('msg.chats')}</h2>
       {list.length === 0 ? (
         <p className="muted">{t('msg.empty')}</p>
       ) : (
