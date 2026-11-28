@@ -53,6 +53,8 @@ export type Member = {
   attended: number;
   member_type: string | null;
   avatar_url: string | null;
+  entity_sector: string | null;
+  entity_fields: string[];
 };
 
 export type ChatMessage = { id: string; sender_id: string; body: string; created_at: string; read_at?: string | null };

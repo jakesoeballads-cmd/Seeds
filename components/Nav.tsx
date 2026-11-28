@@ -23,6 +23,7 @@ export async function Nav() {
             <Icon path={mdiHandHeart} className="leaf" /> {t('nav.donate')}
           </Link>
         )}
+        <Link className="navlink" href="/cari">{t('nav.search')}</Link>
         <Link className="navlink" href="/masuk">{t('nav.login')}</Link>
       </nav>
       </>
@@ -35,6 +36,7 @@ export async function Nav() {
     <>
     <BottomNav userId={user.id} unread={unread} />
     <nav className="main-nav">
+      <Link className="navlink" href="/cari">{t('nav.search')}</Link>
       <Link className="navlink" href="/dashboard">{t('nav.dashboard')}</Link>
       <Link className="navlink" href="/buat">{t('nav.create')}</Link>
       <Link className="navlink nav-badge" href="/pesan">

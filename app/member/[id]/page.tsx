@@ -10,6 +10,7 @@ import { getUser } from '@/lib/supabase/server';
 import { PAYMENTS_ENABLED } from '@/lib/features';
 import { mdiEmailOutline, mdiHandshake, mdiLock, mdiMapMarker, mdiSprout, mdiTree } from '@mdi/js';
 import { Icon } from '@/components/Icon';
+import { SECTOR_ICONS } from '@/components/EntityBits';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,6 +55,22 @@ export default async function MemberPage({ params }: Props) {
           {!m.locked && (
             <>
               {m.member_type && <span className="member-type">{t('mt.' + m.member_type)}</span>}
+              {(m.entity_sector || m.entity_fields.length > 0) && (
+                <p className="profile-entity">
+                  {m.entity_sector && (
+                    <Link className="member-type" href={`/cari?sektor=${m.entity_sector}`}>
+                      <Icon path={SECTOR_ICONS[m.entity_sector]} /> {t('es.' + m.entity_sector)}
+                    </Link>
+                  )}
+                  <span className="field-tags">
+                    {m.entity_fields.map((k) => (
+                      <Link key={k} href={`/cari?bidang=${k}`}>
+                        <span>{t('ef.' + k)}</span>
+                      </Link>
+                    ))}
+                  </span>
+                </p>
+              )}
               <p className="muted">
                 {m.city && <><Icon path={mdiMapMarker} /> {m.city} · </>}
                 {m.created_at ? t('member.since', { date: f.date(m.created_at) }) : t('member.sample')}

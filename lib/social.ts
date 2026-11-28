@@ -1,5 +1,6 @@
 import { sampleActivities } from './sample';
 import { createClient } from './supabase/server';
+import type { EntityResult } from './entities';
 import type { Activity, Conversation, Member } from './types';
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -11,7 +12,7 @@ export async function getMember(supabase: Supa | null, id: string): Promise<{ me
   if (!supabase) {
     if (id !== 'sample') return null;
     return {
-      member: { id, full_name: null, created_at: null, locked: false, is_private: false, bio: null, city: 'Jakarta', attended: 3, member_type: 'perorangan', avatar_url: null },
+      member: { id, full_name: null, created_at: null, locked: false, is_private: false, bio: null, city: 'Jakarta', attended: 3, member_type: 'yayasan_ngo', avatar_url: null, entity_sector: 'nirlaba', entity_fields: ['bank_sampah', 'kompos_maggot'] },
       activities: sampleActivities(),
     };
   }
@@ -35,6 +36,8 @@ export async function getMember(supabase: Supa | null, id: string): Promise<{ me
       attended: p.attended_count ?? 0,
       member_type: profile.member_type ?? null,
       avatar_url: profile.avatar_url ?? null,
+      entity_sector: profile.entity_sector ?? null,
+      entity_fields: profile.entity_fields ?? [],
     };
     if (member.locked) return { member, activities: [] };
     const { data } = await supabase
@@ -127,4 +130,43 @@ export async function getUnreadCount(supabase: Supa | null): Promise<number> {
   } catch {
     return 0;
   }
+}
+
+/** Contoh hasil /cari untuk mode tanpa Supabase. */
+const SAMPLE_ENTITIES: EntityResult[] = [
+  { id: 'sample', full_name: 'Bank Sampah Berseri', avatar_url: null, member_type: 'yayasan_ngo', entity_sector: 'nirlaba', entity_fields: ['bank_sampah', 'kompos_maggot'], city: 'Bandung', activity_count: 4 },
+  { id: 'sample', full_name: 'Toko Curah Hijau', avatar_url: null, member_type: 'badan_usaha', entity_sector: 'umkm', entity_fields: ['zero_waste', 'toko_curah'], city: 'Jakarta Selatan', activity_count: 2 },
+  { id: 'sample', full_name: 'DLH Kota Contoh', avatar_url: null, member_type: 'badan_usaha', entity_sector: 'pemerintah', entity_fields: ['tps3r', 'proklim'], city: 'Bogor', activity_count: 6 },
+  { id: 'sample', full_name: 'Persemaian Rimba Lestari', avatar_url: null, member_type: 'badan_usaha', entity_sector: 'badan_usaha', entity_fields: ['persemaian', 'kth_agroforestri'], city: 'Sukabumi', activity_count: 3 },
+  { id: 'sample', full_name: 'Kelompok Mangrove Pesisir', avatar_url: null, member_type: 'yayasan_ngo', entity_sector: 'nirlaba', entity_fields: ['mangrove_terumbu', 'pokmaswas'], city: 'Pekalongan', activity_count: 5 },
+  { id: 'sample', full_name: 'Desa Wisata Kali Bening', avatar_url: null, member_type: 'badan_usaha', entity_sector: 'pemerintah', entity_fields: ['ekowisata', 'koperasi_bumdes', 'sungai_pantai'], city: 'Magelang', activity_count: 1 },
+  { id: 'sample', full_name: '#TanpaSedotan', avatar_url: null, member_type: 'perorangan', entity_sector: 'kampanye', entity_fields: ['zero_waste'], city: 'Surabaya', activity_count: 0 },
+];
+
+/**
+ * Cari penggiat ekologi untuk /cari. null = fungsi cari_entitas belum ada (tahap7 belum dijalankan).
+ * Profil yang dikunci tidak pernah ikut.
+ */
+export async function searchEntities(
+  supabase: Supa | null,
+  { q, sector, field }: { q: string; sector: string | null; field: string | null },
+): Promise<{ list: EntityResult[]; sample: boolean } | null> {
+  if (!supabase) {
+    const needle = q.toLowerCase();
+    const list = SAMPLE_ENTITIES.filter(
+      (e) =>
+        (!sector || e.entity_sector === sector) &&
+        (!field || e.entity_fields.includes(field)) &&
+        (!needle || `${e.full_name} ${e.city}`.toLowerCase().includes(needle)),
+    );
+    return { list, sample: true };
+  }
+  // % dan _ adalah karakter khusus ilike; dibuang agar kata kunci dibaca apa adanya.
+  const clean = q.replace(/[%_\\]/g, ' ').trim();
+  const { data, error } = await supabase.rpc('cari_entitas', { p_q: clean || null, p_sector: sector, p_field: field });
+  if (error) {
+    console.error('[benih] Gagal mencari entitas:', error.message);
+    return null;
+  }
+  return { list: ((data ?? []) as EntityResult[]).map((e) => ({ ...e, entity_fields: e.entity_fields ?? [] })), sample: false };
 }

@@ -26,6 +26,7 @@ export default async function ProfilePage() {
         full_name: profile?.full_name ?? '',
         member_type: profile?.member_type ?? '',
         avatar_url: profile?.avatar_url ?? null,
+        entity: profile && 'entity_fields' in profile ? { sector: profile.entity_sector ?? '', fields: profile.entity_fields ?? [] } : null,
         bio: details?.bio ?? '',
         city: details?.city ?? '',
         is_private: !!details?.is_private,

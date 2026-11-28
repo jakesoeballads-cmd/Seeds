@@ -39,7 +39,7 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
 
   useEffect(locate, [locate]);
 
-  // Tab "Cari" di menu bawah membuka /#cari.
+  // Kartu "Ikuti kegiatan" dan halaman /cari membuka /#cari.
   useEffect(() => {
     const focus = () => {
       if (window.location.hash !== '#cari') return;

@@ -4,12 +4,24 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AVATAR_BUCKET, MAX_PHOTO_INPUT_BYTES, MEMBER_TYPES } from '@/lib/constants';
+import { ENTITY_SECTORS, FIELD_GROUPS, MAX_FIELDS, isField, isSector } from '@/lib/entities';
+import { GROUP_ICONS } from './EntityBits';
+import { Icon } from './Icon';
 import { getBrowserClient } from '@/lib/supabase/client';
 import { Avatar } from './Avatar';
 import { AvatarCropper } from './AvatarCropper';
 import { useI18n } from './I18nProvider';
 
-type Values = { full_name: string; member_type: string; avatar_url: string | null; bio: string; city: string; is_private: boolean };
+type Values = {
+  full_name: string;
+  member_type: string;
+  /** null: kolom kategori entitas belum ada (tahap7 belum dijalankan), bagian ini disembunyikan. */
+  entity: { sector: string; fields: string[] } | null;
+  avatar_url: string | null;
+  bio: string;
+  city: string;
+  is_private: boolean;
+};
 
 /** Path file di bucket avatars dari URL publiknya. */
 const avatarPath = (url: string) => decodeURIComponent(url.split(`/object/public/${AVATAR_BUCKET}/`)[1] ?? '');
@@ -73,7 +85,17 @@ export function ProfileForm({ userId, initial }: { userId: string; initial: Valu
     setBusy(true);
     setMsg(null);
     const [a, b] = await Promise.all([
-      supabase.from('profiles').update({ full_name: fullName, member_type: v('member_type') }).eq('id', userId),
+      supabase
+        .from('profiles')
+        .update({
+          full_name: fullName,
+          member_type: v('member_type'),
+          ...(initial.entity && {
+            entity_sector: isSector(v('entity_sector')) ? v('entity_sector') : null,
+            entity_fields: fd.getAll('entity_fields').filter(isField).slice(0, MAX_FIELDS),
+          }),
+        })
+        .eq('id', userId),
       supabase.from('profile_details').upsert({
         user_id: userId,
         bio: v('bio') || null,
@@ -130,6 +152,7 @@ export function ProfileForm({ userId, initial }: { userId: string; initial: Valu
           <input name="full_name" required minLength={2} maxLength={80} defaultValue={initial.full_name} />
         </label>
         <MemberTypeSelect defaultValue={initial.member_type} />
+        {initial.entity && <EntityPicker initial={initial.entity} />}
         <label>
           {t('profile.city')}
           <input name="city" maxLength={80} defaultValue={initial.city} placeholder={t('profile.cityPh')} />
@@ -181,5 +204,51 @@ export function MemberTypeSelect({ defaultValue = '' }: { defaultValue?: string 
         ))}
       </select>
     </label>
+  );
+}
+
+/** Sektor dan bidang kerja ekologi (opsional), agar member mudah ditemukan di /cari. */
+function EntityPicker({ initial }: { initial: { sector: string; fields: string[] } }) {
+  const { t } = useI18n();
+  const [picked, setPicked] = useState<string[]>(initial.fields);
+  const full = picked.length >= MAX_FIELDS;
+  const toggle = (k: string, on: boolean) => setPicked((p) => (on ? [...p, k] : p.filter((x) => x !== k)));
+  return (
+    <>
+      <label>
+        {t('es.label')}
+        <select name="entity_sector" defaultValue={initial.sector}>
+          <option value="">{t('es.choose')}</option>
+          {ENTITY_SECTORS.map((k) => (
+            <option key={k} value={k}>
+              {t('es.' + k)}
+            </option>
+          ))}
+        </select>
+        <span className="muted" style={{ fontSize: '.85rem' }}>{t('es.help')}</span>
+      </label>
+      <fieldset className="field-picker">
+        <legend>{t('ef.label')}</legend>
+        <span className="muted" style={{ fontSize: '.85rem' }}>
+          {full ? t('ef.max', { n: MAX_FIELDS }) : t('ef.help', { n: MAX_FIELDS })}
+        </span>
+        {FIELD_GROUPS.map((g) => (
+          <div key={g.key}>
+            <h4><Icon path={GROUP_ICONS[g.key]} /> {t('efg.' + g.key)}</h4>
+            <div className="chips">
+              {g.fields.map((k) => {
+                const on = picked.includes(k);
+                return (
+                  <label key={k}>
+                    <input type="checkbox" name="entity_fields" value={k} checked={on} disabled={!on && full} onChange={(e) => toggle(k, e.target.checked)} />
+                    {t('ef.' + k)}
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </fieldset>
+    </>
   );
 }
