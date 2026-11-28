@@ -485,3 +485,44 @@ fieldset.role-options legend { padding: 0; margin-bottom: 4px; }
 .footer-links { display: inline-flex; gap: 12px; margin-left: 12px; }
 .footer-links a { color: inherit; }
 .report-link { font-size: .85rem; color: var(--muted); }
+
+/* ───────────── Halaman Cari penggiat ekologi (/cari) ───────────── */
+a.chip { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; white-space: nowrap; }
+a.chip:hover { border-color: var(--action); }
+.chip[aria-current="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
+.chip.small { padding: 4px 11px; font-size: .85rem; font-weight: 600; }
+.filter-title { font-size: .95rem; margin: 0; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.cari > *, .cari-layout > *, .field-group { min-width: 0; }
+.cari-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+.field-groups { display: grid; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; position: sticky; top: 16px; }
+.field-group h3 { display: flex; align-items: center; gap: 6px; font-size: .92rem; margin: 0 0 8px; color: var(--ink); }
+.field-group h3 svg { color: var(--sekunder); }
+.entity-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.entity-card { display: flex; gap: 12px; align-items: flex-start; height: 100%; box-sizing: border-box; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.entity-card:hover { border-color: var(--action); box-shadow: var(--shadow); }
+.entity-body { display: grid; gap: 6px; min-width: 0; }
+.entity-name { font-size: 1.02rem; overflow-wrap: anywhere; }
+.entity-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: .85rem; }
+.entity-meta .member-type { margin: 0; display: inline-flex; align-items: center; gap: 4px; }
+.entity-meta .muted { display: inline-flex; align-items: center; gap: 3px; }
+.field-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.field-tags span { font-size: .75rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.field-tags span.on { border-color: var(--sekunder); color: var(--sekunder); font-weight: 700; }
+.cari-join h2 { margin: 0; font-size: 1.15rem; }
+.profile-entity { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+.profile-entity a { text-decoration: none; }
+.field-picker { display: grid; gap: 12px; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin: 0; }
+.field-picker legend { font-weight: 600; padding: 0 4px; }
+.field-picker h4 { margin: 0 0 6px; font-size: .88rem; display: flex; align-items: center; gap: 6px; }
+.field-picker .chips label { position: relative; display: inline-flex; flex-direction: row; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: .85rem; cursor: pointer; margin: 0; font-weight: 500; }
+.field-picker .chips label:has(input:checked) { background: var(--action); color: var(--on-action); border-color: var(--action); }
+.field-picker .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.field-picker .chips label:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+.field-picker .chips label:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+@media (max-width: 800px) {
+  .cari-layout { grid-template-columns: minmax(0, 1fr); }
+  .field-groups { position: static; padding: 14px; gap: 10px; }
+  .chips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .chips.scroll::-webkit-scrollbar { display: none; }
+  .field-groups .chips.scroll { margin-inline: -14px; padding-inline: 14px; }
+}

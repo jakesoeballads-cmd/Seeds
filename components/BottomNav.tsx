@@ -21,7 +21,7 @@ export function BottomNav({ userId, unread }: { userId: string | null; unread: n
       <Link href="/" className="home-logo" aria-label={t('bn.home')} {...cur(path === '/')}>
         <Logo height={44} />
       </Link>
-      <Link href="/#cari">
+      <Link href="/cari" {...cur(path === '/cari')}>
         <Icon path={mdiMagnify} />
         <span>{t('bn.search')}</span>
       </Link>
