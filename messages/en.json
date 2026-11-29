@@ -346,6 +346,8 @@
   "msg.askOrg": "Questions about this activity? Send the organiser a direct message.",
   "chat.open": "Open chat",
   "chat.enterHint": "Enter to send, Shift+Enter for a new line.",
+  "chat.tooFast": "Too many messages in a short time. Please wait a moment and try again.",
+  "chat.dailyLimit": "You've reached today's message limit. Please try again tomorrow.",
   "chat.notPaid": "This chat is for paid helpers. Join as a paid helper on the activity page to start negotiating.",
   "chat.back": "Back to the activity",
   "agree.save": "Record agreement",

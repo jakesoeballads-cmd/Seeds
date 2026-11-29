@@ -325,6 +325,8 @@
   "msg.askOrg": "Ada pertanyaan tentang kegiatan ini? Kirim pesan langsung ke penyelenggara.",
   "chat.open": "Buka percakapan",
   "chat.enterHint": "Enter untuk mengirim, Shift+Enter untuk baris baru.",
+  "chat.tooFast": "Terlalu banyak pesan dalam waktu singkat. Tunggu sebentar lalu coba lagi.",
+  "chat.dailyLimit": "Batas pesan hari ini sudah tercapai. Coba lagi besok.",
   "chat.notPaid": "Percakapan ini untuk tenaga berbayar. Daftar sebagai tenaga berbayar di halaman kegiatan untuk mulai bernegosiasi.",
   "chat.back": "Kembali ke kegiatan",
   "agree.save": "Catat kesepakatan",

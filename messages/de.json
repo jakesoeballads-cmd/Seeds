@@ -343,6 +343,8 @@
   "msg.askOrg": "Fragen zu dieser Aktion? Schreib dem Veranstalter direkt.",
   "chat.open": "Chat öffnen",
   "chat.enterHint": "Enter zum Senden, Umschalt+Enter für eine neue Zeile.",
+  "chat.tooFast": "Zu viele Nachrichten in kurzer Zeit. Bitte warte kurz und versuche es erneut.",
+  "chat.dailyLimit": "Das heutige Nachrichtenlimit ist erreicht. Bitte versuche es morgen erneut.",
   "chat.notPaid": "Dieser Chat ist für bezahlte Helfer. Melde dich auf der Aktionsseite als bezahlte Hilfe an, um zu verhandeln.",
   "chat.back": "Zurück zur Aktion",
   "agree.save": "Vereinbarung speichern",
