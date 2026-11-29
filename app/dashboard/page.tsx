@@ -5,12 +5,13 @@ import { when } from '@/components/ActivityBits';
 import { DONOR_BADGES, POINTS, PRICE, VOLUNTEER_BADGES, badgeInfo, type Badge } from '@/lib/constants';
 import type { T } from '@/lib/i18n';
 import { getI18n } from '@/lib/i18n-server';
+import { isAdmin, isDeveloper } from '@/lib/admin';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { getUser } from '@/lib/supabase/server';
 import type { Activity, JoinWithActivity } from '@/lib/types';
 import { getWallet } from '@/lib/wallet';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { mdiHandshake, mdiHeart, mdiSprout, mdiTree } from '@mdi/js';
+import { mdiHandshake, mdiHeart, mdiSprout, mdiTimerOutline, mdiTree } from '@mdi/js';
 import { Icon } from '@/components/Icon';
 
 export const metadata: Metadata = { title: 'Dashboard' };
@@ -43,6 +44,7 @@ export default async function DashboardPage() {
       .limit(5),
   ]);
 
+  const [dev, admin] = await Promise.all([isDeveloper(supabase), isAdmin(supabase)]);
   const joins = (joinsData ?? []) as unknown as JoinWithActivity[];
   const mine = (mineData ?? []) as unknown as Activity[];
   const attended = joins.filter((j) => j.role === 'volunteer' && j.status === 'attended').length;
@@ -66,6 +68,9 @@ export default async function DashboardPage() {
       <div className="row">
         <Link className="btn small ghost" href={`/member/${user.id}`}>{t('profile.viewPublic')}</Link>
         <Link className="btn small ghost" href="/profil">{t('member.edit')}</Link>
+        {(dev || admin) && (
+          <Link className="btn small ghost" href="/jam-kerja"><Icon path={mdiTimerOutline} /> {t('nav.work')}</Link>
+        )}
       </div>
       {!PAYMENTS_ENABLED && balance > 0 && (
         <p className="alert info">

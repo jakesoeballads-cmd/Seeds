@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { mdiHandHeart } from '@mdi/js';
 import { getI18n } from '@/lib/i18n-server';
-import { isAdmin } from '@/lib/admin';
+import { isAdmin, isDeveloper } from '@/lib/admin';
 import { getUnreadCount } from '@/lib/social';
 import { getUser } from '@/lib/supabase/server';
 import { PAYMENTS_ENABLED } from '@/lib/features';
@@ -30,7 +30,7 @@ export async function Nav() {
     );
   }
 
-  const [unread, admin] = await Promise.all([getUnreadCount(supabase), isAdmin(supabase)]);
+  const [unread, admin, dev] = await Promise.all([getUnreadCount(supabase), isAdmin(supabase), isDeveloper(supabase)]);
 
   return (
     <>
@@ -42,6 +42,7 @@ export async function Nav() {
       <Link className="navlink nav-badge" href="/pesan">
         {t('nav.messages')} <UnreadBadge initial={unread} />
       </Link>
+      {(dev || admin) && <Link className="navlink" href="/jam-kerja">{t('nav.work')}</Link>}
       {admin && <Link className="navlink" href="/admin">{t('nav.admin')}</Link>}
       <form action="/keluar" method="post">
         <button className="navlink" type="submit">{t('nav.logout')}</button>

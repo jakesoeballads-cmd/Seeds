@@ -15,6 +15,7 @@ const HINTS: Record<string, string> = {
   processed: 'err.processed',
   editLocked: 'edit.locked',
   editDate: 'edit.dateErr',
+  workFuture: 'work.future',
 };
 
 export function rpcErrorText(t: T, error: { hint?: string | null; message: string }) {

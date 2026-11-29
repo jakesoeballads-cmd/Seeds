@@ -554,3 +554,74 @@ button.linkish:disabled { opacity: .6; cursor: default; }
 @media (max-width: 720px) {
   .profile-head .row .btn { min-width: 240px; justify-content: center; }
 }
+
+/* Jam kerja developer (/jam-kerja) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--action); cursor: pointer; padding: 0; flex: none; }
+.icon-btn:hover { background: var(--soft); }
+.icon-btn:disabled { opacity: .55; cursor: default; }
+.work-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.work-head h1 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.work-head h1 .ico { color: var(--sekunder); }
+.work-week { display: flex; align-items: center; gap: 8px; }
+.work-range { font-weight: 600; min-width: 9ch; text-align: center; }
+.stack > .work-tz { margin-top: -16px; font-size: .88rem; }
+.work-timer { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 16px; align-items: center; }
+.work-clock { display: flex; flex-direction: column; }
+.work-clock-value { font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; line-height: 1.1; color: var(--muted); }
+.work-timer.on .work-clock-value { color: var(--sekunder); }
+.work-timer .btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 24px; font-size: 1rem; }
+.work-timer .btn.stop { background: var(--danger); color: var(--card); }
+.work-timer .alert { grid-column: 1 / -1; }
+.work-days { list-style: none; margin: 0; padding: 0; }
+.work-days > li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.work-days > li:last-child { border-bottom: 0; }
+.work-days > li.today .work-day-name { color: var(--action); }
+.work-day-head { display: grid; grid-template-columns: 11rem 1fr 6.5rem; align-items: center; gap: 12px; }
+.work-day-name { font-weight: 600; }
+.work-day-name .muted { font-weight: 400; font-size: .88rem; }
+.work-bar { height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.work-bar span { display: block; height: 100%; background: var(--sekunder); border-radius: inherit; }
+.work-day-total, .work-dur { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.work-entries { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.work-entries li { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 4px 12px; background: var(--bg); border-radius: var(--radius); padding: 8px 10px; font-size: .92rem; }
+.work-time { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.work-entry-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.work-actions { display: flex; gap: 6px; }
+.work-actions .icon-btn { width: 30px; height: 30px; }
+.work-edit { grid-column: 1 / -1; }
+.work-add summary, .work-team summary { cursor: pointer; }
+.work-add summary { font-weight: 600; color: var(--action); padding: 6px 0; }
+.work-add[open] summary { margin-bottom: 4px; }
+.work-add p { margin: 0 0 10px; font-size: .9rem; }
+.work-form { display: grid; grid-template-columns: 10rem 7rem 7rem 1fr; gap: 10px 12px; align-items: end; }
+.work-form label { font-size: .88rem; }
+.work-form .row, .work-form .alert { grid-column: 1 / -1; }
+.work-form .btn { display: inline-flex; align-items: center; gap: 6px; }
+.work-team-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.work-team-head h2 { margin: 0; }
+.work-team-head .btn { display: inline-flex; align-items: center; gap: 6px; }
+.work-team { list-style: none; margin: 0; padding: 0; }
+.work-team > li { border-bottom: 1px solid var(--border); }
+.work-team summary { display: grid; grid-template-columns: 1fr auto 6.5rem; align-items: center; gap: 12px; padding: 12px 0; list-style: none; }
+.work-team summary::-webkit-details-marker { display: none; }
+.work-team details[open] { padding-bottom: 12px; }
+.work-dev { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 600; }
+.work-mini { display: flex; align-items: flex-end; gap: 3px; height: 26px; }
+.work-mini span { width: 8px; min-height: 2px; background: var(--sekunder); border-radius: 2px; opacity: .85; }
+.work-remove { margin-top: 10px; font-size: .88rem; }
+@media (max-width: 640px) {
+  .work-timer { grid-template-columns: 1fr; }
+  .work-timer .btn { width: 100%; justify-content: center; }
+  .work-clock-value { font-size: 2.6rem; }
+  .work-day-head { grid-template-columns: 1fr auto; }
+  .work-bar { grid-column: 1 / -1; grid-row: 2; }
+  .work-entries li { grid-template-columns: 1fr auto; }
+  .work-entry-note { grid-column: 1 / -1; grid-row: 2; }
+  .work-actions { grid-column: 2; grid-row: 1; }
+  .work-entries li > .work-dur { grid-column: 1; grid-row: 3; text-align: left; font-weight: 600; }
+  .work-form { grid-template-columns: 1fr 1fr; }
+  .work-form label:first-child, .work-form-note { grid-column: 1 / -1; }
+  .work-team summary { grid-template-columns: 1fr auto; }
+  .work-mini { grid-column: 1 / -1; grid-row: 2; }
+}
