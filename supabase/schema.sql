@@ -1,6 +1,10 @@
 -- Skema database Benih (tahap 1: akun, kegiatan, peserta, foto).
 -- Jalankan sekali di Supabase: SQL Editor → New query → tempel seluruh isi file → Run.
 -- Aman dijalankan ulang (memakai "if not exists" / "or replace" / drop policy dulu).
+-- PERHATIAN: di database yang sudah berjalan, JANGAN jalankan ulang file ini. Versi fungsi
+-- participants_guard, activities_guard, handle_new_user, dan kebijakan "daftar diri sendiri" di sini
+-- adalah versi lama: menjalankannya ulang menghapus kunci edit 2 hari (tahap5), merusak pay_participant,
+-- dan membuka lagi pendaftaran tenaga berbayar walau fitur uang mati (tahap6). Urutan file ada di README.
 
 -- ───────────── Profil pengguna ─────────────
 create table if not exists public.profiles (

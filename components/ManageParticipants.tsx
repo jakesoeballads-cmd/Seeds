@@ -24,7 +24,7 @@ export function ManageParticipants({ participants }: { participants: Participant
     setBusyId(p.id);
     const { error } = await supabase.from('participants').update(patch).eq('id', p.id);
     setBusyId(null);
-    setMsg(error ? { ok: false, text: t('err.generic', { msg: error.message }) } : { ok: true, text: okText });
+    setMsg(error ? { ok: false, text: rpcErrorText(t, error) } : { ok: true, text: okText });
     if (!error) router.refresh();
   }
 
