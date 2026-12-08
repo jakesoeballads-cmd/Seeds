@@ -37,11 +37,34 @@ Beli Benih, donasi ke kegiatan, tenaga berbayar, dan tarik saldo **dimatikan** s
 
 Kebijakan Privasi ada di `/privasi` dan Syarat Penggunaan di `/syarat` (teks di `lib/legal.ts`, tiga bahasa).
 
+## Urutan file SQL
+
+Untuk database baru, jalankan semua file ini berurutan (SQL Editor → New query → tempel → Run):
+
+1. `schema.sql`
+2. `tahap2-sosial.sql`
+3. `tahap2-benih.sql`
+4. `tahap3-admin.sql`
+5. `tahap4-profil.sql`
+6. `tahap5-edit-kegiatan.sql`
+7. `tahap6-matikan-uang.sql`
+8. `tahap7-kategori-entitas.sql`
+9. `tahap8-kontak.sql`
+10. `tahap9-pengaman-pesan.sql`
+11. `tahap10-keamanan.sql`
+
+`aktifkan-uang.sql` hanya dipakai saat fitur uang dinyalakan lagi.
+
+**Untuk database yang sudah berjalan, jalankan hanya file baru.** Beberapa file lama berisi versi fungsi
+dan kebijakan yang sudah diganti file sesudahnya. Menjalankan ulang `schema.sql` menghapus kunci edit
+2 hari dan membuka lagi pendaftaran tenaga berbayar. Menjalankan ulang `tahap2-benih.sql` membuka lagi
+donasi, pembayaran, dan penarikan walau fitur uang sedang mati.
+
 ## 1. Siapkan Supabase
 
 1. Buat proyek di [supabase.com](https://supabase.com) (region Singapore paling dekat).
 2. Buka **SQL Editor → New query**, tempel seluruh isi [`supabase/schema.sql`](supabase/schema.sql), lalu **Run**.
-3. Lalu jalankan juga [`supabase/tahap2-sosial.sql`](supabase/tahap2-sosial.sql) (profil member + pesan) dan [`supabase/tahap4-profil.sql`](supabase/tahap4-profil.sql) (jenis member + foto profil) dengan cara yang sama. Aman dijalankan ulang.
+3. Lalu jalankan juga [`supabase/tahap2-sosial.sql`](supabase/tahap2-sosial.sql) (profil member + pesan) dan [`supabase/tahap4-profil.sql`](supabase/tahap4-profil.sql) (jenis member + foto profil) dengan cara yang sama. Untuk database baru, ikuti [Urutan file SQL](#urutan-file-sql).
 4. **Authentication → URL Configuration**:
    - Site URL: `https://domain-benih-anda.com`
    - Redirect URLs: tambahkan `https://domain-benih-anda.com/auth/callback` (dan `http://localhost:3000/auth/callback` untuk lokal)

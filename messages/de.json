@@ -205,6 +205,7 @@
   "edit.title": "Aktion bearbeiten",
   "edit.intro": "Ändere die Details der Aktion. Innerhalb von 2 Tagen vor Beginn kann sie nicht mehr bearbeitet werden.",
   "edit.locked": "Aktionen können innerhalb von 2 Tagen vor Beginn nicht bearbeitet werden.",
+  "err.attendEarly": "Die Teilnahme kann erst nach Beginn der Aktion bestätigt werden.",
   "edit.dateErr": "Der neue Termin muss mindestens 2 Tage in der Zukunft liegen.",
   "edit.until": "Bearbeitbar bis {when}.",
   "edit.removePhoto": "Foto entfernen",

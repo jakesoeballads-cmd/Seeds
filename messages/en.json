@@ -208,6 +208,7 @@
   "edit.title": "Edit activity",
   "edit.intro": "Change the activity details. Activities can no longer be edited within 2 days of their start.",
   "edit.locked": "Activities cannot be edited within 2 days of their start.",
+  "err.attendEarly": "Attendance can only be confirmed once the activity has started.",
   "edit.dateErr": "The new schedule must be at least 2 days from now.",
   "edit.until": "Editable until {when}.",
   "edit.removePhoto": "Remove photo",

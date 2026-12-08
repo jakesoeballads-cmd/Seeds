@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { safeNext } from '@/lib/safe-next';
 import { useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/client';
 import { GOOGLE_LOGIN_ENABLED } from '@/lib/supabase/config';
@@ -17,10 +18,6 @@ const GoogleIcon = () => (
   </svg>
 );
 
-/** Hanya izinkan tujuan internal setelah login. */
-function safeNext(next?: string) {
-  return next && next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard';
-}
 
 export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: string }) {
   const { t } = useI18n();

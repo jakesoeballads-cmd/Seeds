@@ -2,6 +2,9 @@
 -- penarikan, dan pembayaran tenaga berbayar.
 -- Jalankan SETELAH supabase/schema.sql: SQL Editor → New query → tempel seluruh isi file → Run.
 -- Aman dijalankan ulang (memakai "if not exists" / "or replace" / drop policy dulu).
+-- PERHATIAN: bila fitur uang sudah dimatikan (tahap6-matikan-uang.sql), menjalankan ulang file ini
+-- memberi lagi izin donate_benih, request_withdrawal, dan pay_participant ke semua pengguna.
+-- Setelah menjalankannya ulang, jalankan lagi tahap6-matikan-uang.sql. Urutan file ada di README.
 --
 -- Aturan keamanan:
 -- • Saldo TIDAK disimpan di profiles (profil dapat dibaca publik), tapi di tabel wallets
