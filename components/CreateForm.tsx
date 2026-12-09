@@ -19,7 +19,7 @@ function isoDay(offset: number) {
 }
 
 /** Formulir buat kegiatan; dengan `activity` menjadi formulir edit kegiatan itu. */
-export function CreateForm({ userId, defaultOrg, activity }: { userId: string; defaultOrg: string; activity?: Activity }) {
+export function CreateForm({ userId, defaultOrg, activity, admin = false }: { userId: string; defaultOrg: string; activity?: Activity; admin?: boolean }) {
   const { t, f } = useI18n();
   const router = useRouter();
   const [files, setFiles] = useState<File[]>([]);
@@ -106,6 +106,8 @@ export function CreateForm({ userId, defaultOrg, activity }: { userId: string; d
         max_participants: num('max_participants'),
         target_benih: PAYMENTS_ENABLED ? num('target_benih') : (activity?.target_benih ?? null),
         photos: [...kept, ...urls],
+        // Hanya admin yang boleh mengisi (dijaga juga oleh kebijakan database tahap11).
+        ...(admin ? { org_contact: v('org_contact') || null } : {}),
       };
       const { data, error } = await (activity
         ? supabase.from('activities').update(fields).eq('id', activity.id)
@@ -157,6 +159,13 @@ export function CreateForm({ userId, defaultOrg, activity }: { userId: string; d
             ))}
           </select>
         </label>
+        {admin && (
+          <label className="full">
+            {t('f.orgContact')}
+            <input name="org_contact" minLength={3} maxLength={200} defaultValue={activity?.org_contact ?? ''} placeholder={t('f.orgContactPh')} />
+            <span className="muted" style={{ fontSize: '.85rem' }}>{t('f.orgContactHint')}</span>
+          </label>
+        )}
         <label className="full">
           {t('f.desc')}
           <textarea name="description" rows={4} maxLength={4000} defaultValue={activity?.description} />

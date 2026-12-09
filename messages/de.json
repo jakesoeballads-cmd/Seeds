@@ -559,5 +559,11 @@
   "contact.empty": "Noch keine Kontakte. Öffne ein Mitgliedsprofil und tippe auf Zu Kontakten hinzufügen.",
   "contact.chat": "Nachricht an {name}",
   "contact.profile": "Profil",
-  "msg.chats": "Unterhaltungen"
+  "msg.chats": "Unterhaltungen",
+  "f.orgContact": "Kontakt des Veranstalters (nur Admin)",
+  "f.orgContactPh": "WhatsApp, E-Mail oder Anmeldelink",
+  "f.orgContactHint": "Ausfüllen, wenn die Aktion im Namen einer Gemeinschaft ohne Konto eingetragen wird. Besucher melden sich über diesen Kontakt an, nicht über Benih.",
+  "onBehalf.note": "Vom Benih-Team im Namen des Veranstalters eingetragen.",
+  "onBehalf.join": "Die Anmeldung zu dieser Aktion läuft direkt über {org}.",
+  "onBehalf.contact": "Veranstalter kontaktieren"
 }

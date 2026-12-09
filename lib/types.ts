@@ -24,6 +24,8 @@ export type Activity = {
   collected_benih: number;
   participant_count: number;
   photos: string[];
+  /** Terisi = dipasang admin atas nama penyelenggara; pendaftaran lewat kontak ini (tahap11). */
+  org_contact?: string | null;
 };
 
 export type Participant = {

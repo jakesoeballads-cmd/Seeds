@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { CreateForm } from '@/components/CreateForm';
+import { isAdmin } from '@/lib/admin';
 import { getI18n } from '@/lib/i18n-server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { getUser } from '@/lib/supabase/server';
@@ -16,6 +17,9 @@ export default async function CreatePage() {
   const { supabase, user } = await getUser();
   if (!user || !supabase) redirect('/masuk?next=/buat');
 
-  const { data: profile } = await supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle();
-  return <CreateForm userId={user.id} defaultOrg={profile?.full_name ?? ''} />;
+  const [{ data: profile }, admin] = await Promise.all([
+    supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle(),
+    isAdmin(supabase),
+  ]);
+  return <CreateForm userId={user.id} defaultOrg={profile?.full_name ?? ''} admin={admin} />;
 }

@@ -541,5 +541,11 @@
   "contact.empty": "Belum ada kontak. Buka profil member lalu ketuk Tambah ke kontak.",
   "contact.chat": "Kirim pesan ke {name}",
   "contact.profile": "Profil",
-  "msg.chats": "Percakapan"
+  "msg.chats": "Percakapan",
+  "f.orgContact": "Kontak penyelenggara (khusus admin)",
+  "f.orgContactPh": "WhatsApp, email, atau tautan pendaftaran",
+  "f.orgContactHint": "Isi bila kegiatan ini dipasang atas nama komunitas yang belum punya akun. Pengunjung akan mendaftar lewat kontak ini, bukan lewat Benih.",
+  "onBehalf.note": "Dipasang tim Benih atas nama penyelenggara.",
+  "onBehalf.join": "Pendaftaran kegiatan ini langsung ke {org}.",
+  "onBehalf.contact": "Hubungi penyelenggara"
 }
