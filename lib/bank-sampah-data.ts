@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Deposit, Payout, WasteBalance, WasteCustomer, WasteType } from './bank-sampah';
 
 /** Supabase membatasi 1.000 baris per permintaan: ambil per halaman sampai habis (paling banyak 20.000 baris). */
-async function fetchAll<R>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: { code?: string; message: string } | null }>) {
+export async function fetchAll<R>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: { code?: string; message: string } | null }>) {
   const size = 1000;
   const out: R[] = [];
   for (let from = 0; from < 20000; from += size) {
