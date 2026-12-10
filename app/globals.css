@@ -615,6 +615,20 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku thrift, servis & sewa (/servis-sewa) ───────────── */
+.srv-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.srv-board > div { background: var(--soft); border-radius: var(--radius); padding: 10px 12px; }
+.srv-board h3 { margin: 0 0 6px; font-size: .95rem; }
+.srv-board ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.srv-board li { display: grid; background: var(--card); border-radius: 8px; padding: 6px 8px; }
+.eco-badge.srv-diterima { color: var(--muted); }
+.eco-badge.srv-dikerjakan { color: var(--action); }
+.eco-badge.srv-selesai { color: var(--sekunder); }
+.eco-badge.srv-batal { text-decoration: line-through; color: var(--muted); }
+.srv-sell input { width: 120px; padding: 4px 8px; }
+.srv-items input[type="number"] { max-width: 110px; }
+.bank-amount .small-print { display: block; text-align: right; }
+@media (max-width: 640px) { .srv-board { grid-template-columns: 1fr; } }
 /* ───────────── Buku koperasi (/koperasi) ───────────── */
 .kop-loans { list-style: none; margin: 0; padding: 0; }
 .kop-loan { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--border); }
