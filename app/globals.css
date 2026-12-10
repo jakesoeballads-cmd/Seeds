@@ -597,11 +597,31 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .deposit-total strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
 .small-print { font-size: .82rem; }
 .print-only { display: none; }
+/* ───────────── Buku wisata hijau (/wisata-hijau) ───────────── */
+.eco-fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 0; }
+.eco-fieldset legend { font-weight: 700; padding: 0 6px; }
+.eco-share { grid-template-columns: 1fr 160px auto; }
+.eco-quick { gap: 6px; }
+.eco-bookings li.inactive { opacity: .6; }
+.eco-badge { font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 2px 10px; background: var(--soft); color: var(--muted); }
+.eco-badge.st-datang { color: var(--sekunder); }
+.eco-badge.st-batal { color: var(--danger); }
+.eco-filter { gap: 6px; }
+.chip[aria-current="page"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
+.eco-quota th, .eco-quota td { padding: 6px 8px; }
+.eco-quota td.num { font-weight: 700; min-width: 34px; text-align: center; }
+.eco-quota th.num { text-align: center; }
+.eco-quota .q-free { color: var(--sekunder); }
+.eco-quota .q-some { background: var(--soft); }
+.eco-quota .q-full { color: var(--danger); background: var(--soft); }
+.card.inactive { opacity: .7; }
 @media (max-width: 640px) {
   .bank-add { grid-template-columns: 1fr 1fr; }
   .bank-add label:first-child, .bank-add .btn { grid-column: 1 / -1; }
   .deposit-line { grid-template-columns: 1fr 96px auto; }
   .deposit-line label:first-child { grid-column: 1 / -1; }
+  .eco-share { grid-template-columns: 1fr 110px auto; }
+  .eco-share select { grid-column: 1 / -1; }
   .deposit-line .visually-hidden { position: static; width: auto; height: auto; clip: auto; }
   .deposit-line + .deposit-line { border-top: 1px dashed var(--border); padding-top: 10px; }
   .bank-balance { align-items: flex-start; text-align: left; }

@@ -10,8 +10,9 @@ import { getUser } from '@/lib/supabase/server';
 import type { Activity, JoinWithActivity } from '@/lib/types';
 import { getWallet } from '@/lib/wallet';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { mdiChevronRight, mdiHandshake, mdiHeart, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
+import { mdiChevronRight, mdiHandshake, mdiHeart, mdiPineTree, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
 import { WASTE_FIELDS } from '@/lib/bank-sampah';
+import { ECO_FIELDS } from '@/lib/wisata-hijau';
 import { Icon } from '@/components/Icon';
 
 export const metadata: Metadata = { title: 'Dashboard' };
@@ -56,6 +57,7 @@ export default async function DashboardPage() {
   // Kartu Buku bank sampah untuk member yang memilih bidang pengelolaan sampah di profilnya.
   const fields: string[] = (profile && 'entity_fields' in profile && profile.entity_fields) || [];
   const showBank = fields.some((x) => WASTE_FIELDS.includes(x));
+  const showEco = fields.some((x) => ECO_FIELDS.includes(x));
   const name = profile?.full_name?.split(' ')[0] || user.email?.split('@')[0] || '';
 
   return (
@@ -77,6 +79,16 @@ export default async function DashboardPage() {
           <span className="tool-body">
             <strong>{t('bs.title')}</strong>
             <span className="muted">{t('bs.dashCard')}</span>
+          </span>
+          <Icon path={mdiChevronRight} />
+        </Link>
+      )}
+      {showEco && (
+        <Link className="card tool-card" href="/wisata-hijau">
+          <span className="tool-icon"><Icon path={mdiPineTree} /></span>
+          <span className="tool-body">
+            <strong>{t('wh.title')}</strong>
+            <span className="muted">{t('wh.dashCard')}</span>
           </span>
           <Icon path={mdiChevronRight} />
         </Link>
