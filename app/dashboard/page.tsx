@@ -10,8 +10,9 @@ import { getUser } from '@/lib/supabase/server';
 import type { Activity, JoinWithActivity } from '@/lib/types';
 import { getWallet } from '@/lib/wallet';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { mdiChevronRight, mdiHandshake, mdiHeart, mdiPineTree, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
+import { mdiChevronRight, mdiHandshake, mdiHeart, mdiPineTree, mdiStorefrontOutline, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
 import { WASTE_FIELDS } from '@/lib/bank-sampah';
+import { SHOP_FIELDS } from '@/lib/toko-hijau';
 import { ECO_FIELDS } from '@/lib/wisata-hijau';
 import { Icon } from '@/components/Icon';
 
@@ -58,6 +59,7 @@ export default async function DashboardPage() {
   const fields: string[] = (profile && 'entity_fields' in profile && profile.entity_fields) || [];
   const showBank = fields.some((x) => WASTE_FIELDS.includes(x));
   const showEco = fields.some((x) => ECO_FIELDS.includes(x));
+  const showShop = fields.some((x) => SHOP_FIELDS.includes(x));
   const name = profile?.full_name?.split(' ')[0] || user.email?.split('@')[0] || '';
 
   return (
@@ -89,6 +91,16 @@ export default async function DashboardPage() {
           <span className="tool-body">
             <strong>{t('wh.title')}</strong>
             <span className="muted">{t('wh.dashCard')}</span>
+          </span>
+          <Icon path={mdiChevronRight} />
+        </Link>
+      )}
+      {showShop && (
+        <Link className="card tool-card" href="/toko-hijau">
+          <span className="tool-icon"><Icon path={mdiStorefrontOutline} /></span>
+          <span className="tool-body">
+            <strong>{t('th.title')}</strong>
+            <span className="muted">{t('th.dashCard')}</span>
           </span>
           <Icon path={mdiChevronRight} />
         </Link>
