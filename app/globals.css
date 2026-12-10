@@ -484,6 +484,8 @@ fieldset.role-options legend { padding: 0; margin-bottom: 4px; }
 .legal h2 { margin-top: .6rem; }
 .footer-links { display: inline-flex; gap: 12px; margin-left: 12px; }
 .footer-links a { color: inherit; }
+.install-btn { display: block; margin: 0 auto 12px; }
+.install-hint { margin: 0 0 12px; }
 .report-link { font-size: .85rem; color: var(--muted); }
 
 /* ───────────── Halaman Cari penggiat ekologi (/cari) ───────────── */

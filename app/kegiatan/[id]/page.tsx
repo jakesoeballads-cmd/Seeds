@@ -10,6 +10,7 @@ import { ManageParticipants } from '@/components/ManageParticipants';
 import { ShareBox } from '@/components/ShareBox';
 import { isAdmin } from '@/lib/admin';
 import { editDeadline, editLocked } from '@/lib/constants';
+import { contactHref } from '@/lib/contact';
 import { getActivity } from '@/lib/data';
 import { getI18n } from '@/lib/i18n-server';
 import { directionsUrl, embedUrl, openUrl } from '@/lib/maps';
@@ -19,7 +20,7 @@ import { getUser } from '@/lib/supabase/server';
 import type { Participant } from '@/lib/types';
 import { getWallet } from '@/lib/wallet';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { mdiAccountGroup, mdiCalendar, mdiEmailOutline, mdiMapMarker, mdiPencil, mdiSprout } from '@mdi/js';
+import { mdiAccountGroup, mdiCalendar, mdiEmailOutline, mdiPhoneOutline, mdiMapMarker, mdiPencil, mdiSprout } from '@mdi/js';
 import { Icon } from '@/components/Icon';
 
 export const dynamic = 'force-dynamic';
@@ -61,6 +62,9 @@ export default async function ActivityPage({ params }: Props) {
   const full = a.max_participants != null && a.participant_count >= a.max_participants;
   const locked = own && editLocked(a);
   const deadline = editDeadline(a);
+  // Dipasang admin atas nama penyelenggara: pendaftaran lewat kontak penyelenggara, bukan Benih.
+  const contact = a.org_contact ?? null;
+  const contactUrl = contact ? contactHref(contact) : null;
 
   return (
     <div className="program-layout">
@@ -70,11 +74,16 @@ export default async function ActivityPage({ params }: Props) {
           <h1>{a.title}</h1>
           <p>
             {t('by', { name: '' })}
-            <Link className="org-link" href={`/member/${a.owner_id}`}>
-              <strong>{own ? t('me.you') : a.org_name}</strong>
-            </Link>{' '}
+            {contact ? (
+              <strong>{a.org_name}</strong>
+            ) : (
+              <Link className="org-link" href={`/member/${a.owner_id}`}>
+                <strong>{own ? t('me.you') : a.org_name}</strong>
+              </Link>
+            )}{' '}
             <span className="org-type">{t('org.' + a.org_type)}</span>
           </p>
+          {contact && <p className="muted" style={{ margin: 0 }}>{t('onBehalf.note')}</p>}
           <p className="muted">
             <Icon path={mdiCalendar} /> {when(t, f, a, true)}
             <br /><Icon path={mdiMapMarker} /> {a.location_name}
@@ -144,6 +153,17 @@ export default async function ActivityPage({ params }: Props) {
                 </>
               )}
             </>
+          ) : contact ? (
+            <>
+              <p className="muted">{t('onBehalf.join', { org: a.org_name })}</p>
+              {contactUrl ? (
+                <a className="btn" href={contactUrl} target="_blank" rel="noopener noreferrer">
+                  <Icon path={mdiPhoneOutline} /> {t('onBehalf.contact')}
+                </a>
+              ) : (
+                <p><strong>{contact}</strong></p>
+              )}
+            </>
           ) : !user ? (
             <>
               <p className="muted">{t('join.loginPrompt')}</p>
@@ -155,7 +175,7 @@ export default async function ActivityPage({ params }: Props) {
             <JoinBox activityId={a.id} join={myJoin} full={full} />
           )}
         </section>
-        {!own && user && (
+        {!own && user && !contact && (
           <section className="card stack tight">
             <h2>{t('join.msgOrg')}</h2>
             <p className="muted">{t('msg.askOrg')}</p>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { CreateForm } from '@/components/CreateForm';
+import { isAdmin } from '@/lib/admin';
 import { editLocked } from '@/lib/constants';
 import { getActivity } from '@/lib/data';
 import { getI18n } from '@/lib/i18n-server';
@@ -33,5 +34,5 @@ export default async function EditActivityPage({ params }: Props) {
       </section>
     );
   }
-  return <CreateForm userId={user.id} defaultOrg={a.org_name} activity={a} />;
+  return <CreateForm userId={user.id} defaultOrg={a.org_name} activity={a} admin={await isAdmin(supabase)} />;
 }

@@ -1,6 +1,6 @@
 /**
  * Buku bank sampah: modul dashboard untuk bank sampah, TPS3R, dan pengepul.
- * Tabel dan fungsi database ada di supabase/tahap11-bank-sampah.sql.
+ * Tabel dan fungsi database ada di supabase/tahap13-bank-sampah.sql.
  * File ini tanpa import alias agar bisa diuji langsung dengan `npm test`.
  */
 
@@ -44,7 +44,7 @@ export type LedgerRow = {
   balance: number;
 };
 
-/** Tabel belum ada: tahap11 belum dijalankan di Supabase. */
+/** Tabel belum ada: tahap13 belum dijalankan di Supabase. */
 export function isMissingTable(error: { code?: string; message?: string } | null | undefined) {
   if (!error) return false;
   return error.code === '42P01' || error.code === 'PGRST205' || error.code === 'PGRST202' || /waste_|schema cache/i.test(error.message ?? '');

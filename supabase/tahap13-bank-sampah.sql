@@ -1,4 +1,4 @@
--- Benih tahap 11: Buku bank sampah (modul dashboard untuk bank sampah, TPS3R, dan pengepul).
+-- Benih tahap 13: Buku bank sampah (modul dashboard untuk bank sampah, TPS3R, dan pengepul).
 -- Setiap member bisa mengelola buku bank sampahnya sendiri: jenis sampah dan harga beli,
 -- daftar nasabah, setoran sampah, penarikan tabungan, dan laporan bulanan.
 -- Semua data hanya bisa dibaca dan diubah oleh pemiliknya. Tidak ada uang yang lewat Benih:

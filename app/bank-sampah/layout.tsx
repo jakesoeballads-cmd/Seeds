@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('bs.title') };
 }
 
-/** Kerangka semua halaman Buku bank sampah: wajib login, judul, tab, dan cek tahap11. */
+/** Kerangka semua halaman Buku bank sampah: wajib login, judul, tab, dan cek tahap13. */
 export default async function BankLayout({ children }: { children: React.ReactNode }) {
   const { t } = await getI18n();
   if (!isSupabaseConfigured) return <p className="alert info narrow">{t('err.needSupabase')}</p>;
