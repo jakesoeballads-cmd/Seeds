@@ -565,5 +565,7 @@
   "f.orgContactHint": "Ausfüllen, wenn die Aktion im Namen einer Gemeinschaft ohne Konto eingetragen wird. Besucher melden sich über diesen Kontakt an, nicht über Benih.",
   "onBehalf.note": "Vom Benih-Team im Namen des Veranstalters eingetragen.",
   "onBehalf.join": "Die Anmeldung zu dieser Aktion läuft direkt über {org}.",
-  "onBehalf.contact": "Veranstalter kontaktieren"
+  "onBehalf.contact": "Veranstalter kontaktieren",
+  "pwa.install": "Benih-App installieren",
+  "pwa.iosHint": "Benih auf dem iPhone installieren: Teilen antippen, dann „Zum Home-Bildschirm“."
 }
