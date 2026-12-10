@@ -615,6 +615,25 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku komunitas relawan (/relawan) ───────────── */
+.rv-attendance { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.rv-attendance > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; }
+.rv-attendance > div.on { background: var(--soft); border-color: var(--sekunder); }
+.rv-attendance label.check { align-items: center; gap: 6px; }
+.rv-attendance input[type="number"] { width: 76px; padding: 4px 6px; }
+.rv-direction { gap: 6px; }
+.rv-top { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.rv-top li > span:first-child { font-weight: 600; margin-right: 8px; }
+.rv-cert { text-align: center; padding: 40px 28px; border: 3px double var(--sekunder); display: grid; gap: 6px; justify-items: center; }
+.rv-cert h2 { font-size: 2rem; margin: 0 0 8px; }
+.rv-cert p { margin: 0; }
+.rv-cert-kicker { text-transform: uppercase; letter-spacing: .2em; color: var(--muted); font-size: .85rem; }
+.rv-cert-name { font-size: 1.6rem; font-weight: 700; border-bottom: 1px solid var(--border); padding: 4px 24px; margin: 4px 0 8px !important; }
+.rv-cert-hours { font-size: 2.2rem; font-weight: 700; color: var(--primer); }
+.rv-cert-table { max-width: 520px; margin: 12px auto; text-align: left; font-size: .9rem; }
+.rv-cert-sign { width: 100%; max-width: 520px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 24px; font-size: .9rem; }
+.rv-cert-line { border-top: 1px solid var(--text); padding-top: 4px; min-width: 180px; }
+@media print { .rv-cert { border: 3px double #444; } }
 /* ───────────── Buku kampung iklim (/proklim) ───────────── */
 .pk-cover { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .pk-cover h3 { margin: 0 0 6px; font-size: 1rem; }

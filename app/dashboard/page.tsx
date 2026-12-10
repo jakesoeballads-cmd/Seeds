@@ -10,11 +10,12 @@ import { getUser } from '@/lib/supabase/server';
 import type { Activity, JoinWithActivity } from '@/lib/types';
 import { getWallet } from '@/lib/wallet';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { mdiChevronRight, mdiHandshake, mdiHeart, mdiPineTree, mdiSchoolOutline, mdiStorefrontOutline, mdiWeatherPartlyRainy, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
+import { mdiChevronRight, mdiHandHeartOutline, mdiHandshake, mdiHeart, mdiPineTree, mdiSchoolOutline, mdiStorefrontOutline, mdiWeatherPartlyRainy, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
 import { WASTE_FIELDS } from '@/lib/bank-sampah';
 import { SHOP_FIELDS } from '@/lib/toko-hijau';
 import { ADW_FIELDS } from '@/lib/adiwiyata';
 import { PK_FIELDS } from '@/lib/proklim';
+import { RV_FIELDS } from '@/lib/relawan';
 import { ECO_FIELDS } from '@/lib/wisata-hijau';
 import { Icon } from '@/components/Icon';
 
@@ -64,6 +65,7 @@ export default async function DashboardPage() {
   const showShop = fields.some((x) => SHOP_FIELDS.includes(x));
   const showAdw = fields.some((x) => ADW_FIELDS.includes(x));
   const showPk = fields.some((x) => PK_FIELDS.includes(x));
+  const showRv = fields.some((x) => RV_FIELDS.includes(x));
   const name = profile?.full_name?.split(' ')[0] || user.email?.split('@')[0] || '';
 
   return (
@@ -125,6 +127,16 @@ export default async function DashboardPage() {
           <span className="tool-body">
             <strong>{t('pk.title')}</strong>
             <span className="muted">{t('pk.dashCard')}</span>
+          </span>
+          <Icon path={mdiChevronRight} />
+        </Link>
+      )}
+      {showRv && (
+        <Link className="card tool-card" href="/relawan">
+          <span className="tool-icon"><Icon path={mdiHandHeartOutline} /></span>
+          <span className="tool-body">
+            <strong>{t('rv.title')}</strong>
+            <span className="muted">{t('rv.dashCard')}</span>
           </span>
           <Icon path={mdiChevronRight} />
         </Link>
