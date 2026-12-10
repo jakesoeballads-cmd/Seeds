@@ -6,6 +6,7 @@ import { LangSelect } from '@/components/LangSelect';
 import { Nav } from '@/components/Nav';
 import { Logo } from '@/components/Logo';
 import { TiltCards } from '@/components/TiltCards';
+import { InstallApp } from '@/components/InstallApp';
 import { getI18n } from '@/lib/i18n-server';
 import { isSupabaseConfigured, supabaseConfigInvalid } from '@/lib/supabase/config';
 
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   manifest: '/site.webmanifest',
+  appleWebApp: { capable: true, title: 'Benih', statusBarStyle: 'default' },
   openGraph: { images: [{ url: '/og-image.png', width: 1200, height: 630 }] },
 };
 
@@ -58,6 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main className="container">{children}</main>
           <TiltCards />
           <footer className="footer">
+            <InstallApp />
             © {new Date().getFullYear()} PT Daya Reforestasi Indonesia
             <span className="footer-links">
               <Link href="/privasi">{t('legal.privacy')}</Link>

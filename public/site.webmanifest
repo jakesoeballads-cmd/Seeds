@@ -1,6 +1,9 @@
 {
+  "id": "/",
   "name": "Benih",
   "short_name": "Benih",
+  "description": "Tempat para environmentalist berkontribusi dan saling mendukung untuk pelestarian lingkungan.",
+  "lang": "id",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -22,5 +25,6 @@
   "theme_color": "#1b4965",
   "background_color": "#ffffff",
   "display": "standalone",
-  "start_url": "/"
+  "start_url": "/",
+  "scope": "/"
 }
