@@ -556,3 +556,58 @@ button.linkish:disabled { opacity: .6; cursor: default; }
 @media (max-width: 720px) {
   .profile-head .row .btn { min-width: 240px; justify-content: center; }
 }
+
+/* ───────────── Buku bank sampah (/bank-sampah) ───────────── */
+.tool-card { display: flex; align-items: center; gap: 14px; padding: 16px 20px; text-decoration: none; color: var(--text); border-left: 4px solid var(--sekunder); }
+.tool-card:hover { background: var(--soft); }
+.tool-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--sekunder); flex: none; }
+.tool-icon .ico { width: 26px; height: 26px; }
+.tool-body { display: flex; flex-direction: column; flex: 1; }
+.bank-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bank-head h1 { display: flex; align-items: center; gap: 10px; margin: 0; }
+.bank-head h1 .ico { color: var(--sekunder); }
+.bank-tabs { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+.bank-tabs a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; white-space: nowrap; text-decoration: none; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.bank-tabs a[aria-current="page"] { color: var(--action); border-bottom-color: var(--sekunder); }
+.bank .stack, .bank > * { margin: 0; }
+.bank-sub { margin: 0; font-size: 1.1rem; }
+.bank .stat-value .ico { color: var(--sekunder); }
+.bank-summary { cursor: pointer; font-weight: 700; color: var(--action); }
+details[open] > .bank-summary { margin-bottom: 14px; }
+.bank-add { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 12px; align-items: end; }
+.bank-table input, .bank-table select { padding: 6px 8px; min-width: 80px; }
+.bank-table .num { text-align: right; white-space: nowrap; }
+.bank-table tr.inactive td { opacity: .6; }
+.bank-table tfoot th { border-bottom: 0; }
+.nowrap { flex-wrap: nowrap; }
+.bank-steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.bank-steps li.done { text-decoration: line-through; color: var(--muted); }
+.bank-steps li.done a { color: var(--muted); }
+.bank-entries .bank-amount { display: flex; flex-direction: column; align-items: flex-end; text-align: right; white-space: nowrap; }
+.bank-entries .plus { color: var(--sekunder); }
+.bank-entries .minus { color: var(--danger); }
+.bank-passbook { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.bank-passbook h2 { margin: 2px 0 4px; }
+.bank-passbook p { margin: 4px 0 0; }
+.bank-balance { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+.deposit-lines { display: grid; gap: 10px; }
+.deposit-line { display: grid; grid-template-columns: 1fr 140px 120px auto; gap: 10px; align-items: end; }
+.deposit-amount { padding-bottom: 10px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.deposit-total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; background: var(--soft); border-radius: var(--radius); }
+.deposit-total strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.small-print { font-size: .82rem; }
+.print-only { display: none; }
+@media (max-width: 640px) {
+  .bank-add { grid-template-columns: 1fr 1fr; }
+  .bank-add label:first-child, .bank-add .btn { grid-column: 1 / -1; }
+  .deposit-line { grid-template-columns: 1fr 96px auto; }
+  .deposit-line label:first-child { grid-column: 1 / -1; }
+  .deposit-line .visually-hidden { position: static; width: auto; height: auto; clip: auto; }
+  .deposit-line + .deposit-line { border-top: 1px dashed var(--border); padding-top: 10px; }
+  .bank-balance { align-items: flex-start; text-align: left; }
+}
+@media print {
+  .topbar, .footer, .bottom-nav, .bank-tabs, .bank-head, .no-print, .small-print { display: none !important; }
+  .print-only { display: block; }
+  .bank-report { border: 0; padding: 0; }
+}

@@ -48,6 +48,7 @@ export function makeFormat(lang: Lang) {
     km: (n: number) => num(n, { maximumFractionDigits: 1 }),
     pct: (bps: number) => num(bps / 10000, { style: 'percent', maximumFractionDigits: 1 }),
     date: (d: string | Date) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric' }).format(toDate(d)),
+    monthYear: (d: string | Date) => new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(toDate(d)),
     longDate: (d: string | Date) =>
       new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(toDate(d)),
     hm,
