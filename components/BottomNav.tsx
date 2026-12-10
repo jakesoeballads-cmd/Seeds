@@ -14,7 +14,7 @@ export function BottomNav({ userId, unread }: { userId: string | null; unread: n
   const path = usePathname() ?? '/';
   const cur = (on: boolean) => (on ? ({ 'aria-current': 'page' } as const) : {});
   const isMsg = path.startsWith('/pesan') || /^\/kegiatan\/[^/]+\/pesan/.test(path);
-  const isProfile = path.startsWith('/bank-sampah') || path.startsWith('/wisata-hijau') || path.startsWith('/toko-hijau') || path.startsWith('/adiwiyata') || path.startsWith('/proklim') || path.startsWith('/relawan') || path.startsWith('/koperasi') || ['/dashboard', '/profil', '/masuk', '/daftar'].includes(path) || (!!userId && path === `/member/${userId}`);
+  const isProfile = path.startsWith('/bank-sampah') || path.startsWith('/wisata-hijau') || path.startsWith('/toko-hijau') || path.startsWith('/adiwiyata') || path.startsWith('/proklim') || path.startsWith('/relawan') || path.startsWith('/koperasi') || path.startsWith('/servis-sewa') || ['/dashboard', '/profil', '/masuk', '/daftar'].includes(path) || (!!userId && path === `/member/${userId}`);
 
   return (
     <nav className="bottom-nav" aria-label={t('bn.label')}>

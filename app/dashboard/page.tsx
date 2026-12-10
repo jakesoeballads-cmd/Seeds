@@ -10,13 +10,14 @@ import { getUser } from '@/lib/supabase/server';
 import type { Activity, JoinWithActivity } from '@/lib/types';
 import { getWallet } from '@/lib/wallet';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { mdiChevronRight, mdiBankOutline, mdiHandHeartOutline, mdiHandshake, mdiHeart, mdiPineTree, mdiSchoolOutline, mdiStorefrontOutline, mdiWeatherPartlyRainy, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
+import { mdiChevronRight, mdiBankOutline, mdiToolboxOutline, mdiHandHeartOutline, mdiHandshake, mdiHeart, mdiPineTree, mdiSchoolOutline, mdiStorefrontOutline, mdiWeatherPartlyRainy, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
 import { WASTE_FIELDS } from '@/lib/bank-sampah';
 import { SHOP_FIELDS } from '@/lib/toko-hijau';
 import { ADW_FIELDS } from '@/lib/adiwiyata';
 import { PK_FIELDS } from '@/lib/proklim';
 import { RV_FIELDS } from '@/lib/relawan';
 import { KOP_FIELDS } from '@/lib/koperasi';
+import { SRV_FIELDS } from '@/lib/servis-sewa';
 import { ECO_FIELDS } from '@/lib/wisata-hijau';
 import { Icon } from '@/components/Icon';
 
@@ -68,6 +69,7 @@ export default async function DashboardPage() {
   const showPk = fields.some((x) => PK_FIELDS.includes(x));
   const showRv = fields.some((x) => RV_FIELDS.includes(x));
   const showKop = fields.some((x) => KOP_FIELDS.includes(x));
+  const showSrv = fields.some((x) => SRV_FIELDS.includes(x));
   const name = profile?.full_name?.split(' ')[0] || user.email?.split('@')[0] || '';
 
   return (
@@ -149,6 +151,16 @@ export default async function DashboardPage() {
           <span className="tool-body">
             <strong>{t('ko.title')}</strong>
             <span className="muted">{t('ko.dashCard')}</span>
+          </span>
+          <Icon path={mdiChevronRight} />
+        </Link>
+      )}
+      {showSrv && (
+        <Link className="card tool-card" href="/servis-sewa">
+          <span className="tool-icon"><Icon path={mdiToolboxOutline} /></span>
+          <span className="tool-body">
+            <strong>{t('sr.title')}</strong>
+            <span className="muted">{t('sr.dashCard')}</span>
           </span>
           <Icon path={mdiChevronRight} />
         </Link>
