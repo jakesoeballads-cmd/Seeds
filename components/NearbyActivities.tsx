@@ -150,9 +150,13 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
                     </h3>
                     <p>
                       {t('by', { name: '' })}
-                      <Link className="org-link" href={`/member/${a.owner_id}`}>
-                        <strong>{own ? t('me.you') : a.org_name}</strong>
-                      </Link>{' '}
+                      {a.org_contact ? (
+                        <strong>{a.org_name}</strong>
+                      ) : (
+                        <Link className="org-link" href={`/member/${a.owner_id}`}>
+                          <strong>{own ? t('me.you') : a.org_name}</strong>
+                        </Link>
+                      )}{' '}
                       <span className="org-type">{t('org.' + a.org_type)}</span>
                     </p>
                     <p className="muted">

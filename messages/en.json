@@ -562,5 +562,11 @@
   "contact.empty": "No contacts yet. Open a member's profile and tap Add to contacts.",
   "contact.chat": "Message {name}",
   "contact.profile": "Profile",
-  "msg.chats": "Conversations"
+  "msg.chats": "Conversations",
+  "f.orgContact": "Organiser contact (admin only)",
+  "f.orgContactPh": "WhatsApp, email, or sign-up link",
+  "f.orgContactHint": "Fill this in when posting on behalf of a community without an account. Visitors sign up through this contact instead of through Benih.",
+  "onBehalf.note": "Posted by the Benih team on behalf of the organiser.",
+  "onBehalf.join": "Sign up for this activity directly with {org}.",
+  "onBehalf.contact": "Contact the organiser"
 }

@@ -3,7 +3,7 @@ import { sampleActivities } from './sample';
 import type { Activity } from './types';
 
 const ACTIVITY_COLUMNS =
-  'id, owner_id, title, category, org_name, org_type, description, location_name, lat, lng, date, start_time, end_time, max_participants, target_benih, collected_benih, participant_count, photos';
+  'id, owner_id, title, category, org_name, org_type, description, location_name, lat, lng, date, start_time, end_time, max_participants, target_benih, collected_benih, participant_count, photos, org_contact';
 
 function todayIso() {
   const d = new Date(Date.now() - 864e5);
