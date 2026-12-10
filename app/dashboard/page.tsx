@@ -10,7 +10,8 @@ import { getUser } from '@/lib/supabase/server';
 import type { Activity, JoinWithActivity } from '@/lib/types';
 import { getWallet } from '@/lib/wallet';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { mdiHandshake, mdiHeart, mdiSprout, mdiTree } from '@mdi/js';
+import { mdiChevronRight, mdiHandshake, mdiHeart, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
+import { WASTE_FIELDS } from '@/lib/bank-sampah';
 import { Icon } from '@/components/Icon';
 
 export const metadata: Metadata = { title: 'Dashboard' };
@@ -52,6 +53,9 @@ export default async function DashboardPage() {
   const received = mine.reduce((s, a) => s + a.collected_benih, 0);
   const db = badgeInfo(DONOR_BADGES, donated);
   const vb = badgeInfo(VOLUNTEER_BADGES, points);
+  // Kartu Buku bank sampah untuk member yang memilih bidang pengelolaan sampah di profilnya.
+  const fields: string[] = (profile && 'entity_fields' in profile && profile.entity_fields) || [];
+  const showBank = fields.some((x) => WASTE_FIELDS.includes(x));
   const name = profile?.full_name?.split(' ')[0] || user.email?.split('@')[0] || '';
 
   return (
@@ -67,6 +71,16 @@ export default async function DashboardPage() {
         <Link className="btn small ghost" href={`/member/${user.id}`}>{t('profile.viewPublic')}</Link>
         <Link className="btn small ghost" href="/profil">{t('member.edit')}</Link>
       </div>
+      {showBank && (
+        <Link className="card tool-card" href="/bank-sampah">
+          <span className="tool-icon"><Icon path={mdiRecycle} /></span>
+          <span className="tool-body">
+            <strong>{t('bs.title')}</strong>
+            <span className="muted">{t('bs.dashCard')}</span>
+          </span>
+          <Icon path={mdiChevronRight} />
+        </Link>
+      )}
       {!PAYMENTS_ENABLED && balance > 0 && (
         <p className="alert info">
           <Link href="/dompet">{t('off.dashBalance', { n: f.num(balance) })}</Link>

@@ -52,6 +52,7 @@ Untuk database baru, jalankan semua file ini berurutan (SQL Editor → New query
 9. `tahap8-kontak.sql`
 10. `tahap9-pengaman-pesan.sql`
 11. `tahap10-keamanan.sql`
+12. `tahap11-bank-sampah.sql` (Buku bank sampah)
 
 `aktifkan-uang.sql` hanya dipakai saat fitur uang dinyalakan lagi.
 

@@ -1,6 +1,6 @@
 import type { T } from './i18n';
 
-/** Kunci terjemahan untuk "hint" dari fungsi SQL (donate_benih, request_withdrawal, pay_participant, admin_*, activities_guard, participants_hadir_guard). */
+/** Kunci terjemahan untuk "hint" dari fungsi SQL (donate_benih, request_withdrawal, pay_participant, admin_*, activities_guard, participants_hadir_guard, waste_*). */
 const HINTS: Record<string, string> = {
   auth: 'err.login',
   amount: 'err.amount',
@@ -16,6 +16,12 @@ const HINTS: Record<string, string> = {
   editLocked: 'edit.locked',
   editDate: 'edit.dateErr',
   attendEarly: 'err.attendEarly',
+  wasteLimit: 'bs.err.limit',
+  wasteDate: 'bs.err.date',
+  wasteItems: 'bs.err.items',
+  wasteUsed: 'bs.err.used',
+  wasteBalance: 'bs.err.balance',
+  wasteAmount: 'bs.err.amount',
 };
 
 export function rpcErrorText(t: T, error: { hint?: string | null; message: string }) {
