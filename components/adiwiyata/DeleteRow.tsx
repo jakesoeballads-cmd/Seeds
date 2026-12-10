@@ -6,7 +6,7 @@ import { Msg, useBankAction } from '../bank/useBankAction';
 import { Icon } from '../Icon';
 import { useI18n } from '../I18nProvider';
 
-const TABLES = ['adw_members', 'adw_activities', 'adw_records', 'adw_schools'] as const;
+const TABLES = ['adw_members', 'adw_activities', 'adw_records', 'adw_schools', 'pk_groups', 'pk_actions', 'pk_outputs'] as const;
 
 /** Hapus satu baris milik sendiri (dua langkah, tanpa dialog browser). */
 export function DeleteRow({ table, id }: { table: (typeof TABLES)[number]; id: string }) {
