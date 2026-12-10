@@ -615,6 +615,17 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku kampung iklim (/proklim) ───────────── */
+.pk-cover { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pk-cover h3 { margin: 0 0 6px; font-size: 1rem; }
+.pk-cover ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pk-cover li { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.pk-cover li.on { color: var(--text); }
+.pk-cover li.on .ico { color: var(--sekunder); }
+.eco-badge.pk-mitigasi { color: var(--action); }
+.pk-head th { background: var(--soft); }
+.pk-totals .stat-value small { font-size: .9rem; font-weight: 600; }
+@media (max-width: 640px) { .pk-cover { grid-template-columns: 1fr; } }
 /* ───────────── Buku sekolah Adiwiyata (/adiwiyata) ───────────── */
 .adw-tags { gap: 6px; }
 .adw-tags .eco-badge { display: inline-flex; align-items: center; gap: 4px; }
