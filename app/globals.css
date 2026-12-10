@@ -615,6 +615,11 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku sekolah Adiwiyata (/adiwiyata) ───────────── */
+.adw-tags { gap: 6px; }
+.adw-tags .eco-badge { display: inline-flex; align-items: center; gap: 4px; }
+.adw-months td { white-space: nowrap; }
+.adw-months th { white-space: normal; min-width: 80px; font-size: .85rem; }
 /* ───────────── Buku toko hijau (/toko-hijau) ───────────── */
 .shop-line .shop-line-extra { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: -4px; }
 .bank-entries .stack > .link-btn, .bank-entries .stack > .stack { align-self: flex-start; }
