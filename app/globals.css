@@ -615,6 +615,17 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku koperasi (/koperasi) ───────────── */
+.kop-loans { list-style: none; margin: 0; padding: 0; }
+.kop-loan { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.kop-loan > .link-btn, .kop-loan details { justify-self: start; }
+.kop-bar { height: 6px; border-radius: 3px; background: var(--soft); overflow: hidden; }
+.kop-bar span { display: block; height: 100%; background: var(--sekunder); }
+.kop-repay { justify-self: start; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kop-repay input { width: auto; }
+.kop-repay input[type="number"] { max-width: 140px; }
+.kop-repay input[type="date"] { max-width: 170px; }
+.kop-members td:first-child input { max-width: 80px; }
 /* ───────────── Buku komunitas relawan (/relawan) ───────────── */
 .rv-attendance { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
 .rv-attendance > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; }
