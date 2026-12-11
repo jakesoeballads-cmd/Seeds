@@ -6,11 +6,12 @@ export type LegalDoc = { title: string; lead: string; sections: LegalSection[] }
 
 const EMAIL = 'contribute@dareindo.com';
 const EFFECTIVE = { id: '19 November 2026', en: '19 November 2026', de: '19. November 2026' };
+const PRIVACY_EFFECTIVE = { id: '11 Desember 2026', en: '11 December 2026', de: '11. Dezember 2026' };
 
 export const PRIVACY: Record<Lang, LegalDoc> = {
   id: {
     title: 'Kebijakan Privasi',
-    lead: `Kebijakan ini menjelaskan data pribadi yang diproses Benih, untuk apa, dan hak Anda berdasarkan Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP). Berlaku sejak ${EFFECTIVE.id}.`,
+    lead: `Kebijakan ini menjelaskan data pribadi yang diproses Benih, untuk apa, dan hak Anda berdasarkan Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP). Berlaku sejak ${PRIVACY_EFFECTIVE.id}.`,
     sections: [
       { h: 'Siapa kami', p: [`Benih dikelola oleh PT Daya Reforestasi Indonesia ("Dareindo") sebagai pengendali data pribadi. Hubungi kami di ${EMAIL} untuk semua pertanyaan dan permintaan terkait data pribadi.`] },
       {
@@ -36,6 +37,15 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           'Karena sebagian server berada di luar Indonesia, data Anda dapat ditransfer ke luar negeri. Kami hanya memakai penyedia yang menerapkan pelindungan data setara.',
         ],
       },
+      {
+        h: 'Data yang Anda catat di buku organisasi',
+        p: [
+          'Fitur buku (bank sampah, koperasi, komunitas relawan, toko, wisata, dan lainnya) memungkinkan Anda mencatat data orang lain, misalnya nama, nomor HP, dan alamat nasabah, anggota, atau pelanggan, beserta catatan setoran, simpanan, pinjaman, atau transaksi mereka.',
+          'Untuk data tersebut, Anda atau organisasi Anda adalah pengendali data pribadi. Dareindo memprosesnya atas nama Anda, semata-mata untuk menyimpan dan menampilkannya kepada Anda. Data ini hanya bisa dilihat oleh akun yang mencatatnya, tidak tampil di halaman publik, dan tidak kami pakai untuk keperluan lain.',
+          'Anda wajib memberi tahu orang yang datanya Anda catat dan memperoleh persetujuan mereka, hanya mencatat data yang diperlukan, serta menanggapi permintaan mereka untuk melihat, memperbaiki, atau menghapus datanya.',
+          'Bila akun Anda dihapus, seluruh isi buku ikut terhapus. Unduh ekspor data Anda lebih dulu bila masih diperlukan.',
+        ],
+      },
       { h: 'Yang dilihat pengguna lain', p: ['Kegiatan yang Anda buat, termasuk foto dan lokasinya, bersifat publik. Penyelenggara dapat melihat nama peserta kegiatannya. Jangan unggah foto yang memperlihatkan wajah orang lain tanpa izin mereka, terutama anak-anak.'] },
       { h: 'Berapa lama data disimpan', p: ['Data akun disimpan selama akun aktif. Bila Anda meminta penghapusan akun, data profil, pesan, dan pendaftaran Anda kami hapus paling lambat 30 hari kemudian, kecuali catatan yang wajib disimpan menurut peraturan perpajakan.', 'Pesan langsung dan percakapan kegiatan yang berumur lebih dari 2 tahun dihapus otomatis.'] },
       { h: 'Hak Anda', p: [`Anda berhak meminta akses dan salinan data, memperbaiki data, menghapus akun dan data, menarik persetujuan, dan mengajukan keberatan atas pemrosesan. Kirim permintaan ke ${EMAIL} dari email akun Anda. Kami menanggapinya dalam tenggat yang ditetapkan UU PDP.`, 'Bila terjadi kegagalan pelindungan data pribadi yang menyangkut Anda, kami memberi tahu Anda secara tertulis paling lambat 3 x 24 jam sejak kami mengetahuinya.'] },
@@ -45,7 +55,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
   },
   en: {
     title: 'Privacy Policy',
-    lead: `This policy explains the personal data Benih processes, why, and your rights under Indonesia's Personal Data Protection Law (Law No. 27 of 2022, "PDP Law"). In effect from ${EFFECTIVE.en}.`,
+    lead: `This policy explains the personal data Benih processes, why, and your rights under Indonesia's Personal Data Protection Law (Law No. 27 of 2022, "PDP Law"). In effect from ${PRIVACY_EFFECTIVE.en}.`,
     sections: [
       { h: 'Who we are', p: [`Benih is run by PT Daya Reforestasi Indonesia ("Dareindo") as data controller. Contact us at ${EMAIL} for any question or request about personal data.`] },
       {
@@ -71,6 +81,15 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           'Because some servers are outside Indonesia, your data may be transferred abroad. We only use providers that apply equivalent data protection.',
         ],
       },
+      {
+        h: 'Data you record in organisation books',
+        p: [
+          'The book features (waste bank, cooperative, volunteer community, shop, eco-tourism and others) let you record other people’s data, such as the names, phone numbers and addresses of customers, members or clients, together with their deposits, savings, loans or transactions.',
+          'For that data, you or your organisation are the data controller. Dareindo processes it on your behalf, only to store it and show it to you. It is visible only to the account that recorded it, never appears on public pages, and is not used for any other purpose.',
+          'You must inform the people whose data you record and obtain their consent, record only what is necessary, and respond to their requests to see, correct or delete their data.',
+          'If your account is deleted, all book contents are deleted with it. Download an export of your data first if you still need it.',
+        ],
+      },
       { h: 'What other users see', p: ['Activities you create, including their photos and location, are public. Organisers can see the names of their participants. Do not upload photos showing other people’s faces without their permission, especially children.'] },
       { h: 'How long we keep data', p: ['Account data is kept while your account is active. If you ask us to delete your account, we delete your profile, messages and sign-ups within 30 days, except records we must keep under tax law.', 'Direct messages and activity conversations older than 2 years are deleted automatically.'] },
       { h: 'Your rights', p: [`You may ask to access and receive a copy of your data, correct it, delete your account and data, withdraw consent, and object to processing. Send requests to ${EMAIL} from your account email. We respond within the deadlines set by the PDP Law.`, 'If a personal data breach affects you, we will notify you in writing within 3 x 24 hours of becoming aware of it.'] },
@@ -80,7 +99,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
   },
   de: {
     title: 'Datenschutzerklärung',
-    lead: `Diese Erklärung beschreibt, welche personenbezogenen Daten Benih verarbeitet, wozu, und welche Rechte Sie nach dem indonesischen Datenschutzgesetz (Gesetz Nr. 27/2022, „PDP-Gesetz“) haben. Gültig ab ${EFFECTIVE.de}.`,
+    lead: `Diese Erklärung beschreibt, welche personenbezogenen Daten Benih verarbeitet, wozu, und welche Rechte Sie nach dem indonesischen Datenschutzgesetz (Gesetz Nr. 27/2022, „PDP-Gesetz“) haben. Gültig ab ${PRIVACY_EFFECTIVE.de}.`,
     sections: [
       { h: 'Wer wir sind', p: [`Benih wird von PT Daya Reforestasi Indonesia („Dareindo“) als Verantwortlichem betrieben. Für alle Fragen und Anliegen zu personenbezogenen Daten erreichen Sie uns unter ${EMAIL}.`] },
       {
@@ -104,6 +123,15 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           '• Google: Google-Anmeldung, Google Maps, Ortssuche und Schriften.',
           '• OpenStreetMap Nominatim: Ortssuche, wenn Google Maps nicht verfügbar ist.',
           'Da einige Server außerhalb Indonesiens stehen, können Ihre Daten ins Ausland übermittelt werden. Wir nutzen nur Anbieter mit gleichwertigem Datenschutz.',
+        ],
+      },
+      {
+        h: 'Daten, die Sie in Organisationsbüchern erfassen',
+        p: [
+          'Mit den Buch-Funktionen (Müllbank, Genossenschaft, Freiwilligengruppe, Laden, Ökotourismus und weitere) können Sie Daten anderer Personen erfassen, etwa Namen, Telefonnummern und Adressen von Kundinnen und Kunden oder Mitgliedern sowie deren Einzahlungen, Ersparnisse, Darlehen oder Transaktionen.',
+          'Für diese Daten sind Sie bzw. Ihre Organisation Verantwortliche. Dareindo verarbeitet sie in Ihrem Auftrag, ausschließlich um sie zu speichern und Ihnen anzuzeigen. Sie sind nur für das erfassende Konto sichtbar, erscheinen nie auf öffentlichen Seiten und werden für keinen anderen Zweck verwendet.',
+          'Sie müssen die betroffenen Personen informieren und ihre Einwilligung einholen, nur notwendige Daten erfassen und auf deren Anfragen zu Auskunft, Berichtigung oder Löschung reagieren.',
+          'Wird Ihr Konto gelöscht, werden alle Buchinhalte mitgelöscht. Laden Sie vorher einen Export herunter, falls Sie die Daten noch benötigen.',
         ],
       },
       { h: 'Was andere sehen', p: ['Von Ihnen erstellte Aktivitäten einschließlich Fotos und Ort sind öffentlich. Organisierende sehen die Namen ihrer Teilnehmenden. Laden Sie keine Fotos mit Gesichtern anderer Menschen ohne deren Erlaubnis hoch, besonders nicht von Kindern.'] },
