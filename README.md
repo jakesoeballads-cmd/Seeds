@@ -62,6 +62,7 @@ Untuk database baru, jalankan semua file ini berurutan (SQL Editor → New query
 19. `tahap18-relawan.sql` (Buku komunitas relawan)
 20. `tahap19-koperasi.sql` (Buku koperasi)
 21. `tahap20-servis-sewa.sql` (Buku thrift, servis & sewa)
+22. `tahap21-batas-unggah.sql` (batas jumlah file per akun: 100 foto kegiatan, 5 foto profil; admin bebas)
 
 `aktifkan-uang.sql` hanya dipakai saat fitur uang dinyalakan lagi.
 
