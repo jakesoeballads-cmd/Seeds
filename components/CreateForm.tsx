@@ -84,7 +84,8 @@ export function CreateForm({ userId, defaultOrg, activity, admin = false }: { us
         const ext = file.type.split('/')[1].replace('jpeg', 'jpg');
         const path = `${userId}/${crypto.randomUUID()}.${ext}`;
         const { error } = await supabase.storage.from(PHOTO_BUCKET).upload(path, file, { contentType: file.type });
-        if (error) throw error;
+        // Ditolak aturan storage = batas jumlah foto per akun tercapai (tahap21).
+        if (error) throw /row-level security/i.test(error.message) ? new Error(t('toast.photoQuota')) : error;
         urls.push(supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl);
       }
       setStatus(t('btn.saving'));
