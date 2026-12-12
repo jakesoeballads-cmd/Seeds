@@ -24,3 +24,11 @@ create policy "unggah foto profil sendiri" on storage.objects for insert to auth
   bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text
   and public.my_storage_count('avatars') < 5
 );
+
+-- Foto yang dicopot saat edit kegiatan dihapus dari storage oleh pemiliknya.
+-- remove() di Supabase Storage butuh izin SELECT selain DELETE, jadi pemilik boleh
+-- "melihat" baris file di foldernya sendiri. File tetap publik lewat URL seperti biasa.
+drop policy if exists "lihat foto sendiri" on storage.objects;
+create policy "lihat foto sendiri" on storage.objects for select to authenticated using (
+  bucket_id = 'activity-photos' and (storage.foldername(name))[1] = auth.uid()::text
+);
