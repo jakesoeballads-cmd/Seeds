@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { compressPhoto } from '@/lib/compress';
+import { storagePath } from '@/lib/admin';
 import { CATEGORIES, DEFAULT_CENTER, editLocked, MAX_PHOTOS, MAX_PHOTO_INPUT_BYTES, ORG_TYPES, PHOTO_BUCKET } from '@/lib/constants';
 import { rpcErrorText } from '@/lib/rpc-errors';
 import { getBrowserClient } from '@/lib/supabase/client';
@@ -84,7 +85,8 @@ export function CreateForm({ userId, defaultOrg, activity, admin = false }: { us
         const ext = file.type.split('/')[1].replace('jpeg', 'jpg');
         const path = `${userId}/${crypto.randomUUID()}.${ext}`;
         const { error } = await supabase.storage.from(PHOTO_BUCKET).upload(path, file, { contentType: file.type });
-        if (error) throw error;
+        // Ditolak aturan storage = batas jumlah foto per akun tercapai (tahap21).
+        if (error) throw /row-level security/i.test(error.message) ? new Error(t('toast.photoQuota')) : error;
         urls.push(supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl);
       }
       setStatus(t('btn.saving'));
@@ -116,6 +118,13 @@ export function CreateForm({ userId, defaultOrg, activity, admin = false }: { us
         .select('id')
         .single();
       if (error) throw error;
+      // 3. Foto yang dicopot saat edit ikut dihapus dari storage supaya tidak memakan kuota akun.
+      // Hanya file di folder sendiri; gagal hapus tidak menggagalkan simpan.
+      const removed = (activity?.photos ?? [])
+        .filter((u) => !kept.includes(u))
+        .map((u) => storagePath(u, PHOTO_BUCKET))
+        .filter((p): p is string => !!p && p.startsWith(`${userId}/`) && !p.includes('..'));
+      if (removed.length) await supabase.storage.from(PHOTO_BUCKET).remove(removed).catch(() => {});
       router.push(`/kegiatan/${data.id}`);
       router.refresh();
     } catch (err) {
