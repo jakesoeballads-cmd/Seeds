@@ -389,6 +389,7 @@
   "dash.noDonations": "You haven’t donated yet.",
   "f.compressing": "Resizing and uploading photos…",
   "toast.photoTooBig": "A photo was too large (max. 25 MB) and was skipped.",
+  "toast.photoQuota": "Your account has reached its photo limit. Contact the Benih admin if you need more.",
   "toast.photoUnreadable": "A photo couldn't be read. Try choosing a JPG or PNG photo.",
   "nav.admin": "Admin",
   "admin.title": "Admin panel",
