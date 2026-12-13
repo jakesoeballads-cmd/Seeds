@@ -1190,7 +1190,7 @@
   "ko.title": "Buku koperasi",
   "ko.dashCard": "Catat anggota, simpanan pokok/wajib/sukarela, pinjaman dan angsuran, pendapatan unit usaha, lalu hitung SHU untuk RAT.",
   "ko.notReady": "Buku koperasi belum aktif. Admin perlu menjalankan supabase/tahap19-koperasi.sql di Supabase.",
-  "ko.disclaimer": "Benih hanya mencatat. Uang simpanan dan pinjaman tetap dipegang pengurus koperasi atau BUMDes. Data ini hanya bisa dilihat olehmu. Ikuti AD/ART dan aturan koperasi yang berlaku.",
+  "ko.disclaimer": "Benih hanya mencatat. Uang simpanan dan pinjaman tetap dipegang pengurus koperasi atau BUMDes. Data ini hanya bisa dilihat olehmu. Ikuti AD/ART dan aturan koperasi yang berlaku. Benih bukan lembaga simpan pinjam dan tidak menyimpan uang anggota.",
   "ko.nav.summary": "Ringkasan",
   "ko.nav.members": "Anggota",
   "ko.nav.savings": "Simpanan",

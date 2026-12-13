@@ -55,6 +55,13 @@ Untuk database baru, jalankan semua file ini berurutan (SQL Editor → New query
 12. `tahap11-atas-nama.sql` (wajib dijalankan sebelum kode yang membaca kolom `org_contact` di-deploy)
 13. `tahap12-sumber-gambar.sql` (foto kegiatan dan avatar hanya boleh dari storage Supabase Benih; ganti host di dalamnya bila proyek Supabase berbeda)
 14. `tahap13-bank-sampah.sql` (Buku bank sampah)
+15. `tahap14-wisata-hijau.sql` (Buku wisata hijau)
+16. `tahap15-toko-hijau.sql` (Buku toko hijau)
+17. `tahap16-adiwiyata.sql` (Buku Adiwiyata)
+18. `tahap17-proklim.sql` (Buku kampung iklim / ProKlim)
+19. `tahap18-relawan.sql` (Buku komunitas relawan)
+20. `tahap19-koperasi.sql` (Buku koperasi)
+21. `tahap20-servis-sewa.sql` (Buku thrift, servis & sewa)
 
 `aktifkan-uang.sql` hanya dipakai saat fitur uang dinyalakan lagi.
 

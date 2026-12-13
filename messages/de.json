@@ -1220,7 +1220,7 @@
   "ko.title": "Genossenschaftsbuch",
   "ko.dashCard": "Erfasse Mitglieder, Einlagen, Darlehen und Raten, Einnahmen der Geschäftsbereiche und berechne den Jahresüberschuss (SHU) für die Mitgliederversammlung.",
   "ko.notReady": "Das Genossenschaftsbuch ist noch nicht aktiv. Ein Admin muss supabase/tahap19-koperasi.sql in Supabase ausführen.",
-  "ko.disclaimer": "Benih führt nur Buch. Einlagen und Darlehen verwaltet der Vorstand der Genossenschaft bzw. des Dorfunternehmens. Nur du siehst diese Daten. Beachte eure Satzung und geltende Regeln.",
+  "ko.disclaimer": "Benih führt nur Buch. Einlagen und Darlehen verwaltet der Vorstand der Genossenschaft bzw. des Dorfunternehmens. Nur du siehst diese Daten. Beachte eure Satzung und geltende Regeln. Benih ist kein Spar- und Kreditinstitut und verwahrt kein Geld der Mitglieder.",
   "ko.nav.summary": "Übersicht",
   "ko.nav.members": "Mitglieder",
   "ko.nav.savings": "Einlagen",

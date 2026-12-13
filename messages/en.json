@@ -1223,7 +1223,7 @@
   "ko.title": "Cooperative book",
   "ko.dashCard": "Record members, savings, loans and repayments, business unit income, then calculate the annual surplus (SHU) for the members' meeting.",
   "ko.notReady": "The cooperative book is not active yet. An admin needs to run supabase/tahap19-koperasi.sql in Supabase.",
-  "ko.disclaimer": "Benih only keeps records. Savings and loan money stays with the cooperative's or village enterprise's board. Only you can see this data. Follow your bylaws and applicable cooperative rules.",
+  "ko.disclaimer": "Benih only keeps records. Savings and loan money stays with the cooperative's or village enterprise's board. Only you can see this data. Follow your bylaws and applicable cooperative rules. Benih is not a savings and loan institution and does not hold members’ money.",
   "ko.nav.summary": "Summary",
   "ko.nav.members": "Members",
   "ko.nav.savings": "Savings",
