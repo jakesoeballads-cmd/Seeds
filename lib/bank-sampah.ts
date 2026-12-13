@@ -129,15 +129,20 @@ export function nextCode(codes: string[]) {
 /** Satu sel CSV. Teks yang diawali = + - @ diberi petik agar tidak dijalankan sebagai rumus di Excel. */
 function cell(v: string | number | null | undefined) {
   if (v == null) return '';
-  if (typeof v === 'number') return String(v);
+  // Desimal pakai koma agar terbaca sebagai angka di Excel/Sheets berbahasa Indonesia.
+  if (typeof v === 'number') return String(v).replace('.', ',');
   let s = v;
   if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
   return /[",;\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** CSV dengan BOM (agar Excel membaca UTF-8) dan pemisah koma. */
+/**
+ * CSV dengan BOM (agar Excel membaca UTF-8) dan pemisah titik koma: Excel dengan setelan
+ * Indonesia memakai koma sebagai tanda desimal, jadi file berpemisah koma terbaca satu kolom.
+ * ponytail: format Indonesia saja; tambah pilihan format bila ada pengguna Excel berbahasa Inggris.
+ */
 export function toCsv(rows: (string | number | null | undefined)[][]) {
-  return '﻿' + rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
+  return '﻿' + rows.map((r) => r.map(cell).join(';')).join('\r\n') + '\r\n';
 }
 
 /** Teks pencarian aman untuk filter PostgREST `or(...)`: buang karakter pemisah filter. */

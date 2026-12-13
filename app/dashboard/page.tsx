@@ -70,7 +70,11 @@ export default async function DashboardPage() {
   const showRv = fields.some((x) => RV_FIELDS.includes(x));
   const showKop = fields.some((x) => KOP_FIELDS.includes(x));
   const showSrv = fields.some((x) => SRV_FIELDS.includes(x));
-  const name = profile?.full_name?.split(' ')[0] || user.email?.split('@')[0] || '';
+  const memberType = profile && 'member_type' in profile ? profile.member_type : null;
+  const isOrg = !!memberType && memberType !== 'perorangan';
+  // Nama organisasi ditampilkan utuh ("Bank Sampah Melati"), nama orang cukup nama depan.
+  const name = (isOrg ? profile?.full_name : profile?.full_name?.split(' ')[0]) || user.email?.split('@')[0] || '';
+  const anyTool = showBank || showEco || showShop || showAdw || showPk || showRv || showKop || showSrv;
 
   return (
     <div className="stack">
@@ -161,6 +165,17 @@ export default async function DashboardPage() {
           <span className="tool-body">
             <strong>{t('sr.title')}</strong>
             <span className="muted">{t('sr.dashCard')}</span>
+          </span>
+          <Icon path={mdiChevronRight} />
+        </Link>
+      )}
+      {/* Organisasi yang belum memilih bidang belum melihat buku kerja apa pun: arahkan ke profil. */}
+      {isOrg && !anyTool && (
+        <Link className="card tool-card" href="/profil">
+          <span className="tool-icon"><Icon path={mdiSprout} /></span>
+          <span className="tool-body">
+            <strong>{t('dash.toolsTitle')}</strong>
+            <span className="muted">{t('dash.toolsHint')}</span>
           </span>
           <Icon path={mdiChevronRight} />
         </Link>

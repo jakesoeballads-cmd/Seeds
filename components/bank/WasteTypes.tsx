@@ -95,6 +95,9 @@ function TypeRow({ x }: { x: WasteType }) {
   const { t } = useI18n();
   const { busy, msg, run } = useBankAction();
   const [v, setV] = useState({ name: x.name, unit: x.unit as string, price: String(x.price), active: x.active });
+  const [askDelete, setAskDelete] = useState(false);
+  // Harga kosong jangan diam-diam jadi Rp0.
+  const priceOk = v.price.trim() !== '' && Number(v.price) >= 0 && Number(v.price) <= 10000000;
   const dirty = v.name !== x.name || v.unit !== x.unit || Number(v.price) !== x.price || v.active !== x.active;
 
   return (
@@ -128,7 +131,7 @@ function TypeRow({ x }: { x: WasteType }) {
           <button
             type="button"
             className="btn small"
-            disabled={busy || !dirty || !v.name.trim()}
+            disabled={busy || !dirty || !v.name.trim() || !priceOk}
             onClick={() =>
               run(
                 (sb) =>
@@ -142,19 +145,35 @@ function TypeRow({ x }: { x: WasteType }) {
           >
             <Icon path={mdiContentSave} /> {t('bs.save')}
           </button>
-          <button
-            type="button"
-            className="btn small ghost"
-            title={t('bs.delete')}
-            aria-label={t('bs.delete')}
-            disabled={busy}
-            onClick={() => run((sb) => sb.from('waste_types').delete().eq('id', x.id))}
-          >
-            <Icon path={mdiDeleteOutline} />
-          </button>
+          {askDelete ? (
+            <>
+              <button
+                type="button"
+                className="btn small secondary"
+                disabled={busy}
+                onClick={() => run((sb) => sb.from('waste_types').delete().eq('id', x.id)).then(() => setAskDelete(false))}
+              >
+                {t('bs.type.deleteYes')}
+              </button>
+              <button type="button" className="btn small ghost" onClick={() => setAskDelete(false)}>
+                {t('bs.cancelNo')}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="btn small ghost"
+              title={t('bs.delete')}
+              aria-label={t('bs.delete')}
+              disabled={busy}
+              onClick={() => setAskDelete(true)}
+            >
+              <Icon path={mdiDeleteOutline} />
+            </button>
+          )}
         </td>
       </tr>
-      {msg && !msg.ok && (
+      {msg && (
         <tr>
           <td colSpan={5}>
             <Msg msg={msg} />

@@ -44,10 +44,11 @@ test('nomor nasabah berikutnya', () => {
 });
 
 test('CSV: BOM, petik, dan teks yang mirip rumus Excel', () => {
-  const csv = toCsv([['Nama', 'Nilai'], ['Bu "Sari", RT 3', 1500], ['=HYPERLINK("x")', -5]]);
+  const csv = toCsv([['Nama', 'Nilai'], ['Bu "Sari"; RT 3', 1500], ['=HYPERLINK("x")', -5], ['Kardus', 2.5]]);
   assert.ok(csv.startsWith('﻿'));
-  assert.ok(csv.includes('"Bu ""Sari"", RT 3",1500'));
-  assert.ok(csv.includes(`"'=HYPERLINK(""x"")",-5`));
+  assert.ok(csv.includes('"Bu ""Sari""; RT 3";1500'));
+  assert.ok(csv.includes(`"'=HYPERLINK(""x"")";-5`));
+  assert.ok(csv.includes('Kardus;2,5\r\n'));
 });
 
 test('teks pencarian dibersihkan', () => {
