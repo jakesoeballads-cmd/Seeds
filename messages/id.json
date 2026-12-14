@@ -1445,5 +1445,6 @@
   "sr.csv.servis": "Servis",
   "sr.csv.sewa": "Sewa",
   "sr.csv.thrift": "Thrift",
-  "sr.err.stock": "Barang tidak cukup untuk tanggal itu."
+  "sr.err.stock": "Barang tidak cukup untuk tanggal itu.",
+  "dash.books": "Buku kerja"
 }

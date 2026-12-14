@@ -1478,5 +1478,6 @@
   "sr.csv.servis": "Repairs",
   "sr.csv.sewa": "Rentals",
   "sr.csv.thrift": "Thrift",
-  "sr.err.stock": "Not enough items available for those dates."
+  "sr.err.stock": "Not enough items available for those dates.",
+  "dash.books": "Workbooks"
 }

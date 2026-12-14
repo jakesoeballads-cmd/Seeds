@@ -173,8 +173,9 @@ input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--bo
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.stat-label { color: var(--muted); font-size: .9rem; }
-.stat-value { font-size: 1.75rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.stat-label { color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.stat-value { font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat-value .ico { color: var(--sekunder); }
 .badge-pill { background: var(--soft); color: var(--action); border-radius: 999px; padding: 2px 10px; font-weight: 700; }
 .table-wrap { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -563,6 +564,14 @@ button.linkish:disabled { opacity: .6; cursor: default; }
 .tool-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--sekunder); flex: none; }
 .tool-icon .ico { width: 26px; height: 26px; }
 .tool-body { display: flex; flex-direction: column; flex: 1; }
+/* Dashboard: kepala dengan inisial, buku kerja dalam grid, dua daftar berdampingan di layar lebar. */
+.dash-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-bottom: 8px; }
+.dash-head h1 { margin: 0; flex: 1 1 260px; font-size: clamp(1.7rem, 3.5vw, 2.3rem); color: var(--ink); }
+.avatar.lg { width: 56px; height: 56px; font-size: 1.5rem; }
+.dash-h2 { margin: 8px 0 0; font-size: 1.3rem; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 480px) { .dash-grid, .tool-grid { grid-template-columns: 1fr; } }
 .bank-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .bank-head h1 { display: flex; align-items: center; gap: 10px; margin: 0; }
 .bank-head h1 .ico { color: var(--sekunder); }

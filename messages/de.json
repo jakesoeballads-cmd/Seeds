@@ -1475,5 +1475,6 @@
   "sr.csv.servis": "Reparaturen",
   "sr.csv.sewa": "Verleih",
   "sr.csv.thrift": "Secondhand",
-  "sr.err.stock": "Für diese Daten nicht genug Artikel verfügbar."
+  "sr.err.stock": "Für diese Daten nicht genug Artikel verfügbar.",
+  "dash.books": "Arbeitsbücher"
 }

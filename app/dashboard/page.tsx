@@ -21,6 +21,18 @@ import { SRV_FIELDS } from '@/lib/servis-sewa';
 import { ECO_FIELDS } from '@/lib/wisata-hijau';
 import { Icon } from '@/components/Icon';
 
+// Buku kerja muncul bila bidang di profil cocok. key = awalan i18n ({key}.title, {key}.dashCard).
+const TOOLS = [
+  { key: 'bs', href: '/bank-sampah', icon: mdiRecycle, fields: WASTE_FIELDS },
+  { key: 'wh', href: '/wisata-hijau', icon: mdiPineTree, fields: ECO_FIELDS },
+  { key: 'th', href: '/toko-hijau', icon: mdiStorefrontOutline, fields: SHOP_FIELDS },
+  { key: 'aw', href: '/adiwiyata', icon: mdiSchoolOutline, fields: ADW_FIELDS },
+  { key: 'pk', href: '/proklim', icon: mdiWeatherPartlyRainy, fields: PK_FIELDS },
+  { key: 'rv', href: '/relawan', icon: mdiHandHeartOutline, fields: RV_FIELDS },
+  { key: 'ko', href: '/koperasi', icon: mdiBankOutline, fields: KOP_FIELDS },
+  { key: 'sr', href: '/servis-sewa', icon: mdiToolboxOutline, fields: SRV_FIELDS },
+] as { key: string; href: string; icon: string; fields: readonly string[] }[];
+
 export const metadata: Metadata = { title: 'Dashboard' };
 export const dynamic = 'force-dynamic';
 
@@ -62,115 +74,47 @@ export default async function DashboardPage() {
   const vb = badgeInfo(VOLUNTEER_BADGES, points);
   // Kartu Buku bank sampah untuk member yang memilih bidang pengelolaan sampah di profilnya.
   const fields: string[] = (profile && 'entity_fields' in profile && profile.entity_fields) || [];
-  const showBank = fields.some((x) => WASTE_FIELDS.includes(x));
-  const showEco = fields.some((x) => ECO_FIELDS.includes(x));
-  const showShop = fields.some((x) => SHOP_FIELDS.includes(x));
-  const showAdw = fields.some((x) => ADW_FIELDS.includes(x));
-  const showPk = fields.some((x) => PK_FIELDS.includes(x));
-  const showRv = fields.some((x) => RV_FIELDS.includes(x));
-  const showKop = fields.some((x) => KOP_FIELDS.includes(x));
-  const showSrv = fields.some((x) => SRV_FIELDS.includes(x));
+  const tools = TOOLS.filter((x) => fields.some((v) => x.fields.includes(v)));
   const memberType = profile && 'member_type' in profile ? profile.member_type : null;
   const isOrg = !!memberType && memberType !== 'perorangan';
   // Nama organisasi ditampilkan utuh ("Bank Sampah Melati"), nama orang cukup nama depan.
   const name = (isOrg ? profile?.full_name : profile?.full_name?.split(' ')[0]) || user.email?.split('@')[0] || '';
-  const anyTool = showBank || showEco || showShop || showAdw || showPk || showRv || showKop || showSrv;
 
   return (
     <div className="stack">
-      <h1>{t('dash.hello', { name })}</h1>
+      <header className="dash-head">
+        <span className="avatar lg" aria-hidden="true">{name.trim().charAt(0).toUpperCase()}</span>
+        <h1>{t('dash.hello', { name })}</h1>
+        <div className="row">
+          <Link className="btn small ghost" href={`/member/${user.id}`}>{t('profile.viewPublic')}</Link>
+          <Link className="btn small ghost" href="/profil">{t('member.edit')}</Link>
+        </div>
+      </header>
       {/* Pendaftar lewat Google belum memilih jenis member. */}
       {profile && 'member_type' in profile && !profile.member_type && (
         <p className="alert info">
           {t('profile.typeMissing')} <Link href="/profil">{t('member.edit')}</Link>
         </p>
       )}
-      <div className="row">
-        <Link className="btn small ghost" href={`/member/${user.id}`}>{t('profile.viewPublic')}</Link>
-        <Link className="btn small ghost" href="/profil">{t('member.edit')}</Link>
-      </div>
-      {showBank && (
-        <Link className="card tool-card" href="/bank-sampah">
-          <span className="tool-icon"><Icon path={mdiRecycle} /></span>
-          <span className="tool-body">
-            <strong>{t('bs.title')}</strong>
-            <span className="muted">{t('bs.dashCard')}</span>
-          </span>
-          <Icon path={mdiChevronRight} />
-        </Link>
-      )}
-      {showEco && (
-        <Link className="card tool-card" href="/wisata-hijau">
-          <span className="tool-icon"><Icon path={mdiPineTree} /></span>
-          <span className="tool-body">
-            <strong>{t('wh.title')}</strong>
-            <span className="muted">{t('wh.dashCard')}</span>
-          </span>
-          <Icon path={mdiChevronRight} />
-        </Link>
-      )}
-      {showShop && (
-        <Link className="card tool-card" href="/toko-hijau">
-          <span className="tool-icon"><Icon path={mdiStorefrontOutline} /></span>
-          <span className="tool-body">
-            <strong>{t('th.title')}</strong>
-            <span className="muted">{t('th.dashCard')}</span>
-          </span>
-          <Icon path={mdiChevronRight} />
-        </Link>
-      )}
-      {showAdw && (
-        <Link className="card tool-card" href="/adiwiyata">
-          <span className="tool-icon"><Icon path={mdiSchoolOutline} /></span>
-          <span className="tool-body">
-            <strong>{t('aw.title')}</strong>
-            <span className="muted">{t('aw.dashCard')}</span>
-          </span>
-          <Icon path={mdiChevronRight} />
-        </Link>
-      )}
-      {showPk && (
-        <Link className="card tool-card" href="/proklim">
-          <span className="tool-icon"><Icon path={mdiWeatherPartlyRainy} /></span>
-          <span className="tool-body">
-            <strong>{t('pk.title')}</strong>
-            <span className="muted">{t('pk.dashCard')}</span>
-          </span>
-          <Icon path={mdiChevronRight} />
-        </Link>
-      )}
-      {showRv && (
-        <Link className="card tool-card" href="/relawan">
-          <span className="tool-icon"><Icon path={mdiHandHeartOutline} /></span>
-          <span className="tool-body">
-            <strong>{t('rv.title')}</strong>
-            <span className="muted">{t('rv.dashCard')}</span>
-          </span>
-          <Icon path={mdiChevronRight} />
-        </Link>
-      )}
-      {showKop && (
-        <Link className="card tool-card" href="/koperasi">
-          <span className="tool-icon"><Icon path={mdiBankOutline} /></span>
-          <span className="tool-body">
-            <strong>{t('ko.title')}</strong>
-            <span className="muted">{t('ko.dashCard')}</span>
-          </span>
-          <Icon path={mdiChevronRight} />
-        </Link>
-      )}
-      {showSrv && (
-        <Link className="card tool-card" href="/servis-sewa">
-          <span className="tool-icon"><Icon path={mdiToolboxOutline} /></span>
-          <span className="tool-body">
-            <strong>{t('sr.title')}</strong>
-            <span className="muted">{t('sr.dashCard')}</span>
-          </span>
-          <Icon path={mdiChevronRight} />
-        </Link>
+      {tools.length > 0 && (
+        <section className="stack tight">
+          <h2 className="dash-h2">{t('dash.books')}</h2>
+          <div className="tool-grid">
+            {tools.map((x) => (
+              <Link className="card tool-card" href={x.href} key={x.href}>
+                <span className="tool-icon"><Icon path={x.icon} /></span>
+                <span className="tool-body">
+                  <strong>{t(x.key + '.title')}</strong>
+                  <span className="muted">{t(x.key + '.dashCard')}</span>
+                </span>
+                <Icon path={mdiChevronRight} />
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
       {/* Organisasi yang belum memilih bidang belum melihat buku kerja apa pun: arahkan ke profil. */}
-      {isOrg && !anyTool && (
+      {isOrg && tools.length === 0 && (
         <Link className="card tool-card" href="/profil">
           <span className="tool-icon"><Icon path={mdiSprout} /></span>
           <span className="tool-body">
@@ -214,6 +158,7 @@ export default async function DashboardPage() {
         </div>
       </div>
 
+      <div className="dash-grid">
       <section className="card stack tight">
         <h2>{t('dash.history')}</h2>
         {joins.length === 0 ? (
@@ -310,6 +255,8 @@ export default async function DashboardPage() {
           </div>
         )}
       </section>
+
+      </div>
 
       {PAYMENTS_ENABLED && (
       <section className="card stack tight">
