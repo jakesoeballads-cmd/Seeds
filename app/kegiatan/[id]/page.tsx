@@ -71,28 +71,33 @@ export default async function ActivityPage({ params }: Props) {
       <article className="stack">
         <Gallery photos={photos} />
         <div className="stack tight">
-          <h1>{a.title}</h1>
-          <p>
-            {t('by', { name: '' })}
-            {contact ? (
-              <strong>{a.org_name}</strong>
-            ) : (
-              <Link className="org-link" href={`/member/${a.owner_id}`}>
-                <strong>{own ? t('me.you') : a.org_name}</strong>
-              </Link>
-            )}{' '}
-            <span className="org-type">{t('org.' + a.org_type)}</span>
-          </p>
+          <span className="badge-pill detail-cat">{t('cat.' + a.category)}</span>
+          <h1 className="detail-title">{a.title}</h1>
+          <div className="detail-org">
+            <span className="avatar" aria-hidden="true">{(a.org_name || '?').trim().charAt(0).toUpperCase()}</span>
+            <span>
+              {contact ? (
+                <strong>{a.org_name}</strong>
+              ) : (
+                <Link className="org-link" href={`/member/${a.owner_id}`}>
+                  <strong>{own ? t('me.you') : a.org_name}</strong>
+                </Link>
+              )}
+              <br /><span className="muted">{t('org.' + a.org_type)}</span>
+            </span>
+          </div>
           {contact && <p className="muted" style={{ margin: 0 }}>{t('onBehalf.note')}</p>}
-          <p className="muted">
-            <Icon path={mdiCalendar} /> {when(t, f, a, true)}
-            <br /><Icon path={mdiMapMarker} /> {a.location_name}
-            <br /><Icon path={mdiAccountGroup} />{' '}
-            {t('detail.participants', {
-              n: a.max_participants ?? a.participant_count,
-              count: f.num(a.participant_count) + (a.max_participants ? ' / ' + f.num(a.max_participants) : ''),
-            })}
-          </p>
+          <ul className="facts">
+            <li><Icon path={mdiCalendar} /> {when(t, f, a, true)}</li>
+            <li><Icon path={mdiMapMarker} /> {a.location_name}</li>
+            <li>
+              <Icon path={mdiAccountGroup} />{' '}
+              {t('detail.participants', {
+                n: a.max_participants ?? a.participant_count,
+                count: f.num(a.participant_count) + (a.max_participants ? ' / ' + f.num(a.max_participants) : ''),
+              })}
+            </li>
+          </ul>
           <p style={{ maxWidth: '70ch', whiteSpace: 'pre-line' }}>{a.description}</p>
           {PAYMENTS_ENABLED && (
             <div>
