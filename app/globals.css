@@ -1,36 +1,37 @@
-/* Desain diambil dari Prototipe Benih: topbar + container 1100px.
-   Warna merek: Primer biru laut #1b4965 (tombol, tautan, judul, hero globe), Sekunder hijau daun #3f8f5a
-   (ikon, label), Aksen amber #ffc300 (hanya ajakan terpenting), sea mist #cae9ff untuk pita dan latar lembut. Satu font: Poppins. Ikon: MDI. */
+/* Tampilan Benih mengikuti moodboard Dareindo (usulan utama "hutan + terakota"):
+   Primer hijau hutan #174C39 (tombol, tautan, judul), Aksen terakota #C35430 (hanya ajakan terpenting),
+   latar kertas krem #FAF7F1. Judul Noto Serif, teks Noto Sans. Ikon: MDI.
+   Semua warna lewat token di bawah, jadi palet bisa diganti di satu tempat bila logo baru menuntut. */
 :root {
-  --primer: #1b4965; --sekunder: #3f8f5a; --aksen: #ffc300; --aksen-hover: #ffcf33; --on-aksen: #1b2a33;
-  --brand: var(--sekunder); --action: var(--primer); --action-hover: #245c7e; --soft: #cae9ff; --on-action: #ffffff; --ink: #1b4965; --btn: var(--primer);
-  --bg: #f3f9fe; --card: #ffffff; --text: #1d3444; --muted: #5a7080; --border: #d3e6f3;
-  --map-land: #eef4f8; --map-water: #c6dfee; --map-road: #ffffff; --map-park: #d9e9c6;
-  --danger: #8a1c13; --danger-soft: #fdecea; --info: #1a3d8f; --info-soft: #e8f0fe; --warn: #8a5a00; --warn-soft: #fff4e5;
-  --pin: #d93025; --you: #2563eb; --overlay: rgba(10, 26, 38, .45); --chat-mine: #dff1ff;
-  --radius: 8px; --shadow: 0 2px 8px rgba(0, 0, 0, .12);
-  --font: "Poppins", "Helvetica Neue", Arial, sans-serif; --serif: var(--font);
+  --primer: #174c39; --sekunder: #2f6b4f; --aksen: #c35430; --aksen-hover: #ad4626; --on-aksen: #ffffff;
+  --brand: var(--sekunder); --action: var(--primer); --action-hover: #0f3a2a; --soft: #e6efe8; --on-action: #ffffff; --ink: #174c39; --btn: var(--primer);
+  --bg: #faf7f1; --card: #ffffff; --text: #1b2b24; --muted: #5e6b63; --border: #e4ded2;
+  --map-land: #f1eee6; --map-water: #cfe0da; --map-road: #ffffff; --map-park: #dce8cf;
+  --danger: #8a1c13; --danger-soft: #fdecea; --info: #1f4e79; --info-soft: #e8f0f7; --warn: #8a5a00; --warn-soft: #fff4e5;
+  --pin: #c35430; --you: #2563eb; --overlay: rgba(14, 30, 22, .45); --chat-mine: #e6efe8;
+  --radius: 10px; --shadow: 0 1px 2px rgba(23, 76, 57, .06), 0 4px 14px rgba(23, 76, 57, .07);
+  --font: "Noto Sans", "Helvetica Neue", Arial, sans-serif; --serif: "Noto Serif", Georgia, serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, "Courier New", monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --primer: #8cc8f0; --sekunder: #6fc48a; --aksen: #ffcf33; --aksen-hover: #ffda5c; --on-aksen: #1b2a33;
-  --brand: var(--sekunder); --action: var(--primer); --action-hover: #a8d6f5; --soft: #16344a; --on-action: #0d1e2a; --ink: #eef6fc; --btn: var(--primer);
-  --bg: #0e1a23; --card: #15252f; --text: #e3edf4; --muted: #9bb0bf; --border: #26394a;
-  --map-land: #1a2833; --map-water: #1d3a4a; --map-road: #2c3f4e; --map-park: #2b3d24;
-  --danger: #f2a39b; --danger-soft: #3a1d1a; --info: #a9c1ff; --info-soft: #1a2440; --warn: #f0c46b; --warn-soft: #3a2c10;
-  --pin: #ff6b5e; --you: #6aa1ff; --overlay: rgba(0, 0, 0, .6); --chat-mine: #17405a; color-scheme: dark; } }
+  --primer: #8fcbb0; --sekunder: #7dbb9c; --aksen: #e58a66; --aksen-hover: #eea183; --on-aksen: #1a0d08;
+  --brand: var(--sekunder); --action: var(--primer); --action-hover: #a9dac4; --soft: #1e3329; --on-action: #0d1a14; --ink: #eef5f0; --btn: var(--primer);
+  --bg: #101814; --card: #17221d; --text: #e6ede8; --muted: #9db0a5; --border: #26352d;
+  --map-land: #1a2620; --map-water: #1c3a33; --map-road: #2a3a32; --map-park: #24361f;
+  --danger: #f2a39b; --danger-soft: #3a1d1a; --info: #a9c8e8; --info-soft: #182634; --warn: #f0c46b; --warn-soft: #3a2c10;
+  --pin: #e58a66; --you: #6aa1ff; --overlay: rgba(0, 0, 0, .6); --chat-mine: #1e3a2e; color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --primer: #8cc8f0; --sekunder: #6fc48a; --aksen: #ffcf33; --aksen-hover: #ffda5c; --on-aksen: #1b2a33;
-  --brand: var(--sekunder); --action: var(--primer); --action-hover: #a8d6f5; --soft: #16344a; --on-action: #0d1e2a; --ink: #eef6fc; --btn: var(--primer);
-  --bg: #0e1a23; --card: #15252f; --text: #e3edf4; --muted: #9bb0bf; --border: #26394a;
-  --map-land: #1a2833; --map-water: #1d3a4a; --map-road: #2c3f4e; --map-park: #2b3d24;
-  --danger: #f2a39b; --danger-soft: #3a1d1a; --info: #a9c1ff; --info-soft: #1a2440; --warn: #f0c46b; --warn-soft: #3a2c10;
-  --pin: #ff6b5e; --you: #6aa1ff; --overlay: rgba(0, 0, 0, .6); --chat-mine: #17405a; color-scheme: dark; }
+  --primer: #8fcbb0; --sekunder: #7dbb9c; --aksen: #e58a66; --aksen-hover: #eea183; --on-aksen: #1a0d08;
+  --brand: var(--sekunder); --action: var(--primer); --action-hover: #a9dac4; --soft: #1e3329; --on-action: #0d1a14; --ink: #eef5f0; --btn: var(--primer);
+  --bg: #101814; --card: #17221d; --text: #e6ede8; --muted: #9db0a5; --border: #26352d;
+  --map-land: #1a2620; --map-water: #1c3a33; --map-road: #2a3a32; --map-park: #24361f;
+  --danger: #f2a39b; --danger-soft: #3a1d1a; --info: #a9c8e8; --info-soft: #182634; --warn: #f0c46b; --warn-soft: #3a2c10;
+  --pin: #e58a66; --you: #6aa1ff; --overlay: rgba(0, 0, 0, .6); --chat-mine: #1e3a2e; color-scheme: dark; }
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font); font-size: 15px; background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: clip; }
 h1, h2, h3 { text-wrap: balance; line-height: 1.25; }
-h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; }
 a, .link { color: var(--action); cursor: pointer; }
 button { font: inherit; }
 :focus-visible { outline: 3px solid var(--you); outline-offset: 2px; }
