@@ -2,9 +2,8 @@ import Link from 'next/link';
 import { Features } from '@/components/Features';
 import { NearbyActivities } from '@/components/NearbyActivities';
 import { PlayOnView } from '@/components/PlayOnView';
-import { GlobeHero } from '@/components/GlobeHero';
 import { Icon } from '@/components/Icon';
-import { mdiAccountGroup, mdiPlusCircle } from '@mdi/js';
+import { mdiAccountGroup, mdiMagnify, mdiPlusCircle } from '@mdi/js';
 import { getUpcomingActivities } from '@/lib/data';
 import { getI18n } from '@/lib/i18n-server';
 import { getUser } from '@/lib/supabase/server';
@@ -17,17 +16,31 @@ export default async function HomePage() {
 
   return (
     <div className="stack">
-      <GlobeHero>
-        <div className="inner">
+      {/* Hero editorial: judul serif di kiri, foto kegiatan di kanan (disembunyikan di HP kecil). */}
+      <section className="hero-ed">
+        <div className="hero-ed-text">
           <h1>{t('home.welcomeTitle')}</h1>
           <p>{t('home.welcomeText')}</p>
-          <Link className="btn aksen lg" href={user ? '/buat' : '/daftar'}>
-            <Icon path={user ? mdiPlusCircle : mdiAccountGroup} />
-            {user ? t('home.ctaCreate') : t('home.ctaJoin')}
-          </Link>
-          <span className="tagline">{t('home.tagline')}</span>
+          <div className="row">
+            <Link className="btn aksen lg" href={user ? '/buat' : '/daftar'}>
+              <Icon path={user ? mdiPlusCircle : mdiAccountGroup} />
+              {user ? t('home.ctaCreate') : t('home.ctaJoin')}
+            </Link>
+            <Link className="btn ghost lg" href="/#cari">
+              <Icon path={mdiMagnify} />
+              {t('feat1.t')}
+            </Link>
+          </div>
+          <p className="hero-ed-tagline">{t('home.tagline')}</p>
         </div>
-      </GlobeHero>
+        <div className="hero-ed-photos" aria-hidden="true">
+          {/* Foto Unsplash (Unsplash License), sama dengan kartu aksi. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/aksi/buat.webp" alt="" width={600} height={900} fetchPriority="high" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/aksi/ikuti.webp" alt="" width={900} height={515} />
+        </div>
+      </section>
       <PlayOnView className="band full-bleed">
         <div className="inner">
           <h2>{t('home.nearTitle')}</h2>
