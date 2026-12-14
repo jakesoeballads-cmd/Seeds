@@ -52,7 +52,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {!isSupabaseConfigured && <div className="notice">{t(supabaseConfigInvalid ? 'setup.invalid' : 'setup.notice')}</div>}
           <header className="topbar">
             <Link className="brand" href="/" aria-label={t('brand.label')}>
-              <Logo />
+              <Logo height={40} />
+              <span className="wordmark">Benih</span>
             </Link>
             <Nav />
             <LangSelect />
