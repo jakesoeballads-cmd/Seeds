@@ -1,5 +1,6 @@
 'use client';
 
+import * as Dialog from '@radix-ui/react-dialog';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useI18n } from './I18nProvider';
 
@@ -7,23 +8,13 @@ import { useI18n } from './I18nProvider';
 export function Gallery({ photos }: { photos: string[] }) {
   const { t } = useI18n();
   const [index, setIndex] = useState<number | null>(null);
-  const opener = useRef<HTMLButtonElement | null>(null);
-  const box = useRef<HTMLDivElement>(null);
-  const closeBtn = useRef<HTMLButtonElement>(null);
   const startX = useRef<number | null>(null);
   const n = photos.length;
   const alt = (i: number) => (n > 1 ? t('photo.n', { n: i + 1 }) : t('photo.one'));
 
   const show = useCallback((i: number) => setIndex(((i % n) + n) % n), [n]);
-  const close = useCallback(() => {
-    setIndex(null);
-    opener.current?.focus();
-  }, []);
-
-  function open(i: number, e: React.MouseEvent<HTMLButtonElement>) {
-    opener.current = e.currentTarget;
-    setIndex(i);
-  }
+  // Radix Dialog mengurus fokus (terkunci di dialog, kembali ke foto saat ditutup), Esc, dan kunci gulir.
+  const close = useCallback(() => setIndex(null), []);
 
   const isOpen = index !== null;
 
@@ -31,31 +22,17 @@ export function Gallery({ photos }: { photos: string[] }) {
   useEffect(() => {
     if (!isOpen) return;
     document.body.classList.add('lightbox-open');
-    closeBtn.current?.focus();
     return () => document.body.classList.remove('lightbox-open');
   }, [isOpen]);
 
   function onKeyDown(e: React.KeyboardEvent) {
     if (index === null) return;
-    if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowLeft') show(index - 1);
     else if (e.key === 'ArrowRight') show(index + 1);
-    else if (e.key === 'Tab') {
-      // Fokus tetap di dalam dialog.
-      const focusable = Array.from(box.current?.querySelectorAll<HTMLButtonElement>('button') ?? []);
-      const pos = focusable.indexOf(document.activeElement as HTMLButtonElement);
-      if (e.shiftKey && pos <= 0) {
-        e.preventDefault();
-        focusable[focusable.length - 1]?.focus();
-      } else if (!e.shiftKey && pos === focusable.length - 1) {
-        e.preventDefault();
-        focusable[0]?.focus();
-      }
-    }
   }
 
   const thumb = (i: number, extra?: number) => (
-    <button type="button" className="gallery-item" onClick={(e) => open(i, e)} aria-label={t('lb.open', { n: i + 1, total: n })}>
+    <button type="button" className="gallery-item" onClick={() => setIndex(i)} aria-label={t('lb.open', { n: i + 1, total: n })}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photos[i]} alt={alt(i)} loading={i ? 'lazy' : undefined} />
       {extra ? (
@@ -81,14 +58,12 @@ export function Gallery({ photos }: { photos: string[] }) {
       ) : (
         <div className="gallery single">{thumb(0)}</div>
       )}
-      {isOpen && (
-        <div
-          ref={box}
+      <Dialog.Root open={isOpen} onOpenChange={(o) => !o && close()}>
+        <Dialog.Portal>
+        {isOpen && (
+        <Dialog.Content
           className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          tabIndex={-1}
-          aria-label={t('lb.caption', { n: index + 1, total: n })}
+          aria-describedby={undefined}
           onKeyDown={onKeyDown}
           onClick={(e) => {
             const tag = (e.target as HTMLElement).tagName;
@@ -104,14 +79,15 @@ export function Gallery({ photos }: { photos: string[] }) {
             startX.current = null;
           }}
         >
+          <Dialog.Title className="visually-hidden">{t('lb.caption', { n: index + 1, total: n })}</Dialog.Title>
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photos[index]} alt={alt(index)} />
             <figcaption aria-live="polite">{t('lb.caption', { n: index + 1, total: n })}</figcaption>
           </figure>
-          <button ref={closeBtn} type="button" className="lb-close" aria-label={t('lb.close')} onClick={close}>
+          <Dialog.Close className="lb-close" aria-label={t('lb.close')}>
             ×
-          </button>
+          </Dialog.Close>
           {n > 1 && (
             <>
               <button type="button" className="lb-prev" aria-label={t('lb.prev')} onClick={() => show(index - 1)}>
@@ -122,8 +98,10 @@ export function Gallery({ photos }: { photos: string[] }) {
               </button>
             </>
           )}
-        </div>
-      )}
+        </Dialog.Content>
+        )}
+        </Dialog.Portal>
+      </Dialog.Root>
     </>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useRef, useState } from 'react';
 import { AVATAR_SIDE, compressPhoto } from '@/lib/compress';
 import { useI18n } from './I18nProvider';
@@ -77,10 +78,13 @@ export function AvatarCropper({ file, onCancel, onDone }: { file: File; onCancel
   }
 
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label={t('crop.title')}>
-      <div className="card stack tight cropper">
-        <h2>{t('crop.title')}</h2>
-        <p className="muted">{t('crop.help')}</p>
+    // Radix Dialog: fokus terkunci di dialog, Esc membatalkan (kecuali sedang menyimpan).
+    <Dialog.Root open onOpenChange={(o) => !o && !busy && onCancel()}>
+      <Dialog.Portal>
+      <Dialog.Overlay className="modal" />
+      <Dialog.Content className="modal-content card stack tight cropper">
+        <Dialog.Title>{t('crop.title')}</Dialog.Title>
+        <Dialog.Description className="muted">{t('crop.help')}</Dialog.Description>
         <div
           className="crop-frame"
           style={{ width: FRAME, height: FRAME }}
@@ -127,7 +131,8 @@ export function AvatarCropper({ file, onCancel, onDone }: { file: File; onCancel
             {t('crop.cancel')}
           </button>
         </div>
-      </div>
-    </div>
+      </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
