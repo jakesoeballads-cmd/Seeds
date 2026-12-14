@@ -1446,5 +1446,17 @@
   "sr.csv.sewa": "Sewa",
   "sr.csv.thrift": "Thrift",
   "sr.err.stock": "Barang tidak cukup untuk tanggal itu.",
-  "dash.books": "Buku kerja"
+  "dash.books": "Buku kerja",
+  "home.eyebrow": "Ruang temu penggiat lingkungan",
+  "home.heroA": "Aksi kecil,",
+  "home.heroEm": "berakar",
+  "home.heroB": "panjang.",
+  "home.next": "Kegiatan terdekat",
+  "home.stepsEyebrow": "Cara kerjanya",
+  "home.stepsTitle": "Dari satu ajakan, jadi gerakan bersama.",
+  "home.step1": "Temukan kegiatan",
+  "home.orgEyebrow": "Untuk organisasi",
+  "home.orgTitle": "Buku kerja untuk organisasimu.",
+  "home.orgText": "Bank sampah, koperasi, sekolah Adiwiyata, kampung iklim, dan komunitas lain bisa mencatat kerja hariannya di Benih, lalu mencetak laporannya kapan saja.",
+  "home.orgCta": "Daftarkan organisasi"
 }

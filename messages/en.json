@@ -1479,5 +1479,17 @@
   "sr.csv.sewa": "Rentals",
   "sr.csv.thrift": "Thrift",
   "sr.err.stock": "Not enough items available for those dates.",
-  "dash.books": "Workbooks"
+  "dash.books": "Workbooks",
+  "home.eyebrow": "A meeting place for environmental doers",
+  "home.heroA": "Small acts,",
+  "home.heroEm": "deep",
+  "home.heroB": "roots.",
+  "home.next": "Coming up nearby",
+  "home.stepsEyebrow": "How it works",
+  "home.stepsTitle": "From one invitation to a shared movement.",
+  "home.step1": "Find an activity",
+  "home.orgEyebrow": "For organisations",
+  "home.orgTitle": "Workbooks for your organisation.",
+  "home.orgText": "Waste banks, cooperatives, Adiwiyata schools, climate villages and other communities can record their daily work on Benih and print reports any time.",
+  "home.orgCta": "Register your organisation"
 }

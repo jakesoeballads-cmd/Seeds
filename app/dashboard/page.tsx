@@ -10,28 +10,9 @@ import { getUser } from '@/lib/supabase/server';
 import type { Activity, JoinWithActivity } from '@/lib/types';
 import { getWallet } from '@/lib/wallet';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { mdiChevronRight, mdiBankOutline, mdiToolboxOutline, mdiHandHeartOutline, mdiHandshake, mdiHeart, mdiPineTree, mdiSchoolOutline, mdiStorefrontOutline, mdiWeatherPartlyRainy, mdiRecycle, mdiSprout, mdiTree } from '@mdi/js';
-import { WASTE_FIELDS } from '@/lib/bank-sampah';
-import { SHOP_FIELDS } from '@/lib/toko-hijau';
-import { ADW_FIELDS } from '@/lib/adiwiyata';
-import { PK_FIELDS } from '@/lib/proklim';
-import { RV_FIELDS } from '@/lib/relawan';
-import { KOP_FIELDS } from '@/lib/koperasi';
-import { SRV_FIELDS } from '@/lib/servis-sewa';
-import { ECO_FIELDS } from '@/lib/wisata-hijau';
+import { mdiChevronRight, mdiHandshake, mdiHeart, mdiSprout, mdiTree } from '@mdi/js';
 import { Icon } from '@/components/Icon';
-
-// Buku kerja muncul bila bidang di profil cocok. key = awalan i18n ({key}.title, {key}.dashCard).
-const TOOLS = [
-  { key: 'bs', href: '/bank-sampah', icon: mdiRecycle, fields: WASTE_FIELDS },
-  { key: 'wh', href: '/wisata-hijau', icon: mdiPineTree, fields: ECO_FIELDS },
-  { key: 'th', href: '/toko-hijau', icon: mdiStorefrontOutline, fields: SHOP_FIELDS },
-  { key: 'aw', href: '/adiwiyata', icon: mdiSchoolOutline, fields: ADW_FIELDS },
-  { key: 'pk', href: '/proklim', icon: mdiWeatherPartlyRainy, fields: PK_FIELDS },
-  { key: 'rv', href: '/relawan', icon: mdiHandHeartOutline, fields: RV_FIELDS },
-  { key: 'ko', href: '/koperasi', icon: mdiBankOutline, fields: KOP_FIELDS },
-  { key: 'sr', href: '/servis-sewa', icon: mdiToolboxOutline, fields: SRV_FIELDS },
-] as { key: string; href: string; icon: string; fields: readonly string[] }[];
+import { TOOLS } from '@/lib/tools';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 export const dynamic = 'force-dynamic';
