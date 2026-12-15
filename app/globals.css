@@ -571,6 +571,12 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku food bank (/food-bank) ───────────── */
+.fb-urgent { border-color: var(--warn); background: var(--warn-soft); }
+.eco-badge.fb-fate-in, .eco-badge.fb-fate-salur { color: var(--sekunder); }
+.eco-badge.fb-fate-kompos, .eco-badge.fb-fate-pakan { color: var(--warn); }
+.eco-badge.fb-fate-buang { color: var(--danger); }
+
 /* ───────────── Buku lumbung pangan (/lumbung) ───────────── */
 .lb-big { font-size: 1.35rem; }
 .kb-plot.lb-low { border-color: var(--danger); background: var(--danger-soft); }
