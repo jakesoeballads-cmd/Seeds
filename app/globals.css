@@ -571,6 +571,16 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku KTH & agroforestri (/kth) ───────────── */
+.kt-table input[type="number"] { max-width: 110px; }
+.kt-table select { min-width: 130px; }
+.kt-sub { display: block; padding-top: 2px; }
+.kt-check { align-items: end; flex-wrap: wrap; flex-direction: row; gap: 8px; }
+.kt-check label { flex: 1 1 120px; }
+.eco-badge.kt-good { color: var(--sekunder); }
+.eco-badge.kt-mid { color: var(--warn); }
+.eco-badge.kt-low { color: var(--danger); }
+
 /* ───────────── Buku tani organik (/tani-organik) ───────────── */
 .og-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; padding: 1px 6px; border-radius: 4px; background: var(--soft); white-space: nowrap; }
 .og-lands input[type="number"] { max-width: 110px; }

@@ -1,8 +1,9 @@
-import { mdiBankOutline, mdiHandHeartOutline, mdiLeafCircleOutline, mdiSproutOutline, mdiPineTree, mdiRecycle, mdiSchoolOutline, mdiStorefrontOutline, mdiToolboxOutline, mdiWeatherPartlyRainy } from '@mdi/js';
+import { mdiBankOutline, mdiForest, mdiHandHeartOutline, mdiLeafCircleOutline, mdiSproutOutline, mdiPineTree, mdiRecycle, mdiSchoolOutline, mdiStorefrontOutline, mdiToolboxOutline, mdiWeatherPartlyRainy } from '@mdi/js';
 import { ADW_FIELDS } from './adiwiyata';
 import { WASTE_FIELDS } from './bank-sampah';
 import { KB_FIELDS } from './kebun';
 import { KOP_FIELDS } from './koperasi';
+import { KT_FIELDS } from './kth';
 import { PK_FIELDS } from './proklim';
 import { RV_FIELDS } from './relawan';
 import { SRV_FIELDS } from './servis-sewa';
@@ -22,4 +23,5 @@ export const TOOLS: { key: string; href: string; icon: string; fields: readonly 
   { key: 'sr', href: '/servis-sewa', icon: mdiToolboxOutline, fields: SRV_FIELDS },
   { key: 'kb', href: '/kebun', icon: mdiSproutOutline, fields: KB_FIELDS },
   { key: 'og', href: '/tani-organik', icon: mdiLeafCircleOutline, fields: OG_FIELDS },
+  { key: 'kt', href: '/kth', icon: mdiForest, fields: KT_FIELDS },
 ];
