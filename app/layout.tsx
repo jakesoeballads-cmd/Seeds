@@ -4,6 +4,7 @@ import './globals.css';
 import { I18nProvider } from '@/components/I18nProvider';
 import { LangSelect } from '@/components/LangSelect';
 import { Nav } from '@/components/Nav';
+import { Sidebar } from '@/components/Sidebar';
 import { Logo } from '@/components/Logo';
 import { TiltCards } from '@/components/TiltCards';
 import { InstallApp } from '@/components/InstallApp';
@@ -31,7 +32,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#1b4965',
+  themeColor: '#174c39',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -44,7 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Raleway:wght@400;500;600;700&display=swap"
         />
       </head>
       <body>
@@ -52,11 +53,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {!isSupabaseConfigured && <div className="notice">{t(supabaseConfigInvalid ? 'setup.invalid' : 'setup.notice')}</div>}
           <header className="topbar">
             <Link className="brand" href="/" aria-label={t('brand.label')}>
-              <Logo />
+              <Logo height={40} />
+              <span className="wordmark">Benih</span>
             </Link>
             <Nav />
             <LangSelect />
           </header>
+          <Sidebar />
           <main className="container">{children}</main>
           <TiltCards />
           <footer className="footer">

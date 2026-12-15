@@ -1,0 +1,21 @@
+import { mdiBankOutline, mdiHandHeartOutline, mdiPineTree, mdiRecycle, mdiSchoolOutline, mdiStorefrontOutline, mdiToolboxOutline, mdiWeatherPartlyRainy } from '@mdi/js';
+import { ADW_FIELDS } from './adiwiyata';
+import { WASTE_FIELDS } from './bank-sampah';
+import { KOP_FIELDS } from './koperasi';
+import { PK_FIELDS } from './proklim';
+import { RV_FIELDS } from './relawan';
+import { SRV_FIELDS } from './servis-sewa';
+import { SHOP_FIELDS } from './toko-hijau';
+import { ECO_FIELDS } from './wisata-hijau';
+
+// Buku kerja organisasi. Muncul di dashboard bila bidang di profil cocok. key = awalan i18n ({key}.title, {key}.dashCard).
+export const TOOLS: { key: string; href: string; icon: string; fields: readonly string[] }[] = [
+  { key: 'bs', href: '/bank-sampah', icon: mdiRecycle, fields: WASTE_FIELDS },
+  { key: 'wh', href: '/wisata-hijau', icon: mdiPineTree, fields: ECO_FIELDS },
+  { key: 'th', href: '/toko-hijau', icon: mdiStorefrontOutline, fields: SHOP_FIELDS },
+  { key: 'aw', href: '/adiwiyata', icon: mdiSchoolOutline, fields: ADW_FIELDS },
+  { key: 'pk', href: '/proklim', icon: mdiWeatherPartlyRainy, fields: PK_FIELDS },
+  { key: 'rv', href: '/relawan', icon: mdiHandHeartOutline, fields: RV_FIELDS },
+  { key: 'ko', href: '/koperasi', icon: mdiBankOutline, fields: KOP_FIELDS },
+  { key: 'sr', href: '/servis-sewa', icon: mdiToolboxOutline, fields: SRV_FIELDS },
+];

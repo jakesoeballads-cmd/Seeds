@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { loadGoogleMaps, type GoogleNs, type MapProps } from '@/lib/maps';
 import { useI18n } from './I18nProvider';
 
-const PIN = '#d93025';
+const PIN = '#c35430';
 const pinIcon = (g: GoogleNs, active: boolean) => {
   const w = active ? 36 : 28;
   const h = active ? 46 : 36;

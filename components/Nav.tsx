@@ -1,19 +1,18 @@
 import Link from 'next/link';
-import { mdiHandHeart } from '@mdi/js';
+import { mdiHandHeart, mdiPlus } from '@mdi/js';
 import { getI18n } from '@/lib/i18n-server';
-import { isAdmin } from '@/lib/admin';
-import { getUnreadCount } from '@/lib/social';
-import { getUser } from '@/lib/supabase/server';
+import { getNavData } from '@/lib/nav-data';
 import { PAYMENTS_ENABLED } from '@/lib/features';
+import { AccountMenu } from './AccountMenu';
 import { BottomNav } from './BottomNav';
 import { Icon } from './Icon';
-import { UnreadBadge } from './UnreadBadge';
+import { NavLinks } from './NavLinks';
 
 export async function Nav() {
   const { t } = await getI18n();
-  const { supabase, user } = await getUser();
+  const nav = await getNavData();
 
-  if (!user) {
+  if (!nav) {
     return (
       <>
       <BottomNav userId={null} unread={0} />
@@ -23,29 +22,31 @@ export async function Nav() {
             <Icon path={mdiHandHeart} className="leaf" /> {t('nav.donate')}
           </Link>
         )}
-        <Link className="navlink" href="/cari">{t('nav.search')}</Link>
-        <Link className="navlink" href="/masuk">{t('nav.login')}</Link>
+        <NavLinks items={[{ href: '/cari', label: t('nav.search') }]} />
+        <Link className="btn small" href="/masuk">{t('nav.login')}</Link>
       </nav>
       </>
     );
   }
 
-  const [unread, admin] = await Promise.all([getUnreadCount(supabase), isAdmin(supabase)]);
+  const { userId, unread, admin, name } = nav;
 
   return (
     <>
-    <BottomNav userId={user.id} unread={unread} />
+    <BottomNav userId={userId} unread={unread} />
     <nav className="main-nav">
-      <Link className="navlink" href="/cari">{t('nav.search')}</Link>
-      <Link className="navlink" href="/dashboard">{t('nav.dashboard')}</Link>
-      <Link className="navlink" href="/buat">{t('nav.create')}</Link>
-      <Link className="navlink nav-badge" href="/pesan">
-        {t('nav.messages')} <UnreadBadge initial={unread} />
+      <NavLinks
+        unread={unread}
+        items={[
+          { href: '/cari', label: t('nav.search') },
+          { href: '/dashboard', label: t('nav.dashboard') },
+          { href: '/pesan', label: t('nav.messages'), badge: true },
+        ]}
+      />
+      <Link className="btn small aksen nav-cta" href="/buat">
+        <Icon path={mdiPlus} /> {t('nav.create')}
       </Link>
-      {admin && <Link className="navlink" href="/admin">{t('nav.admin')}</Link>}
-      <form action="/keluar" method="post">
-        <button className="navlink" type="submit">{t('nav.logout')}</button>
-      </form>
+      <AccountMenu name={name} userId={userId} admin={admin} />
     </nav>
     </>
   );

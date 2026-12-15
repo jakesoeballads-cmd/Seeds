@@ -1,43 +1,64 @@
 import Link from 'next/link';
-import { Features } from '@/components/Features';
 import { NearbyActivities } from '@/components/NearbyActivities';
-import { PlayOnView } from '@/components/PlayOnView';
-import { GlobeHero } from '@/components/GlobeHero';
 import { Icon } from '@/components/Icon';
-import { mdiAccountGroup, mdiPlusCircle } from '@mdi/js';
+import { mdiAccountGroup, mdiArrowRight, mdiPlus } from '@mdi/js';
 import { getUpcomingActivities } from '@/lib/data';
 import { getI18n } from '@/lib/i18n-server';
 import { getUser } from '@/lib/supabase/server';
+import { TOOLS } from '@/lib/tools';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const { t, f } = await getI18n();
+  const { t } = await getI18n();
   const [{ user }, { activities, error }] = await Promise.all([getUser(), getUpcomingActivities()]);
+  // Bento organisasi: tiga buku pertama ditampilkan, sisanya diringkas dalam satu kartu.
+  const shown = TOOLS.slice(0, 3);
+  const rest = TOOLS.slice(3);
 
   return (
-    <div className="stack">
-      <GlobeHero>
-        <div className="inner">
-          <h1>{t('home.welcomeTitle')}</h1>
+    <div className="stack home">
+      <section className="home-hero">
+        <div>
+          <h1>
+            {t('home.heroA')} <em>{t('home.heroEm')}</em> {t('home.heroB')}
+          </h1>
           <p>{t('home.welcomeText')}</p>
-          <Link className="btn aksen lg" href={user ? '/buat' : '/daftar'}>
-            <Icon path={user ? mdiPlusCircle : mdiAccountGroup} />
-            {user ? t('home.ctaCreate') : t('home.ctaJoin')}
+        </div>
+        <Link className="btn aksen lg" href={user ? '/buat' : '/daftar'}>
+          <Icon path={user ? mdiPlus : mdiAccountGroup} />
+          {user ? t('home.ctaCreate') : t('home.ctaJoin')}
+        </Link>
+      </section>
+
+      <section aria-label={t('home.programs')}>
+        {error && <p className="alert error">{t('err.loadActivities')}</p>}
+        <NearbyActivities activities={activities} userId={user?.id ?? null} />
+      </section>
+
+      <section className="org-bento">
+        <div className="bento lead">
+          <div>
+            <p className="eyebrow">{t('home.orgEyebrow')}</p>
+            <h2>{t('home.orgTitle')}</h2>
+            <p>{t('home.orgText')}</p>
+          </div>
+          <Link className="btn lg" href={user ? '/dashboard' : '/daftar'}>
+            {user ? t('dash.toolsTitle') : t('home.orgCta')} <Icon path={mdiArrowRight} />
           </Link>
-          <span className="tagline">{t('home.tagline')}</span>
         </div>
-      </GlobeHero>
-      <PlayOnView className="band full-bleed">
-        <div className="inner">
-          <h2>{t('home.nearTitle')}</h2>
-          <p className="welcome-text">{t('home.nearText')}</p>
-          <Features t={t} />
+        {shown.map((x) => (
+          <div className="bento" key={x.key}>
+            <span className="bento-ic"><Icon path={x.icon} /></span>
+            <h3>{t(x.key + '.title')}</h3>
+            <p>{t(x.key + '.dashCard')}</p>
+          </div>
+        ))}
+        <div className="bento more">
+          <h3>{t('home.moreBooks', { n: rest.length })}</h3>
+          <p>{rest.map((x) => t(x.key + '.title')).join(' · ')}</p>
         </div>
-      </PlayOnView>
-      <h2 style={{ margin: '16px 0 0' }}>{t('home.programs')}</h2>
-      {error && <p className="alert error">{t('err.loadActivities')}</p>}
-      <NearbyActivities activities={activities} userId={user?.id ?? null} />
+      </section>
     </div>
   );
 }
