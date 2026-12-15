@@ -571,6 +571,20 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku persemaian (/persemaian) ───────────── */
+.ps-batches > li { display: grid; gap: .35rem; padding: .8rem 0; }
+.ps-batches > li p { margin: 0; }
+.ps-batches .eco-badge { white-space: nowrap; }
+.ps-nums { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.ps-nums small { display: block; font-size: .75rem; }
+.ps-late { color: var(--warn); font-weight: 600; }
+.ps-check { align-items: flex-end; }
+.ps-check input { max-width: 150px; }
+.ps-latin { font-style: italic; font-size: .8rem; margin-top: .25rem; }
+.eco-badge.ps-st-siap, .eco-badge.ps-o-jual, .eco-badge.ps-o-donasi, .eco-badge.ps-o-tanam { color: var(--sekunder); }
+.eco-badge.ps-st-cek { color: var(--warn); }
+.eco-badge.ps-st-habis, .eco-badge.ps-o-mati { color: var(--danger); }
+
 /* ───────────── Buku food bank (/food-bank) ───────────── */
 .fb-urgent { border-color: var(--warn); background: var(--warn-soft); }
 .eco-badge.fb-fate-in, .eco-badge.fb-fate-salur { color: var(--sekunder); }
