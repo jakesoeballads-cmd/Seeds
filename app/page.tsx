@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { NearbyActivities } from '@/components/NearbyActivities';
+import { GlobeBinary } from '@/components/GlobeBinary';
 import { Icon } from '@/components/Icon';
 import { mdiAccountGroup, mdiArrowRight, mdiPlus } from '@mdi/js';
 import { getUpcomingActivities } from '@/lib/data';
@@ -19,16 +20,17 @@ export default async function HomePage() {
   return (
     <div className="stack home">
       <section className="home-hero">
-        <div>
+        <div className="hero-copy">
           <h1>
             {t('home.heroA')} <em>{t('home.heroEm')}</em> {t('home.heroB')}
           </h1>
           <p>{t('home.welcomeText')}</p>
+          <Link className="btn aksen lg" href={user ? '/buat' : '/daftar'}>
+            <Icon path={user ? mdiPlus : mdiAccountGroup} />
+            {user ? t('home.ctaCreate') : t('home.ctaJoin')}
+          </Link>
         </div>
-        <Link className="btn aksen lg" href={user ? '/buat' : '/daftar'}>
-          <Icon path={user ? mdiPlus : mdiAccountGroup} />
-          {user ? t('home.ctaCreate') : t('home.ctaJoin')}
-        </Link>
+        <GlobeBinary points={activities.filter((a) => a.lat != null && a.lng != null).map((a) => [a.lat, a.lng])} />
       </section>
 
       <section aria-label={t('home.programs')}>
