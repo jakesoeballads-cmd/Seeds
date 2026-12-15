@@ -5,7 +5,7 @@
  */
 
 /** Bidang profil (lib/entities.ts) yang memunculkan kartu Buku toko hijau di dashboard. */
-export const SHOP_FIELDS = ['zero_waste', 'produk_lokal', 'organik'];
+export const SHOP_FIELDS = ['zero_waste', 'produk_lokal', 'organik', 'toko_curah'];
 
 export const SHOP_UNITS = ['pcs', 'kg', 'gram', 'liter', 'ml'] as const;
 export type ShopUnit = (typeof SHOP_UNITS)[number];

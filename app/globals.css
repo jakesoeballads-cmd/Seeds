@@ -571,6 +571,20 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku lumbung pangan (/lumbung) ───────────── */
+.lb-big { font-size: 1.35rem; }
+.kb-plot.lb-low { border-color: var(--danger); background: var(--danger-soft); }
+.lb-meter { display: block; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.lb-meter > span { display: block; height: 100%; background: var(--sekunder); }
+.lb-low .lb-meter > span { background: var(--danger); }
+.lb-dir { min-width: 56px; }
+.eco-badge.lb-in { color: var(--sekunder); }
+.eco-badge.lb-out { color: var(--warn); }
+.eco-badge.lb-st-terlambat { color: var(--danger); }
+.eco-badge.lb-st-berjalan { color: var(--sekunder); }
+.lb-report th, .lb-report td { white-space: nowrap; }
+.lb-breakdown { margin: 0; padding-left: 1.1em; }
+
 /* ───────────── Buku KTH & agroforestri (/kth) ───────────── */
 .kt-table input[type="number"] { max-width: 110px; }
 .kt-table select { min-width: 130px; }
