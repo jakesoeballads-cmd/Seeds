@@ -2,15 +2,14 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DEFAULT_CENTER, RADII, distanceKm } from '@/lib/constants';
+import { CATEGORIES, DEFAULT_CENTER, RADII, distanceKm } from '@/lib/constants';
 import { geocode } from '@/lib/maps';
-import { photosOf } from '@/lib/scene';
 import type { Activity } from '@/lib/types';
 import { PAYMENTS_ENABLED } from '@/lib/features';
 import { ActivityMap } from './ActivityMap';
 import { ProgressBar, collectedText, when } from './ActivityBits';
 import { useI18n } from './I18nProvider';
-import { mdiMapMarker, mdiSprout } from '@mdi/js';
+import { mdiAccountMultiple, mdiMapMarker, mdiPlus, mdiSprout } from '@mdi/js';
 import { Icon } from './Icon';
 
 export function NearbyActivities({ activities, userId }: { activities: Activity[]; userId: string | null }) {
@@ -18,6 +17,7 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
   const [center, setCenter] = useState(DEFAULT_CENTER);
   const [located, setLocated] = useState<boolean | null>(null);
   const [radius, setRadius] = useState<number>(25);
+  const [cat, setCat] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   // Diisi saat pengunjung mencari lokasi lain (mis. dari Jerman mencari Bandung).
   const [place, setPlace] = useState<string | null>(null);
@@ -83,9 +83,9 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
     () =>
       activities
         .map((a) => ({ ...a, km: distanceKm(center, a) }))
-        .filter((a) => a.km <= radius)
+        .filter((a) => a.km <= radius && (!cat || a.category === cat))
         .sort((a, b) => a.km - b.km),
-    [activities, center, radius],
+    [activities, center, radius, cat],
   );
 
   const pins = useMemo(() => list.map((a) => ({ id: a.id, title: a.title, lat: a.lat, lng: a.lng })), [list]);
@@ -104,29 +104,41 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
       : t('home.none');
 
   return (
-    <div className="stack tight">
-      <form className="search-bar" role="search" onSubmit={search}>
-        <label className="visually-hidden" htmlFor="cari">
-          {t('search.label')}
-        </label>
-        <input ref={input} id="cari" name="q" type="search" autoComplete="off" placeholder={t('search.ph')} />
-        <button className="btn" type="submit" disabled={searching}>
-          {t('search.btn')}
-        </button>
-        <button className="btn ghost" type="button" onClick={myLocation}>
-          <Icon path={mdiMapMarker} /> {t('search.mine')}
-        </button>
-      </form>
+    <div className="near">
+      <div className="near-tools">
+        <div className="chips" role="group" aria-label={t('home.list')}>
+          <button type="button" className={'chip' + (cat ? '' : ' on')} aria-pressed={!cat} onClick={() => setCat(null)}>
+            {t('cari.all')}
+          </button>
+          {CATEGORIES.map((c) => (
+            <button key={c} type="button" className={'chip' + (cat === c ? ' on' : '')} aria-pressed={cat === c} onClick={() => setCat(c)}>
+              {t('cat.' + c)}
+            </button>
+          ))}
+        </div>
+        <form className="search-bar" role="search" onSubmit={search}>
+          <label className="visually-hidden" htmlFor="cari">
+            {t('search.label')}
+          </label>
+          <input ref={input} id="cari" name="q" type="search" autoComplete="off" placeholder={t('search.ph')} />
+          <button className="btn" type="submit" disabled={searching}>
+            {t('search.btn')}
+          </button>
+          <button className="btn ghost" type="button" onClick={myLocation}>
+            <Icon path={mdiMapMarker} /> {t('search.mine')}
+          </button>
+        </form>
+      </div>
       {searchMsg && (
         <p className="muted" role="status" style={{ margin: 0 }}>
           {searchMsg}
         </p>
       )}
-      <div className="map-layout">
+      <div className="near-split">
         <ActivityMap center={center} pins={pins} activeId={activeId} onSelect={select} showYou={!place} zoom={radius > 25 ? 10 : 11} />
-        <aside>
-          <div className="list-header">
-            <h3 style={{ margin: 0 }}>{t('home.list')}</h3>
+        <aside className="near-list">
+          <div className="near-head">
+            <strong>{countText}</strong>
             <select aria-label={t('home.radius')} value={radius} onChange={(e) => setRadius(Number(e.target.value))}>
               {RADII.map((r) => (
                 <option key={r} value={r}>
@@ -135,40 +147,48 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
               ))}
             </select>
           </div>
-          {located === false && !place && <p className="muted" style={{ fontSize: '.85rem' }}>{t('home.locFallback')}</p>}
-          <p className="muted">{countText}</p>
-          <ul className="program-list">
+          {located === false && !place && <p className="muted near-note">{t('home.locFallback')}</p>}
+          {list.length === 0 && (
+            <div className="near-empty">
+              <Link className="btn aksen" href="/buat">
+                <Icon path={mdiPlus} /> {t('home.ctaCreate')}
+              </Link>
+            </div>
+          )}
+          <ul className="ev-list">
             {list.map((a) => {
               const own = userId === a.owner_id;
+              const d = new Date(a.date + 'T00:00:00');
               return (
-                <li key={a.id} id={'item-' + a.id} className={activeId === a.id ? 'active' : ''}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="thumb" src={photosOf(a)[0]} alt="" loading="lazy" />
+                <li key={a.id} id={'item-' + a.id} className={activeId === a.id ? 'on' : ''} onClick={() => setActiveId(a.id)}>
+                  <span className="date-block" aria-hidden="true">
+                    <small>{d.toLocaleDateString(lang, { weekday: 'short' })}</small>
+                    <b>{d.getDate()}</b>
+                  </span>
                   <div>
                     <h3>
-                      <Link href={`/kegiatan/${a.id}`} style={{ fontWeight: 700 }}>{a.title}</Link>
+                      <Link href={`/kegiatan/${a.id}`}>{a.title}</Link>
                     </h3>
-                    <p>
-                      {t('by', { name: '' })}
+                    <p className="muted">
                       {a.org_contact ? (
-                        <strong>{a.org_name}</strong>
+                        a.org_name
                       ) : (
                         <Link className="org-link" href={`/member/${a.owner_id}`}>
-                          <strong>{own ? t('me.you') : a.org_name}</strong>
+                          {own ? t('me.you') : a.org_name}
                         </Link>
                       )}{' '}
-                      <span className="org-type">{t('org.' + a.org_type)}</span>
+                      · {f.km(a.km)} km · {when(t, f, a)}
                     </p>
-                    <p className="muted">
-                      {a.location_name} · {f.km(a.km)} km · {when(t, f, a)}
+                    <p className="tags">
+                      <span className="tag">{t('cat.' + a.category)}</span>
+                      {a.max_participants ? (
+                        <span className="tag warm">
+                          <Icon path={mdiAccountMultiple} /> {f.num(a.participant_count)}/{f.num(a.max_participants)}
+                        </span>
+                      ) : null}
                     </p>
                     <ProgressBar a={a} />
                     {PAYMENTS_ENABLED && <p className="muted"><Icon path={mdiSprout} /> {collectedText(t, f, a)}</p>}
-                    <div className="row" style={{ marginTop: 6 }}>
-                      <Link className="btn small" href={`/kegiatan/${a.id}`}>
-                        {own ? t('btn.manage') : t('btn.viewJoin')}
-                      </Link>
-                    </div>
                   </div>
                 </li>
               );

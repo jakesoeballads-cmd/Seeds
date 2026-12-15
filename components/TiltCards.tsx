@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 // Kartu yang ikut miring: fitur beranda, kartu kegiatan, dan kotak angka di dasbor/profil.
-const TILT = '.program-list li, .stat';
+const TILT = '.stat';
 const MAX = 6;
 
 function setTilt(el: HTMLElement, px: number, py: number) {
