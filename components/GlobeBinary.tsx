@@ -40,6 +40,7 @@ export function GlobeBinary({ points }: { points: [number, number][] }) {
     const css = getComputedStyle(cv);
     const ink = css.getPropertyValue('--globe-ink').trim() || '#9fd8b5';
     const hot = css.getPropertyValue('--globe-hot').trim() || '#e58a66';
+    const ocean = [css.getPropertyValue('--globe-sea').trim() || '#2f7fb8', css.getPropertyValue('--globe-sea-deep').trim() || '#0c2f52'];
 
     const project = (v: number[]) => {
       const c = Math.cos(lon * RAD), s = Math.sin(lon * RAD);
@@ -57,6 +58,10 @@ export function GlobeBinary({ points }: { points: [number, number][] }) {
       const R = Math.min(w, h) * 0.46, cx = w / 2, cy = h / 2;
       const k = R / 220;
       const bin = modeRef.current === 'bin';
+      // Laut: bola biru dengan cahaya dari kiri atas.
+      const sea = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
+      sea.addColorStop(0, ocean[0]); sea.addColorStop(1, ocean[1]);
+      ctx.globalAlpha = 1; ctx.fillStyle = sea; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
       ctx.font = `600 ${Math.max(7, 9 * k)}px ui-monospace, Menlo, monospace`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = ink;

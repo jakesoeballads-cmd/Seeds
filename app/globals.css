@@ -757,13 +757,13 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .home { gap: 28px; }
 .eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--aksen); margin: 0 0 10px; }
 /* Hero gelap dua kolom: teks kiri, bola dunia biner kanan (components/GlobeBinary.tsx). */
-.home-hero { --globe-ink: #8fcbb0; --globe-hot: #e58a66; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px; padding: 40px 0 40px 44px; border-radius: calc(var(--radius) * 2); overflow: hidden; color: #eaf3ee;
+.home-hero { --globe-ink: #7fe08f; --globe-sea: #2f7fb8; --globe-sea-deep: #0c2f52; --globe-hot: #f0956e; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px; padding: 40px 0 40px 44px; border-radius: calc(var(--radius) * 2); overflow: hidden; color: #eaf3ee;
   background: radial-gradient(60% 80% at 78% 50%, #1d5a43 0%, transparent 70%), radial-gradient(40% 60% at 0% 0%, #174c39 0%, transparent 70%), #0b2a20; }
 .home-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -.025em; font-weight: 500; margin: 0; color: #fff; }
 .home-hero h1 em { color: var(--globe-hot); }
 .home-hero p { margin: 14px 0 24px; max-width: 46ch; color: #b9d2c6; font-size: 1.08rem; }
 .globe { position: relative; aspect-ratio: 1; width: 100%; max-width: 520px; justify-self: center; }
-.globe::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(143, 203, 176, .16), rgba(15, 55, 41, .35) 60%, transparent 72%); box-shadow: 0 0 80px 10px rgba(143, 203, 176, .12); }
+.globe::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; box-shadow: 0 0 70px 12px rgba(90, 170, 230, .28); }
 .globe canvas { position: relative; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
 .globe canvas:active { cursor: grabbing; }
 .globe-mode { position: absolute; right: 8px; bottom: 8px; font: 600 .75rem ui-monospace, monospace; color: #b9d2c6; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
