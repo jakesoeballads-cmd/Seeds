@@ -758,3 +758,25 @@ button.menu-item { width: 100%; border: 0; background: none; font: inherit; font
   .side-name { flex: 1; min-width: 0; color: #fff; font-weight: 600; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .side-foot .lang-select { background: transparent; color: #d6e3db; border-color: rgba(255, 255, 255, .2); }
 }
+
+/* ───────── Ringkasan buku kerja: bento (arah A) ─────────
+   Berlaku untuk semua buku (.bank). Angka pertama jadi kartu hijau besar di kiri,
+   angka lain bertumpuk di kanan. Jumlah kartu dihitung dengan :has(), 5+ kartu kembali ke grid biasa. */
+@media (min-width: 761px) {
+  .bank .stats { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .bank .stats > .stat:first-child { grid-row: span 2; justify-content: space-between; background: #174c39; border-color: #174c39; color: #fff; padding: 24px; }
+  .bank .stats:has(> .stat:nth-child(4)) > .stat:first-child { grid-row: span 3; }
+  .bank .stats:not(:has(> .stat:nth-child(3))) > .stat:first-child { grid-row: auto; }
+  .bank .stats:has(> .stat:nth-child(5)) { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .bank .stats:has(> .stat:nth-child(5)) > .stat:first-child { grid-row: auto; }
+}
+.bank .stats > .stat:first-child .stat-label { color: #e9a184; }
+.bank .stats > .stat:first-child .stat-value { color: #fff; font-size: clamp(2rem, 4vw, 3rem); }
+.bank .stats > .stat:first-child .stat-value .ico { color: #8fcbb0; }
+.bank .stats > .stat:first-child .muted { color: rgba(255, 255, 255, .78); }
+.bank .stats > .stat:first-child a { color: #fff; }
+/* Cetak laporan: latar tidak ikut tercetak, jadi kartu hijau kembali hitam di atas putih. */
+@media print {
+  .bank .stats > .stat:first-child { background: none; border-color: var(--border); color: inherit; }
+  .bank .stats > .stat:first-child .stat-label, .bank .stats > .stat:first-child .stat-value, .bank .stats > .stat:first-child .muted { color: inherit; }
+}
