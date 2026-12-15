@@ -4,6 +4,7 @@ import './globals.css';
 import { I18nProvider } from '@/components/I18nProvider';
 import { LangSelect } from '@/components/LangSelect';
 import { Nav } from '@/components/Nav';
+import { Sidebar } from '@/components/Sidebar';
 import { Logo } from '@/components/Logo';
 import { TiltCards } from '@/components/TiltCards';
 import { InstallApp } from '@/components/InstallApp';
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Nav />
             <LangSelect />
           </header>
+          <Sidebar />
           <main className="container">{children}</main>
           <TiltCards />
           <footer className="footer">

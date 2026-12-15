@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import { mdiHandHeart, mdiPlus } from '@mdi/js';
 import { getI18n } from '@/lib/i18n-server';
-import { isAdmin } from '@/lib/admin';
-import { getUnreadCount } from '@/lib/social';
-import { getUser } from '@/lib/supabase/server';
+import { getNavData } from '@/lib/nav-data';
 import { PAYMENTS_ENABLED } from '@/lib/features';
 import { AccountMenu } from './AccountMenu';
 import { BottomNav } from './BottomNav';
@@ -12,9 +10,9 @@ import { NavLinks } from './NavLinks';
 
 export async function Nav() {
   const { t } = await getI18n();
-  const { supabase, user } = await getUser();
+  const nav = await getNavData();
 
-  if (!user) {
+  if (!nav) {
     return (
       <>
       <BottomNav userId={null} unread={0} />
@@ -31,16 +29,11 @@ export async function Nav() {
     );
   }
 
-  const [unread, admin, { data: profile }] = await Promise.all([
-    getUnreadCount(supabase),
-    isAdmin(supabase),
-    supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle(),
-  ]);
-  const name = profile?.full_name || user.email?.split('@')[0] || '';
+  const { userId, unread, admin, name } = nav;
 
   return (
     <>
-    <BottomNav userId={user.id} unread={unread} />
+    <BottomNav userId={userId} unread={unread} />
     <nav className="main-nav">
       <NavLinks
         unread={unread}
@@ -53,7 +46,7 @@ export async function Nav() {
       <Link className="btn small aksen nav-cta" href="/buat">
         <Icon path={mdiPlus} /> {t('nav.create')}
       </Link>
-      <AccountMenu name={name} userId={user.id} admin={admin} />
+      <AccountMenu name={name} userId={userId} admin={admin} />
     </nav>
     </>
   );

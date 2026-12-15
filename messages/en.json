@@ -1478,5 +1478,6 @@
   "home.orgText": "Waste banks, cooperatives, Adiwiyata schools, climate villages and other communities can record their daily work on Benih and print reports any time.",
   "home.orgCta": "Register your organisation",
   "nav.account": "Account",
-  "home.moreBooks": "+{n} more workbooks"
+  "home.moreBooks": "+{n} more workbooks",
+  "nav.addBook": "Add workbook"
 }

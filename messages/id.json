@@ -1445,5 +1445,6 @@
   "home.orgText": "Bank sampah, koperasi, sekolah Adiwiyata, kampung iklim, dan komunitas lain bisa mencatat kerja hariannya di Benih, lalu mencetak laporannya kapan saja.",
   "home.orgCta": "Daftarkan organisasi",
   "nav.account": "Akun",
-  "home.moreBooks": "+{n} buku lain"
+  "home.moreBooks": "+{n} buku lain",
+  "nav.addBook": "Tambah buku"
 }

@@ -734,3 +734,27 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .menu-label .ico { width: 18px; height: 18px; color: var(--muted); }
 a.menu-item { text-decoration: none; }
 button.menu-item { width: 100%; border: 0; background: none; font: inherit; font-size: .92rem; text-align: left; }
+
+/* ───────── App shell (arah A) ─────────
+   Member yang sudah masuk, layar ≥1024px: menu samping hijau tua tetap, menu atas disembunyikan.
+   Di layar lebih kecil menu samping hilang dan menu atas/bawah biasa dipakai. */
+.sidebar { display: none; }
+@media (min-width: 1024px) {
+  body:has(.sidebar) { padding-left: 248px; }
+  body:has(.sidebar) .topbar { display: none; }
+  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 30; width: 248px; display: flex; flex-direction: column; gap: 4px; padding: 18px 12px 12px; background: #0f3729; color: #d6e3db; overflow-y: auto; }
+  .sidebar .brand { display: flex; align-items: center; gap: 10px; padding: 2px 10px 16px; text-decoration: none; }
+  .sidebar .wordmark { color: #fff; }
+  .side-cta { justify-content: center; margin: 0 4px 12px; }
+  .side-nav { display: flex; flex-direction: column; gap: 2px; }
+  .side-nav a { position: relative; display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: var(--radius-sm); color: inherit; text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .side-nav a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+  .side-nav a[aria-current] { background: rgba(255, 255, 255, .12); color: #fff; }
+  .side-nav a .ico { width: 20px; height: 20px; }
+  .side-nav a .count-badge { margin-left: auto; }
+  .side-title { margin: 18px 10px 6px; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8fb3a1; }
+  .side-nav a.side-add { opacity: .7; font-weight: 500; }
+  .side-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 6px 4px; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .side-name { flex: 1; min-width: 0; color: #fff; font-weight: 600; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side-foot .lang-select { background: transparent; color: #d6e3db; border-color: rgba(255, 255, 255, .2); }
+}
