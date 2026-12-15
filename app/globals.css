@@ -571,6 +571,22 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku kebun komunitas (/kebun) ───────────── */
+.kb-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.kb-plot { display: grid; gap: 2px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: var(--radius); }
+.kb-plot.on { border-style: solid; border-color: var(--sekunder); background: var(--soft); }
+.kb-qty { flex-wrap: nowrap; }
+.kb-qty input { flex: 1; min-width: 0; }
+.kb-qty select { width: auto; }
+.kb-plots input[type="number"] { max-width: 90px; }
+.eco-badge.kb-use-dijual { color: var(--action); }
+.eco-badge.kb-use-donasi { color: var(--sekunder); }
+.kb-bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; height: 160px; }
+.kb-bar { display: grid; grid-template-rows: auto 1fr auto; height: 100%; text-align: center; font-size: .75rem; }
+.kb-bar-b { align-self: end; background: var(--sekunder); border-radius: 4px 4px 0 0; min-height: 2px; }
+.kb-bar-v { color: var(--muted); }
+.kb-bar-m { color: var(--muted); padding-top: 4px; }
+@media print { .kb-bar-b { background: #555; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 /* ───────────── Buku thrift, servis & sewa (/servis-sewa) ───────────── */
 .srv-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .srv-board > div { background: var(--soft); border-radius: var(--radius); padding: 10px 12px; }
