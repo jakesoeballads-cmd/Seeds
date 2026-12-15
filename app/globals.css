@@ -571,6 +571,16 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku tani organik (/tani-organik) ───────────── */
+.og-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; padding: 1px 6px; border-radius: 4px; background: var(--soft); white-space: nowrap; }
+.og-lands input[type="number"] { max-width: 110px; }
+.og-lands td > .small-print { display: block; padding-top: 2px; }
+.kb-plot.og-konversi { border-style: solid; border-color: var(--warn); }
+.eco-badge.og-cert-expired { color: var(--danger); }
+.eco-badge.og-cert-soon { color: var(--warn); }
+.eco-badge.og-cert-ok, .eco-badge.og-cert-open { color: var(--sekunder); }
+.og-trace td { vertical-align: top; }
+
 /* ───────────── Buku kebun komunitas (/kebun) ───────────── */
 .kb-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .kb-plot { display: grid; gap: 2px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: var(--radius); }

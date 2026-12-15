@@ -1,11 +1,11 @@
 /**
- * Buku toko hijau: modul dashboard untuk toko zero waste, toko curah/isi ulang, dan produk lokal.
+ * Buku toko hijau: modul dashboard untuk toko zero waste, toko curah/isi ulang, produk lokal, dan toko organik.
  * Tabel dan fungsi database ada di supabase/tahap15-toko-hijau.sql.
  * File ini tanpa import alias agar bisa diuji langsung dengan `npm test`.
  */
 
 /** Bidang profil (lib/entities.ts) yang memunculkan kartu Buku toko hijau di dashboard. */
-export const SHOP_FIELDS = ['zero_waste', 'produk_lokal'];
+export const SHOP_FIELDS = ['zero_waste', 'produk_lokal', 'organik'];
 
 export const SHOP_UNITS = ['pcs', 'kg', 'gram', 'liter', 'ml'] as const;
 export type ShopUnit = (typeof SHOP_UNITS)[number];
