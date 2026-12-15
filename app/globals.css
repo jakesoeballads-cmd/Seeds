@@ -1,6 +1,6 @@
 /* Tampilan Benih mengikuti moodboard Dareindo (usulan utama "hutan + terakota"):
    Primer hijau hutan #174C39 (tombol, tautan, judul), Aksen terakota #C35430 (hanya ajakan terpenting),
-   latar kertas krem #FAF7F1. Judul Noto Serif, teks Noto Sans. Ikon: MDI.
+   latar kertas krem #FAF7F1. Judul dan angka Bitter, teks Raleway. Ikon: MDI.
    Semua warna lewat token di bawah, jadi palet bisa diganti di satu tempat bila logo baru menuntut. */
 :root {
   --primer: #174c39; --sekunder: #2f6b4f; --aksen: #c35430; --aksen-hover: #ad4626; --on-aksen: #ffffff;
@@ -10,7 +10,7 @@
   --danger: #8a1c13; --danger-soft: #fdecea; --info: #1f4e79; --info-soft: #e8f0f7; --warn: #8a5a00; --warn-soft: #fff4e5;
   --pin: #c35430; --you: #2563eb; --overlay: rgba(14, 30, 22, .45); --chat-mine: #e6efe8;
   --radius: 12px; --radius-sm: 8px; --ring: color-mix(in srgb, var(--primer) 22%, transparent); --input: #d9d2c3; --shadow: 0 1px 2px rgba(23, 76, 57, .06), 0 4px 14px rgba(23, 76, 57, .07);
-  --font: "Noto Sans", "Helvetica Neue", Arial, sans-serif; --serif: "Noto Serif", Georgia, serif;
+  --font: "Raleway", "Helvetica Neue", Arial, sans-serif; --serif: "Bitter", Georgia, serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, "Courier New", monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -29,7 +29,7 @@
   --pin: #e58a66; --you: #6aa1ff; --overlay: rgba(0, 0, 0, .6); --chat-mine: #1e3a2e; color-scheme: dark; }
 
 * { box-sizing: border-box; }
-body { margin: 0; font-family: var(--font); font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; font-family: var(--font); font-size: 16px; font-weight: 500; background: var(--bg); color: var(--text); line-height: 1.6; font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
 h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; }
 h1 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); line-height: 1.1; }
