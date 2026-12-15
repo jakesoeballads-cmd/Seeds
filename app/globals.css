@@ -121,8 +121,8 @@ select { appearance: none; padding-right: 36px; background: var(--card) url("dat
 .detail-org { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); line-height: 1.35; }
 .detail-org .muted { font-size: .85rem; }
 .avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none; background: var(--soft); color: var(--primer); font-family: var(--serif); font-weight: 600; font-size: 1.1rem; }
-.facts { list-style: none; padding: 0 0 12px; margin: 0; display: grid; gap: 10px; border-bottom: 1px solid var(--border); }
-.facts li { display: flex; gap: 10px; align-items: flex-start; }
+.facts { list-style: none; padding: 0; margin: 4px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.facts li { display: flex; gap: 10px; align-items: flex-start; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); font-weight: 600; line-height: 1.35; }
 .facts .ico { color: var(--sekunder); margin-top: .1em; }
 .gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
 .gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); display: block; }
@@ -346,6 +346,8 @@ fieldset.role-options legend { padding: 0; margin-bottom: 4px; }
   .program-layout .loc-card { order: 1; }
 }
 @media (min-width: 801px) { .program-layout > aside { position: sticky; top: 16px; } }
+/* Tombol utama di kartu pertama panel samping (Ikuti/Kelola) memakai warna aksen, selebar kartu. */
+.program-layout > aside > .card:first-child .btn:not(.ghost):not(.small) { background: var(--aksen); color: var(--on-aksen); border-color: var(--aksen); width: 100%; justify-content: center; }
 @media (max-width: 640px) {
   .manage-card { padding: 16px; }
   .manage-table thead { display: none; }
