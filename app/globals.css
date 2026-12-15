@@ -571,6 +571,31 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku sungai & pantai (/sungai-pantai) ───────────── */
+.sg-sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; }
+.sg-site { display: grid; gap: .25rem; padding: .8rem; border: 1px solid var(--border); border-radius: 12px; border-left-width: 4px; }
+.sg-site-baik { border-left-color: var(--sekunder); }
+.sg-site-waspada { border-left-color: var(--warn); }
+.sg-site-buruk { border-left-color: var(--danger); }
+.eco-badge.sg-h-baik { color: var(--sekunder); }
+.eco-badge.sg-h-waspada { color: var(--warn); }
+.eco-badge.sg-h-buruk { color: var(--danger); }
+.eco-badge.sg-f-bank_sampah, .eco-badge.sg-f-daur_ulang, .eco-badge.sg-f-kompos { color: var(--sekunder); }
+.eco-badge.sg-f-tpa { color: var(--muted); }
+.sg-chips { gap: .3rem; }
+.sg-kg { white-space: nowrap; }
+.sg-dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); vertical-align: -.05em; }
+.sg-c-jernih { background: #cfe9f7; }
+.sg-c-keruh { background: #c9c2a8; }
+.sg-c-coklat { background: #8a6a3f; }
+.sg-c-hijau { background: #6f9a3a; }
+.sg-c-hitam { background: #2b2b2b; }
+.sg-lines { border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem .8rem; display: grid; gap: .5rem; }
+.sg-lines legend { padding: 0 .3rem; font-size: .9rem; }
+.sg-line { display: grid; grid-template-columns: 1fr 90px 1fr auto; gap: .4rem; align-items: center; }
+.sg-sub { font-size: .8rem; margin-top: .25rem; }
+.sg-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+
 /* ───────────── Buku persemaian (/persemaian) ───────────── */
 .ps-batches > li { display: grid; gap: .35rem; padding: .8rem 0; }
 .ps-batches > li p { margin: 0; }
