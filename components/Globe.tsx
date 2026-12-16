@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
- * Bola dunia dari titik daratan (public/globe-land.json, pasangan lat/lng) yang digambar sebagai
- * titik di atas laut biru, di canvas 2D. Kegiatan tampil sebagai titik terakota berdenyut,
- * dihubungkan busur dekoratif. Mode satelit menempelkan citra NASA Blue Marble (domain publik,
- * public/globe-satelit.jpg) ke bola per piksel. Awalnya menghadap Indonesia, bisa digeser, berhenti saat tidak
- * terlihat, dan diam bila pengguna memilih kurangi gerakan.
+ * Bola dunia satelit di canvas 2D: citra NASA Blue Marble (domain publik, public/globe-satelit.jpg)
+ * ditempel ke bola per piksel. Kegiatan tampil sebagai titik terakota berdenyut, dihubungkan busur
+ * dekoratif. Awalnya menghadap Indonesia, bisa digeser, berhenti saat tidak terlihat, dan diam bila
+ * pengguna memilih kurangi gerakan. Tanpa three.js.
  */
 type Arc = { a: number[]; b: number[]; t: number };
 
@@ -19,10 +18,6 @@ const vec = ([lat, lng]: number[]) => [Math.cos(lat * RAD) * Math.sin(lng * RAD)
 
 export function Globe({ points }: { points: [number, number][] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  // ponytail: sakelar titik/satelit hanya untuk prototipe, dibuang setelah Jake memilih.
-  const [sat, setSat] = useState(false);
-  const satRef = useRef(sat);
-  satRef.current = sat;
 
   useEffect(() => {
     const cv = canvas.current;
@@ -30,8 +25,7 @@ export function Globe({ points }: { points: [number, number][] }) {
     const ctx = cv.getContext('2d');
     if (!ctx) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let land: number[][] = [];
-    let tex: ImageData | null = null, texLoading = false;
+    let tex: ImageData | null = null;
     const off = document.createElement('canvas');
     const octx = off.getContext('2d');
     let img: ImageData | null = null;
@@ -41,27 +35,13 @@ export function Globe({ points }: { points: [number, number][] }) {
     const spots = (points.length >= 2 ? points : [...points, ...KOTA]).map(vec);
     const arcs: Arc[] = [];
     const css = getComputedStyle(cv);
-    const ink = css.getPropertyValue('--globe-ink').trim() || '#9fd8b5';
     const hot = css.getPropertyValue('--globe-hot').trim() || '#e58a66';
-    const ocean = [css.getPropertyValue('--globe-sea').trim() || '#2f7fb8', css.getPropertyValue('--globe-sea-deep').trim() || '#0c2f52'];
 
     const project = (v: number[]) => {
       const c = Math.cos(lon * RAD), s = Math.sin(lon * RAD);
       const x = v[0] * c + v[2] * s, z0 = -v[0] * s + v[2] * c;
       const ct = Math.cos(tilt), st = Math.sin(tilt);
       return [x, v[1] * ct - z0 * st, v[1] * st + z0 * ct];
-    };
-
-    const loadTex = () => {
-      texLoading = true;
-      const im = new Image();
-      im.onload = () => {
-        const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
-        const cc = c.getContext('2d'); if (!cc) return;
-        cc.drawImage(im, 0, 0); tex = cc.getImageData(0, 0, im.width, im.height);
-        if (still) draw(0);
-      };
-      im.src = '/globe-satelit.jpg';
     };
 
     // Bola satelit: tiap piksel dipetakan balik ke lat/lng lalu diambil warnanya dari citra.
@@ -100,24 +80,9 @@ export function Globe({ points }: { points: [number, number][] }) {
       ctx.clearRect(0, 0, w, h);
       const R = Math.min(w, h) * 0.46, cx = w / 2, cy = h / 2;
       const k = R / 220;
-      const useSat = satRef.current;
-      if (useSat && !tex && !texLoading) loadTex();
-      if (useSat && tex && octx) {
+      if (tex && octx) {
         sphere(dpr, R);
         ctx.globalAlpha = 1; ctx.drawImage(off, cx - R, cy - R, R * 2, R * 2);
-      } else {
-      // Laut: bola biru dengan cahaya dari kiri atas.
-      const sea = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      sea.addColorStop(0, ocean[0]); sea.addColorStop(1, ocean[1]);
-      ctx.globalAlpha = 1; ctx.fillStyle = sea; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-      ctx.fillStyle = ink;
-      for (let i = 0; i < land.length; i++) {
-        const [x, y, z] = project(land[i]);
-        if (z <= 0) continue;
-        ctx.globalAlpha = 0.15 + 0.75 * z;
-        const sx = cx + x * R, sy = cy - y * R;
-        ctx.beginPath(); ctx.arc(sx, sy, 1.4 * k, 0, 7); ctx.fill();
-      }
       }
 
       // Busur: tergambar lalu memudar; maks tiga sekaligus.
@@ -154,7 +119,7 @@ export function Globe({ points }: { points: [number, number][] }) {
         if (z <= 0) continue;
         const sx = cx + x * R, sy = cy - y * R;
         ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(sx, sy, 2.6 * k, 0, 7); ctx.fill();
-        if (useSat) { ctx.lineWidth = 1.2 * k; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.strokeStyle = hot; }
+        ctx.lineWidth = 1.2 * k; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.strokeStyle = hot;
         if (pulse) { ctx.globalAlpha = 1 - pulse; ctx.lineWidth = 1.2 * k; ctx.beginPath(); ctx.arc(sx, sy, (3 + 10 * pulse) * k, 0, 7); ctx.stroke(); }
       }
       ctx.globalAlpha = 1;
@@ -186,11 +151,15 @@ export function Globe({ points }: { points: [number, number][] }) {
     cv.addEventListener('pointercancel', up);
 
     let cancelled = false;
-    fetch('/globe-land.json').then((r) => r.json()).then((flat: number[]) => {
+    const im = new Image();
+    im.onload = () => {
       if (cancelled) return;
-      for (let i = 0; i < flat.length; i += 2) land.push(vec([flat[i], flat[i + 1]]));
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const cc = c.getContext('2d'); if (!cc) return;
+      cc.drawImage(im, 0, 0); tex = cc.getImageData(0, 0, im.width, im.height);
       io.observe(cv); ro.observe(cv); kick();
-    }).catch(() => { /* tanpa data daratan, hero tetap tampil */ });
+    };
+    im.src = '/globe-satelit.jpg';
 
     return () => {
       cancelled = true; cancelAnimationFrame(frame); io.disconnect(); ro.disconnect();
@@ -202,7 +171,6 @@ export function Globe({ points }: { points: [number, number][] }) {
   return (
     <div className="globe">
       <canvas ref={canvas} aria-hidden="true" />
-      <button type="button" className="globe-mode" onClick={() => setSat(!sat)}>{sat ? 'Titik' : 'Satelit'}</button>
     </div>
   );
 }
