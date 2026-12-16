@@ -1,14 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
  * Bola dunia dari titik daratan (public/globe-land.json, pasangan lat/lng) yang digambar sebagai
- * kode biner 0/1 atau titik bulat di canvas 2D. Kegiatan tampil sebagai titik terakota berdenyut,
+ * titik di atas laut biru, di canvas 2D. Kegiatan tampil sebagai titik terakota berdenyut,
  * dihubungkan busur dekoratif. Awalnya menghadap Indonesia, bisa digeser, berhenti saat tidak
  * terlihat, dan diam bila pengguna memilih kurangi gerakan.
  */
-type Mode = 'bin' | 'dots';
 type Arc = { a: number[]; b: number[]; t: number };
 
 const RAD = Math.PI / 180;
@@ -17,12 +16,8 @@ const KOTA = [[-6.2, 106.8], [-6.9, 107.6], [-7.3, 112.7], [3.6, 98.7], [-5.1, 1
 
 const vec = ([lat, lng]: number[]) => [Math.cos(lat * RAD) * Math.sin(lng * RAD), Math.sin(lat * RAD), Math.cos(lat * RAD) * Math.cos(lng * RAD)];
 
-export function GlobeBinary({ points }: { points: [number, number][] }) {
+export function Globe({ points }: { points: [number, number][] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  // ponytail: sakelar gaya hanya untuk prototipe, dibuang setelah gaya dipilih.
-  const [mode, setMode] = useState<Mode>('bin');
-  const modeRef = useRef(mode);
-  modeRef.current = mode;
 
   useEffect(() => {
     const cv = canvas.current;
@@ -31,7 +26,6 @@ export function GlobeBinary({ points }: { points: [number, number][] }) {
     if (!ctx) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let land: number[][] = [];
-    let bits: number[] = [];
     let lon = -118, tilt = 0.12; // menghadap Indonesia
     let frame = 0, visible = true, last = 0;
     let drag: { x: number; y: number; lon: number; tilt: number } | null = null;
@@ -57,21 +51,17 @@ export function GlobeBinary({ points }: { points: [number, number][] }) {
       ctx.clearRect(0, 0, w, h);
       const R = Math.min(w, h) * 0.46, cx = w / 2, cy = h / 2;
       const k = R / 220;
-      const bin = modeRef.current === 'bin';
       // Laut: bola biru dengan cahaya dari kiri atas.
       const sea = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
       sea.addColorStop(0, ocean[0]); sea.addColorStop(1, ocean[1]);
       ctx.globalAlpha = 1; ctx.fillStyle = sea; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-      ctx.font = `600 ${Math.max(7, 9 * k)}px ui-monospace, Menlo, monospace`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = ink;
       for (let i = 0; i < land.length; i++) {
         const [x, y, z] = project(land[i]);
         if (z <= 0) continue;
         ctx.globalAlpha = 0.15 + 0.75 * z;
         const sx = cx + x * R, sy = cy - y * R;
-        if (bin) ctx.fillText(bits[i] ? '1' : '0', sx, sy);
-        else { ctx.beginPath(); ctx.arc(sx, sy, 1.4 * k, 0, 7); ctx.fill(); }
+        ctx.beginPath(); ctx.arc(sx, sy, 1.4 * k, 0, 7); ctx.fill();
       }
 
       // Busur: tergambar lalu memudar; maks tiga sekaligus.
@@ -118,7 +108,6 @@ export function GlobeBinary({ points }: { points: [number, number][] }) {
       if (!visible) return;
       const dt = last ? Math.min(now - last, 50) : 16; last = now;
       if (!drag) lon += dt * 0.004;
-      for (let n = 0; n < 6; n++) { const i = (Math.random() * bits.length) | 0; bits[i] ^= 1; }
       draw(now);
       frame = requestAnimationFrame(loop);
     };
@@ -143,7 +132,6 @@ export function GlobeBinary({ points }: { points: [number, number][] }) {
     fetch('/globe-land.json').then((r) => r.json()).then((flat: number[]) => {
       if (cancelled) return;
       for (let i = 0; i < flat.length; i += 2) land.push(vec([flat[i], flat[i + 1]]));
-      bits = land.map(() => (Math.random() < 0.5 ? 1 : 0));
       io.observe(cv); ro.observe(cv); kick();
     }).catch(() => { /* tanpa data daratan, hero tetap tampil */ });
 
@@ -157,9 +145,6 @@ export function GlobeBinary({ points }: { points: [number, number][] }) {
   return (
     <div className="globe">
       <canvas ref={canvas} aria-hidden="true" />
-      <button type="button" className="globe-mode" onClick={() => setMode(mode === 'bin' ? 'dots' : 'bin')}>
-        {mode === 'bin' ? '0/1' : '•••'}
-      </button>
     </div>
   );
 }

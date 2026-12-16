@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { NearbyActivities } from '@/components/NearbyActivities';
-import { GlobeBinary } from '@/components/GlobeBinary';
+import { Globe } from '@/components/Globe';
 import { Icon } from '@/components/Icon';
 import { mdiAccountGroup, mdiArrowRight, mdiPlus } from '@mdi/js';
 import { getUpcomingActivities } from '@/lib/data';
@@ -30,7 +30,7 @@ export default async function HomePage() {
             {user ? t('home.ctaCreate') : t('home.ctaJoin')}
           </Link>
         </div>
-        <GlobeBinary points={activities.filter((a) => a.lat != null && a.lng != null).map((a) => [a.lat, a.lng])} />
+        <Globe points={activities.filter((a) => a.lat != null && a.lng != null).map((a) => [a.lat, a.lng])} />
       </section>
 
       <section aria-label={t('home.programs')}>
