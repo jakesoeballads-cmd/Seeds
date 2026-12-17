@@ -266,6 +266,7 @@
   "chat.soon": "In-app messaging is coming soon. Until then, reach the organiser through the contact details they share.",
   "join.cancel": "Cancel registration",
   "join.full": "This activity is full.",
+  "join.ended": "This activity has ended.",
   "err.loadActivities": "Activities can’t be loaded right now because Benih couldn’t reach the database. Please try again shortly.",
   "setup.invalid": "Supabase settings aren’t right yet: check NEXT_PUBLIC_SUPABASE_URL (it must start with https:// and end in .supabase.co) and the key. Sample data is shown for now.",
   "err.page": "Sorry, something went wrong while loading this page.",

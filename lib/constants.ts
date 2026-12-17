@@ -73,6 +73,11 @@ export function startsAt(a: { date: string; start_time: string }) {
   return new Date(`${a.date}T${a.start_time.slice(0, 5)}:00+07:00`).getTime();
 }
 
+/** Kegiatan sudah berakhir (tanggal + jam selesai WIB sudah lewat). */
+export function hasEnded(a: { date: string; end_time: string }, now = Date.now()) {
+  return new Date(`${a.date}T${a.end_time.slice(0, 5)}:00+07:00`).getTime() < now;
+}
+
 export function editLocked(a: { date: string; start_time: string }, now = Date.now()) {
   return startsAt(a) - now < EDIT_LOCK_MS;
 }

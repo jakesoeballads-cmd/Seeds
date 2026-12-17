@@ -9,7 +9,7 @@ import { JoinBox } from '@/components/JoinBox';
 import { ManageParticipants } from '@/components/ManageParticipants';
 import { ShareBox } from '@/components/ShareBox';
 import { isAdmin } from '@/lib/admin';
-import { editDeadline, editLocked } from '@/lib/constants';
+import { editDeadline, editLocked, hasEnded } from '@/lib/constants';
 import { contactHref } from '@/lib/contact';
 import { getActivity } from '@/lib/data';
 import { getI18n } from '@/lib/i18n-server';
@@ -176,6 +176,8 @@ export default async function ActivityPage({ params }: Props) {
                 {t('join.loginBtn')}
               </Link>
             </>
+          ) : hasEnded(a) && !myJoin ? (
+            <p className="muted">{t('join.ended')}</p>
           ) : (
             <JoinBox activityId={a.id} join={myJoin} full={full} />
           )}
