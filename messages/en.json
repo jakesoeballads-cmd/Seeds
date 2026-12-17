@@ -21,6 +21,8 @@
     "other": "{n} programmes within {r} km"
   },
   "home.none": "No programmes within this radius yet.",
+  "home.nearest": "Nothing within this radius yet. Here are the nearest activities:",
+  "home.firstEmpty": "No upcoming activities yet. Be the first to bring people together.",
   "by": "by {name}",
   "me.you": "you",
   "collected": "{n} Benih collected",

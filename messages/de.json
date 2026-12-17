@@ -21,6 +21,8 @@
     "other": "{n} Programme im Umkreis von {r} km"
   },
   "home.none": "In diesem Umkreis gibt es noch keine Programme.",
+  "home.nearest": "In diesem Umkreis gibt es noch nichts. Hier sind die nächsten Aktivitäten:",
+  "home.firstEmpty": "Noch keine anstehenden Aktivitäten. Starte die erste und bring Menschen zusammen.",
   "by": "von {name}",
   "me.you": "dir",
   "collected": "{n} Benih gesammelt",

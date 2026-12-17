@@ -18,6 +18,8 @@
   "home.radius": "Radius",
   "home.count": "{n} program dalam radius {r} km",
   "home.none": "Belum ada program di radius ini.",
+  "home.nearest": "Belum ada di radius ini. Ini kegiatan terdekat:",
+  "home.firstEmpty": "Belum ada kegiatan yang akan datang. Jadilah yang pertama mengajak warga bergerak.",
   "by": "oleh {name}",
   "me.you": "kamu",
   "collected": "{n} Benih terkumpul",
