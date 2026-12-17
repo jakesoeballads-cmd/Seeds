@@ -2285,5 +2285,7 @@
   "sg.rep.note": "Berat ditimbang atau ditaksir saat aksi. Kondisi lokasi dari pengamatan lapangan, bukan uji laboratorium.",
   "sg.csv.aksi": "CSV aksi bersih",
   "sg.csv.sampah": "CSV sampah per jenis",
-  "sg.csv.pantau": "CSV pemantauan"
+  "sg.csv.pantau": "CSV pemantauan",
+  "home.nearest": "Belum ada di radius ini. Ini kegiatan terdekat:",
+  "home.firstEmpty": "Belum ada kegiatan yang akan datang. Jadilah yang pertama mengajak warga bergerak."
 }

@@ -2318,5 +2318,7 @@
   "sg.rep.note": "Weights are weighed or estimated at the clean-up. Site conditions come from field observation, not lab tests.",
   "sg.csv.aksi": "Clean-ups CSV",
   "sg.csv.sampah": "Waste CSV",
-  "sg.csv.pantau": "Checks CSV"
+  "sg.csv.pantau": "Checks CSV",
+  "home.nearest": "Nothing within this radius yet. Here are the nearest activities:",
+  "home.firstEmpty": "No upcoming activities yet. Be the first to bring people together."
 }

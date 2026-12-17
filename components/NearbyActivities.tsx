@@ -79,14 +79,18 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
     locate();
   }
 
-  const list = useMemo(
+  const all = useMemo(
     () =>
       activities
         .map((a) => ({ ...a, km: distanceKm(center, a) }))
-        .filter((a) => a.km <= radius && (!cat || a.category === cat))
+        .filter((a) => !cat || a.category === cat)
         .sort((a, b) => a.km - b.km),
-    [activities, center, radius, cat],
+    [activities, center, cat],
   );
+  const inRadius = useMemo(() => all.filter((a) => a.km <= radius), [all, radius]);
+  // Kosong di radius ini tapi ada di tempat lain: tampilkan tiga yang terdekat daripada daftar kosong.
+  const nearestOnly = inRadius.length === 0 && all.length > 0;
+  const list = nearestOnly ? all.slice(0, 3) : inRadius;
 
   const pins = useMemo(() => list.map((a) => ({ id: a.id, title: a.title, lat: a.lat, lng: a.lng })), [list]);
 
@@ -95,11 +99,13 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
     document.getElementById('item-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  const countText = place
-    ? list.length
+  const countText = activities.length === 0
+    ? t('home.firstEmpty')
+    : place
+    ? inRadius.length
       ? t('home.countPlace', { n: list.length, r: f.num(radius), place })
       : t('home.nonePlace', { place })
-    : list.length
+    : inRadius.length
       ? t('home.count', { n: list.length, r: f.num(radius) })
       : t('home.none');
 
@@ -148,6 +154,7 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
             </select>
           </div>
           {located === false && !place && <p className="muted near-note">{t('home.locFallback')}</p>}
+          {nearestOnly && <p className="muted near-note">{t('home.nearest')}</p>}
           {list.length === 0 && (
             <div className="near-empty">
               <Link className="btn aksen" href="/buat">
