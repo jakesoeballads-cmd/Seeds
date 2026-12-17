@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { mdiLogout } from '@mdi/js';
+import { Icon } from '@/components/Icon';
 import { ProfileForm } from '@/components/ProfileForm';
 import { getI18n } from '@/lib/i18n-server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -20,6 +22,7 @@ export default async function ProfilePage() {
   ]);
 
   return (
+    <>
     <ProfileForm
       userId={user.id}
       initial={{
@@ -32,5 +35,12 @@ export default async function ProfilePage() {
         is_private: !!details?.is_private,
       }}
     />
+    {/* Di ponsel menu akun tersembunyi, jadi tombol keluar juga ada di sini. Form biasa, tanpa JavaScript. */}
+    <form action="/keluar" method="post" className="narrow">
+      <button className="btn ghost" type="submit">
+        <Icon path={mdiLogout} /> {t('nav.logout')}
+      </button>
+    </form>
+    </>
   );
 }
