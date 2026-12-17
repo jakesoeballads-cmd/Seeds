@@ -18,7 +18,7 @@ export function AccountMenu({ name, userId, admin }: { name: string; userId: str
   );
   return (
     <>
-      {/* Form keluar di luar Portal; tombol di menu mengirimnya lewat atribut form. */}
+      {/* Form keluar di luar Portal agar tetap ada saat menu ditutup. */}
       <form id="logout-form" action="/keluar" method="post" hidden />
       <Menu.Root modal={false}>
         <Menu.Trigger className="account-btn" aria-label={t('nav.account')} title={name}>
@@ -33,8 +33,14 @@ export function AccountMenu({ name, userId, admin }: { name: string; userId: str
             {item(`/member/${userId}`, mdiAccountCircleOutline, t('profile.viewPublic'))}
             {admin && item('/admin', mdiShieldAccountOutline, t('nav.admin'))}
             <Menu.Separator className="menu-sep" />
-            <Menu.Item asChild className="menu-item">
-              <button type="submit" form="logout-form">
+            {/* Radix menutup menu (dan melepas tombol dari DOM) sebelum klik sempat mengirim form,
+                jadi form dikirim langsung saat item dipilih. */}
+            <Menu.Item
+              asChild
+              className="menu-item"
+              onSelect={() => (document.getElementById('logout-form') as HTMLFormElement | null)?.requestSubmit()}
+            >
+              <button type="button">
                 <span className="menu-label"><Icon path={mdiLogout} /> {t('nav.logout')}</span>
               </button>
             </Menu.Item>
