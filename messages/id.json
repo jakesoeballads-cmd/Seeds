@@ -2285,5 +2285,6 @@
   "sg.rep.note": "Berat ditimbang atau ditaksir saat aksi. Kondisi lokasi dari pengamatan lapangan, bukan uji laboratorium.",
   "sg.csv.aksi": "CSV aksi bersih",
   "sg.csv.sampah": "CSV sampah per jenis",
-  "sg.csv.pantau": "CSV pemantauan"
+  "sg.csv.pantau": "CSV pemantauan",
+  "join.ended": "Kegiatan ini sudah selesai."
 }

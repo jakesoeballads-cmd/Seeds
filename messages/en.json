@@ -2318,5 +2318,6 @@
   "sg.rep.note": "Weights are weighed or estimated at the clean-up. Site conditions come from field observation, not lab tests.",
   "sg.csv.aksi": "Clean-ups CSV",
   "sg.csv.sampah": "Waste CSV",
-  "sg.csv.pantau": "Checks CSV"
+  "sg.csv.pantau": "Checks CSV",
+  "join.ended": "This activity has ended."
 }
