@@ -571,6 +571,11 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .eco-quota .q-some { background: var(--soft); }
 .eco-quota .q-full { color: var(--danger); background: var(--soft); }
 .card.inactive { opacity: .7; }
+/* ───────────── Buku energi terbarukan (/energi) ───────────── */
+.eco-badge.et-mt-rutin { color: var(--sekunder); }
+.eco-badge.et-mt-perbaikan { color: var(--warn); }
+.eco-badge.et-mt-gangguan { color: var(--danger); }
+
 /* ───────────── Buku sungai & pantai (/sungai-pantai) ───────────── */
 .sg-sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; }
 .sg-site { display: grid; gap: .25rem; padding: .8rem; border: 1px solid var(--border); border-radius: 12px; border-left-width: 4px; }

@@ -1,9 +1,10 @@
-import { mdiBankOutline, mdiFoodApple, mdiPotMixOutline, mdiWaves, mdiForest, mdiHandHeartOutline, mdiLeafCircleOutline, mdiSproutOutline, mdiPineTree, mdiRecycle, mdiSchoolOutline, mdiSilo, mdiStorefrontOutline, mdiToolboxOutline, mdiWeatherPartlyRainy } from '@mdi/js';
+import { mdiBankOutline, mdiFoodApple, mdiPotMixOutline, mdiWaves, mdiSolarPowerVariantOutline, mdiForest, mdiHandHeartOutline, mdiLeafCircleOutline, mdiSproutOutline, mdiPineTree, mdiRecycle, mdiSchoolOutline, mdiSilo, mdiStorefrontOutline, mdiToolboxOutline, mdiWeatherPartlyRainy } from '@mdi/js';
 import { ADW_FIELDS } from './adiwiyata';
 import { WASTE_FIELDS } from './bank-sampah';
 import { FB_FIELDS } from './food-bank';
 import { PS_FIELDS } from './persemaian';
 import { SG_FIELDS } from './sungai-pantai';
+import { ET_FIELDS } from './energi';
 import { KB_FIELDS } from './kebun';
 import { KOP_FIELDS } from './koperasi';
 import { KT_FIELDS } from './kth';
@@ -32,4 +33,5 @@ export const TOOLS: { key: string; href: string; icon: string; fields: readonly 
   { key: 'fb', href: '/food-bank', icon: mdiFoodApple, fields: FB_FIELDS },
   { key: 'ps', href: '/persemaian', icon: mdiPotMixOutline, fields: PS_FIELDS },
   { key: 'sg', href: '/sungai-pantai', icon: mdiWaves, fields: SG_FIELDS },
+  { key: 'et', href: '/energi', icon: mdiSolarPowerVariantOutline, fields: ET_FIELDS },
 ];
