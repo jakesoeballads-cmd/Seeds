@@ -21,6 +21,8 @@
     "other": "{n} Programme im Umkreis von {r} km"
   },
   "home.none": "In diesem Umkreis gibt es noch keine Programme.",
+  "home.nearest": "In diesem Umkreis gibt es noch nichts. Hier sind die nächsten Aktivitäten:",
+  "home.firstEmpty": "Noch keine anstehenden Aktivitäten. Starte die erste und bring Menschen zusammen.",
   "by": "von {name}",
   "me.you": "dir",
   "collected": "{n} Benih gesammelt",
@@ -2315,7 +2317,5 @@
   "sg.rep.note": "Gewichte gewogen oder geschätzt. Zustände aus Feldbeobachtung, nicht aus Labortests.",
   "sg.csv.aksi": "Aktionen als CSV",
   "sg.csv.sampah": "Müll als CSV",
-  "sg.csv.pantau": "Kontrollen als CSV",
-  "home.nearest": "In diesem Umkreis gibt es noch nichts. Hier sind die nächsten Aktivitäten:",
-  "home.firstEmpty": "Noch keine anstehenden Aktivitäten. Starte die erste und bring Menschen zusammen."
+  "sg.csv.pantau": "Kontrollen als CSV"
 }
