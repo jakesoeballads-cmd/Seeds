@@ -263,6 +263,7 @@
   "chat.soon": "Nachrichten in Benih kommen bald. Bis dahin erreichst du das Orga-Team über die angegebenen Kontaktdaten.",
   "join.cancel": "Anmeldung zurückziehen",
   "join.full": "Diese Aktion ist ausgebucht.",
+  "join.ended": "Diese Aktivität ist bereits vorbei.",
   "err.loadActivities": "Die Aktionen können gerade nicht geladen werden, weil Benih die Datenbank nicht erreicht. Bitte versuche es gleich noch einmal.",
   "setup.invalid": "Die Supabase-Einstellungen stimmen noch nicht: Prüfe NEXT_PUBLIC_SUPABASE_URL (muss mit https:// beginnen und auf .supabase.co enden) und den Schlüssel. Bis dahin werden Beispieldaten angezeigt.",
   "err.page": "Beim Laden dieser Seite ist leider ein Fehler aufgetreten.",
@@ -2315,6 +2316,5 @@
   "sg.rep.note": "Gewichte gewogen oder geschätzt. Zustände aus Feldbeobachtung, nicht aus Labortests.",
   "sg.csv.aksi": "Aktionen als CSV",
   "sg.csv.sampah": "Müll als CSV",
-  "sg.csv.pantau": "Kontrollen als CSV",
-  "join.ended": "Diese Aktivität ist bereits vorbei."
+  "sg.csv.pantau": "Kontrollen als CSV"
 }
