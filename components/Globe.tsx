@@ -32,7 +32,9 @@ export function Globe({ points }: { points: [number, number][] }) {
     let lon = -118, tilt = 0.12; // menghadap Indonesia
     let frame = 0, visible = true, last = 0;
     let drag: { x: number; y: number; lon: number; tilt: number } | null = null;
-    const spots = (points.length >= 2 ? points : [...points, ...KOTA]).map(vec);
+    const acts = points.map(vec);
+    // Busur butuh minimal dua titik; kota cadangan hanya untuk busur, tidak digambar sebagai kegiatan.
+    const spots = acts.length >= 2 ? acts : [...acts, ...KOTA.map(vec)];
     const arcs: Arc[] = [];
     const css = getComputedStyle(cv);
     const hot = css.getPropertyValue('--globe-hot').trim() || '#e58a66';
@@ -114,7 +116,7 @@ export function Globe({ points }: { points: [number, number][] }) {
       // Kegiatan: titik terakota berdenyut.
       ctx.fillStyle = hot; ctx.strokeStyle = hot;
       const pulse = still ? 0 : (now / 1600) % 1;
-      for (const v of spots.slice(0, points.length || spots.length)) {
+      for (const v of acts) {
         const [x, y, z] = project(v);
         if (z <= 0) continue;
         const sx = cx + x * R, sy = cy - y * R;
