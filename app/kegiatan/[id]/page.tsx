@@ -29,7 +29,17 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await getActivity((await params).id);
-  return a ? { title: a.title, description: a.description.slice(0, 160) } : {};
+  if (!a) return {};
+  // Preview saat link dibagikan (WhatsApp dll): judul, lokasi + ringkasan, dan foto pertama kegiatan.
+  const description = `${a.location_name} · ${a.description}`.slice(0, 160);
+  const images = a.photos[0] ? [{ url: a.photos[0] }] : [{ url: '/og-image.png', width: 1200, height: 630 }];
+  return {
+    title: a.title,
+    description,
+    alternates: { canonical: `/kegiatan/${a.id}` },
+    openGraph: { type: 'article', title: a.title, description, images, siteName: 'Benih' },
+    twitter: { card: 'summary_large_image', title: a.title, description, images: images.map((i) => i.url) },
+  };
 }
 
 const PARTICIPANT_COLUMNS = 'id, activity_id, user_id, role, status, agreed_benih, created_at, profile:profiles(full_name)';
