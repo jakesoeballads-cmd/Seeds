@@ -55,7 +55,7 @@ export function CleanupForm({ userId, sites }: { userId: string; sites: SgSite[]
       </label>
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('sg.cl.volunteers')}
@@ -140,7 +140,7 @@ export function CheckForm({ userId, sites }: { userId: string; sites: SgSite[] }
       </label>
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <div className="full stack tight">
         <span className="small-print">{t('sg.ck.color')}</span>

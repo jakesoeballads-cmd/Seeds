@@ -81,7 +81,7 @@ export function RepairForm({ userId, repair }: { userId: string; repair?: Repair
       </label>
       <label>
         {t('sr.rep.received')}
-        <input type="date" value={v.received} onChange={set('received')} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.received} onChange={set('received')} required />
       </label>
       <label>
         {t('sr.rep.estimate')}

@@ -168,7 +168,7 @@ export function KbMembers({ userId, members, plotCount }: { userId: string; memb
         </label>
         <label>
           {t('rv.mem.joined')}
-          <input type="date" value={v.joined} onChange={(e) => setV({ ...v, joined: e.target.value })} />
+          <input type="date" min="2000-01-01" max="2100-12-31" value={v.joined} onChange={(e) => setV({ ...v, joined: e.target.value })} />
         </label>
         <button className="btn" disabled={busy || !v.name.trim()}>
           <Icon path={mdiPlus} /> {t('aw.team.add')}

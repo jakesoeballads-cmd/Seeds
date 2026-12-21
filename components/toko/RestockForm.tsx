@@ -37,7 +37,7 @@ export function RestockForm({ products, initial }: { products: ShopProduct[]; in
       </label>
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('th.qty')} {p && `(${t('th.unit.' + p.unit)})`}

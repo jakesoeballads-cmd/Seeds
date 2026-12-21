@@ -43,7 +43,7 @@ export function Members({ userId, members, stats }: { userId: string; members: K
         </label>
         <label>
           {t('ko.mem.joined')}
-          <input type="date" value={v.joined} onChange={(e) => setV({ ...v, joined: e.target.value })} />
+          <input type="date" min="2000-01-01" max="2100-12-31" value={v.joined} onChange={(e) => setV({ ...v, joined: e.target.value })} />
         </label>
         <label className="full">
           {t('ko.mem.address')}

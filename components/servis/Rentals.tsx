@@ -61,11 +61,11 @@ export function RentalForm({ userId, items, available }: { userId: string; items
       </label>
       <label>
         {t('sr.rent.start')}
-        <input type="date" value={v.start} onChange={(e) => setV({ ...v, start: e.target.value, due: v.due < e.target.value ? e.target.value : v.due })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.start} onChange={(e) => setV({ ...v, start: e.target.value, due: v.due < e.target.value ? e.target.value : v.due })} required />
       </label>
       <label>
         {t('sr.rent.due')}
-        <input type="date" value={v.due} min={v.start} onChange={(e) => setV({ ...v, due: e.target.value })} required />
+        <input type="date" max="2100-12-31" value={v.due} min={v.start} onChange={(e) => setV({ ...v, due: e.target.value })} required />
       </label>
       <label>
         {t('sr.rep.customer')}

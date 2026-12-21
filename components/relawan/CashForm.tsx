@@ -74,7 +74,7 @@ export function CashForm({ userId, members }: { userId: string; members: RvMembe
       )}
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label className="full">
         {t('bs.note')}
