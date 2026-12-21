@@ -163,7 +163,7 @@ export function Schools({ userId, schools }: { userId: string; schools: AdwSchoo
         </label>
         <label>
           {t('aw.school.since')}
-          <input type="date" value={v.since} onChange={(e) => setV({ ...v, since: e.target.value })} />
+          <input type="date" min="2000-01-01" max="2100-12-31" value={v.since} onChange={(e) => setV({ ...v, since: e.target.value })} />
         </label>
         <div className="full">
           <button className="btn small" disabled={busy}>

@@ -57,7 +57,7 @@ export function BatchForm({ userId, species, batches }: { userId: string; specie
       </div>
       <label>
         {t('ps.b.sown')}
-        <input type="date" value={v.sown} onChange={(e) => setV({ ...v, sown: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.sown} onChange={(e) => setV({ ...v, sown: e.target.value })} required />
       </label>
       <label>
         {t('ps.b.code')}
@@ -135,7 +135,7 @@ export function BatchActions({ b }: { b: PsBatch }) {
           </label>
           <label>
             {t('ps.b.checkedOn')}
-            <input type="date" value={date} min={b.sown} onChange={(e) => setDate(e.target.value)} required />
+            <input type="date" max="2100-12-31" value={date} min={b.sown} onChange={(e) => setDate(e.target.value)} required />
           </label>
           <button className="btn small" disabled={busy || alive === ''}>
             <Icon path={mdiContentSave} /> {t('bs.save')}
@@ -234,7 +234,7 @@ export function MoveForm({ userId, batches }: { userId: string; batches: BatchOp
       )}
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} min={b?.sown} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" max="2100-12-31" value={v.date} min={b?.sown} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('bs.note')}
