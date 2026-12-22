@@ -234,7 +234,7 @@ function EntityPicker({ initial }: { initial: { sector: string; fields: string[]
         </span>
         {FIELD_GROUPS.map((g) => (
           <div key={g.key}>
-            <h4><Icon path={GROUP_ICONS[g.key]} /> {t('efg.' + g.key)}</h4>
+            <h2><Icon path={GROUP_ICONS[g.key]} /> {t('efg.' + g.key)}</h2>
             <div className="chips">
               {g.fields.map((k) => {
                 const on = picked.includes(k);
