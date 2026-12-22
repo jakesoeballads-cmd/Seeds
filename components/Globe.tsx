@@ -5,8 +5,9 @@ import { useEffect, useRef } from 'react';
 /**
  * Bola dunia satelit di canvas 2D: citra NASA Blue Marble (domain publik, public/globe-satelit.jpg)
  * ditempel ke bola per piksel. Kegiatan tampil sebagai titik terakota berdenyut, dihubungkan busur
- * dekoratif. Awalnya menghadap Indonesia, bisa digeser, berhenti saat tidak terlihat, dan diam bila
- * pengguna memilih kurangi gerakan. Tanpa three.js.
+ * dekoratif. Menghadap Indonesia dan hanya berayun pelan di sekitarnya (tidak berputar penuh) supaya
+ * lokasi kegiatan selalu terlihat. Bisa digeser, berhenti saat tidak terlihat, dan diam bila pengguna
+ * memilih kurangi gerakan. Tanpa three.js.
  */
 type Arc = { a: number[]; b: number[]; t: number };
 
@@ -29,7 +30,9 @@ export function Globe({ points }: { points: [number, number][] }) {
     const off = document.createElement('canvas');
     const octx = off.getContext('2d');
     let img: ImageData | null = null;
-    let lon = -118, tilt = 0.12; // menghadap Indonesia
+    let lon = -118, tilt = 0.4; // menghadap Indonesia, agak menunduk agar Indonesia di bawah tulisan hero
+    let home = lon, clock = 0; // ayunan ±20° di sekitar home; home pindah kalau bola digeser
+    const sway = () => 20 * Math.sin(clock / 7000);
     let frame = 0, visible = true, last = 0;
     let drag: { x: number; y: number; lon: number; tilt: number } | null = null;
     const acts = points.map(vec);
@@ -47,10 +50,10 @@ export function Globe({ points }: { points: [number, number][] }) {
     };
 
     // Bola satelit: tiap piksel dipetakan balik ke lat/lng lalu diambil warnanya dari citra.
-    // ponytail: resolusi internal dibatasi 480px lalu diskalakan, cukup tajam dan tetap ringan.
+    // ponytail: resolusi internal dibatasi 640px lalu diskalakan, cukup tajam dan tetap ringan.
     const sphere = (dpr: number, R: number) => {
       if (!tex || !octx) return;
-      const S = Math.min(480, Math.round(R * 2 * dpr));
+      const S = Math.min(640, Math.round(R * 2 * dpr));
       if (off.width !== S) { off.width = off.height = S; img = octx.createImageData(S, S); }
       if (!img) return;
       const d = img.data, t = tex.data, TW = tex.width, TH = tex.height, half = S / 2;
@@ -131,7 +134,7 @@ export function Globe({ points }: { points: [number, number][] }) {
       frame = 0;
       if (!visible) return;
       const dt = last ? Math.min(now - last, 50) : 16; last = now;
-      if (!drag) lon += dt * 0.004;
+      if (!drag) { clock += dt; lon = home + sway(); }
       draw(now);
       frame = requestAnimationFrame(loop);
     };
@@ -146,7 +149,7 @@ export function Globe({ points }: { points: [number, number][] }) {
       tilt = Math.max(-0.9, Math.min(0.9, drag.tilt + (e.clientY - drag.y) * 0.005));
       if (still) draw(0);
     };
-    const up = () => { drag = null; };
+    const up = () => { if (drag) home = lon - sway(); drag = null; };
     cv.addEventListener('pointerdown', down);
     cv.addEventListener('pointermove', move);
     cv.addEventListener('pointerup', up);
