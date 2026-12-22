@@ -30,7 +30,7 @@ export function Globe({ points }: { points: [number, number][] }) {
     const off = document.createElement('canvas');
     const octx = off.getContext('2d');
     let img: ImageData | null = null;
-    let lon = -118, tilt = 0.12; // menghadap Indonesia
+    let lon = -118, tilt = 0.4; // menghadap Indonesia, agak menunduk agar Indonesia di bawah tulisan hero
     let home = lon, clock = 0; // ayunan ±20° di sekitar home; home pindah kalau bola digeser
     const sway = () => 20 * Math.sin(clock / 7000);
     let frame = 0, visible = true, last = 0;
