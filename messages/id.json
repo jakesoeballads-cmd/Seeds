@@ -2,6 +2,7 @@
   "doc.title": "Prototipe Benih",
   "proto": "Prototipe dengan data contoh. Tidak ada login, pembayaran, atau data yang benar-benar diproses.",
   "brand.label": "Benih, beranda",
+  "skip": "Langsung ke isi",
   "lang.label": "Bahasa",
   "nav.explore": "Jelajahi",
   "nav.dashboard": "Dashboard",

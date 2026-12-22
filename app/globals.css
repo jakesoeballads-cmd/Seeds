@@ -151,8 +151,8 @@ select { appearance: none; padding-right: 36px; background: var(--card) url("dat
 .badge.pending, .badge.registered, .badge.negotiating { background: var(--warn-soft); color: var(--warn); }
 .badge-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
 .badge-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.badge-list li { opacity: .45; }
-.badge-list li.earned { opacity: 1; }
+.badge-list li:not(.earned) .coin { opacity: .45; }
+.badge-list li:not(.earned) strong { color: var(--muted); }
 .breakdown { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; font-variant-numeric: tabular-nums; background: var(--bg); border-radius: var(--radius); padding: 12px; }
 .breakdown .total { font-weight: 700; border-top: 1px solid var(--border); padding-top: 4px; }
 
@@ -202,6 +202,10 @@ a.btn.ghost { color: var(--text); }
 
 /* ───────── Tahap 2 sosial: profil member, pesan, lightbox, Google Maps, menu bawah, ikon fitur ───────── */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: var(--radius-sm); background: var(--action); color: var(--on-action); font-weight: 700; }
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; }
+.home-hero :focus-visible { outline-color: #fff; }
 .org-link { color: inherit; text-decoration: none; }
 .org-link:hover { color: var(--action); text-decoration: underline; }
 
@@ -462,7 +466,7 @@ a.chip:hover { border-color: var(--action); }
 .profile-entity a { text-decoration: none; }
 .field-picker { display: grid; gap: 12px; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin: 0; }
 .field-picker legend { font-weight: 600; padding: 0 4px; }
-.field-picker h4 { margin: 0 0 6px; font-size: .88rem; display: flex; align-items: center; gap: 6px; }
+.field-picker h2 { margin: 0 0 6px; font-size: .88rem; display: flex; align-items: center; gap: 6px; font-family: inherit; font-weight: 700; letter-spacing: normal; }
 .field-picker .chips label { position: relative; display: inline-flex; flex-direction: row; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: .85rem; cursor: pointer; margin: 0; font-weight: 500; }
 .field-picker .chips label:has(input:checked) { background: var(--action); color: var(--on-action); border-color: var(--action); }
 .field-picker .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
@@ -779,7 +783,7 @@ details[open] > .bank-summary { margin-bottom: 14px; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .chip:hover { border-color: var(--input); }
-.chip.on { background: var(--primer); border-color: var(--primer); color: #fff; }
+.chip.on { background: var(--primer); border-color: var(--primer); color: var(--on-action); }
 .chip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 .near { display: flex; flex-direction: column; gap: 14px; }

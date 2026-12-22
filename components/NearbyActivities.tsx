@@ -167,7 +167,7 @@ export function NearbyActivities({ activities, userId }: { activities: Activity[
               const own = userId === a.owner_id;
               const d = new Date(a.date + 'T00:00:00');
               return (
-                <li key={a.id} id={'item-' + a.id} className={activeId === a.id ? 'on' : ''} onClick={() => setActiveId(a.id)}>
+                <li key={a.id} id={'item-' + a.id} className={activeId === a.id ? 'on' : ''} onClick={() => setActiveId(a.id)} onFocus={() => setActiveId(a.id)}>
                   <span className="date-block" aria-hidden="true">
                     <small>{d.toLocaleDateString(lang, { weekday: 'short' })}</small>
                     <b>{d.getDate()}</b>

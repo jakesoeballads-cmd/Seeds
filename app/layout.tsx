@@ -50,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <I18nProvider lang={lang}>
+          <a className="skip-link" href="#isi">{t('skip')}</a>
           {!isSupabaseConfigured && <div className="notice">{t(supabaseConfigInvalid ? 'setup.invalid' : 'setup.notice')}</div>}
           <header className="topbar">
             <Link className="brand" href="/" aria-label={t('brand.label')}>
@@ -60,7 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <LangSelect />
           </header>
           <Sidebar />
-          <main className="container">{children}</main>
+          <main id="isi" tabIndex={-1} className="container">{children}</main>
           <TiltCards />
           <footer className="footer">
             <InstallApp />
