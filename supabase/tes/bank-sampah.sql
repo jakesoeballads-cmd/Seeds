@@ -1,5 +1,5 @@
 -- Dua akun: A (penyerang) dan B (korban).
-insert into auth.users (id, email) values ('aaaaaaaa-0000-0000-0000-000000000000', 'a@uji'), ('bbbbbbbb-0000-0000-0000-000000000000', 'b@uji');
+insert into auth.users (id, email) values ('aaaaaaaa-0000-0000-0000-000000000000', 'a@uji'), ('bbbbbbbb-0000-0000-0000-000000000000', 'b@uji') on conflict do nothing;
 
 
 -- B mengisi bukunya lewat aplikasi (role authenticated).
