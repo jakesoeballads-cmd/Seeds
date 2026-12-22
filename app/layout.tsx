@@ -68,6 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <span className="footer-links">
               <Link href="/privasi">{t('legal.privacy')}</Link>
               <Link href="/syarat">{t('legal.terms')}</Link>
+              <Link href="/masukan">{t('masukan.title')}</Link>
             </span>
           </footer>
         </I18nProvider>
