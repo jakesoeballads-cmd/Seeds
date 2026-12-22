@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "tes:rls": "bash supabase/tes/jalankan.sh"
   },
   "engines": {
     "node": ">=20"
