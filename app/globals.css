@@ -315,7 +315,7 @@ iframe.google-map { display: block; border: 0; }
   .bottom-nav a.home-logo .logo { display: block; height: 44px; width: auto; }
   .bottom-nav a .count-badge { position: absolute; top: 0; right: 10px; }
   .profile-head { flex-direction: column; align-items: center; text-align: center; }
-  .profile-head .row { justify-content: center; }
+  .profile-head .row, .profile-head .profile-entity, .profile-head .field-tags { justify-content: center; }
 }
 /* ───────────── Tahap 2: dompet & pembayaran ───────────── */
 .role-option[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
