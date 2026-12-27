@@ -54,7 +54,7 @@ export function LoanForm({ userId, members, settings }: { userId: string; member
       </label>
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('ko.loan.purpose')}
@@ -92,7 +92,7 @@ export function RepayForm({ userId, loanId, suggested }: { userId: string; loanI
       }}
     >
       <input aria-label={t('th.csv.amount')} type="number" inputMode="numeric" min={1} value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} required />
-      <input aria-label={t('bs.date')} type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+      <input aria-label={t('bs.date')} type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       <button className="btn small" disabled={busy || !(Number(v.amount) > 0)}>
         <Icon path={mdiCashCheck} /> {t('ko.loan.pay')}
       </button>

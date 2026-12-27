@@ -100,7 +100,7 @@ export function BookingForm({
         </label>
         <label>
           {t('wh.bk.date')}
-          <input type="date" value={v.date} onChange={(e) => set({ date: e.target.value })} required />
+          <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => set({ date: e.target.value })} required />
         </label>
         <label>
           {t('wh.bk.guest')}

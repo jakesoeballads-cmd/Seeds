@@ -49,7 +49,7 @@ export function UnitList({ userId, units, stats }: { userId: string; units: EtUn
         </label>
         <label>
           {t('et.unit.installed')}
-          <input type="date" value={v.installed} onChange={(e) => setV({ ...v, installed: e.target.value })} />
+          <input type="date" min="2000-01-01" max="2100-12-31" value={v.installed} onChange={(e) => setV({ ...v, installed: e.target.value })} />
         </label>
         <label>
           {t('et.unit.place')}

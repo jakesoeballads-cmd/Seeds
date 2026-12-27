@@ -80,7 +80,7 @@ export function ThriftForm({ userId }: { userId: string }) {
       </label>
       <label>
         {t('sr.th.dateIn')}
-        <input type="date" value={v.date_in} onChange={set('date_in')} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date_in} onChange={set('date_in')} required />
       </label>
       <label>
         {t('bs.note')}

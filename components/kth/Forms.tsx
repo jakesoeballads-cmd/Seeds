@@ -56,7 +56,7 @@ export function PlantingForm({ userId, plots }: { userId: string; plots: KtPlot[
       <PlotSelect plots={plots} value={v.plot} onChange={(plot) => setV({ ...v, plot })} />
       <label>
         {t('kb.plant.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <div className="full row rv-direction" aria-label={t('kt.plant.source')}>
         {KT_SOURCES.map((s) => (
@@ -107,7 +107,7 @@ export function CheckForm({ userId, p }: { userId: string; p: KtPlanting }) {
     >
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} min={p.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" max="2100-12-31" value={v.date} min={p.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('kt.check.alive')}
@@ -192,7 +192,7 @@ export function YieldForm({ userId, plots, members }: { userId: string; plots: K
       <PlotSelect plots={plots} value={v.plot} onChange={(plot) => setV({ ...v, plot })} />
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('kt.yield.amount')}
@@ -255,7 +255,7 @@ export function ActivityForm({ userId, plots }: { userId: string; plots: KtPlot[
       <PlotSelect plots={plots} value={v.plot} onChange={(plot) => setV({ ...v, plot })} />
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('kb.act.people')}

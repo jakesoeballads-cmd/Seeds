@@ -46,7 +46,7 @@ export function Lands({ userId, lands }: { userId: string; lands: OgLand[] }) {
         </label>
         <label>
           {t('og.land.start')}
-          <input type="date" value={v.start} onChange={(e) => setV({ ...v, start: e.target.value })} />
+          <input type="date" min="2000-01-01" max="2100-12-31" value={v.start} onChange={(e) => setV({ ...v, start: e.target.value })} />
         </label>
         <label>
           {t('og.land.location')}
@@ -110,7 +110,7 @@ function LandRow({ l }: { l: OgLand }) {
           </select>
         </td>
         <td>
-          <input aria-label={t('og.land.start')} type="date" value={v.start} onChange={(e) => setV({ ...v, start: e.target.value })} />
+          <input aria-label={t('og.land.start')} type="date" min="2000-01-01" max="2100-12-31" value={v.start} onChange={(e) => setV({ ...v, start: e.target.value })} />
           {months > 0 && <span className="muted small-print">{t('og.land.months', { n: months })}</span>}
         </td>
         <td>
@@ -184,11 +184,11 @@ export function Certs({ userId, certs }: { userId: string; certs: OgCert[] }) {
         </label>
         <label>
           {t('og.cert.issued')}
-          <input type="date" value={v.issued} onChange={(e) => setV({ ...v, issued: e.target.value })} />
+          <input type="date" min="2000-01-01" max="2100-12-31" value={v.issued} onChange={(e) => setV({ ...v, issued: e.target.value })} />
         </label>
         <label>
           {t('og.cert.expires')}
-          <input type="date" value={v.expires} min={v.issued || undefined} onChange={(e) => setV({ ...v, expires: e.target.value })} />
+          <input type="date" max="2100-12-31" value={v.expires} min={v.issued || undefined} onChange={(e) => setV({ ...v, expires: e.target.value })} />
         </label>
         <div className="full">
           <button className="btn" disabled={busy}>

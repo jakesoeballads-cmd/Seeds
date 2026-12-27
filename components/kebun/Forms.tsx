@@ -78,11 +78,11 @@ export function PlantingForm({ userId, plots }: { userId: string; plots: KbPlot[
       </label>
       <label>
         {t('kb.plant.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('kb.plant.expected')}
-        <input type="date" value={v.expected} min={v.date} onChange={(e) => setV({ ...v, expected: e.target.value })} />
+        <input type="date" max="2100-12-31" value={v.expected} min={v.date} onChange={(e) => setV({ ...v, expected: e.target.value })} />
       </label>
       <label>
         {t('bs.note')}
@@ -176,7 +176,7 @@ export function HarvestForm({ userId, plots, plantings, from }: { userId: string
       </label>
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <div className="full row rv-direction" aria-label={t('kb.harv.use')}>
         {HARVEST_USES.map((u) => (
@@ -262,7 +262,7 @@ export function ActivityForm({ userId, plots }: { userId: string; plots: KbPlot[
       )}
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('kb.act.people')}

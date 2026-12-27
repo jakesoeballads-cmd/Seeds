@@ -77,7 +77,7 @@ export function MoveForm({ userId, items, members, stock }: { userId: string; it
       </label>
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       {v.kind === 'setor' ? (
         <label>
@@ -163,11 +163,11 @@ export function LoanForm({ userId, items, members, stock }: { userId: string; it
       </label>
       <label>
         {t('lb.loan.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('lb.loan.due')}
-        <input type="date" value={v.due} min={v.date} onChange={(e) => setV({ ...v, due: e.target.value })} />
+        <input type="date" max="2100-12-31" value={v.due} min={v.date} onChange={(e) => setV({ ...v, due: e.target.value })} />
       </label>
       <label className="full">
         {t('bs.note')}
@@ -201,7 +201,7 @@ export function RepayForm({ userId, loan, left, unit }: { userId: string; loan: 
     >
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} min={loan.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" max="2100-12-31" value={v.date} min={loan.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('lb.repay.qty', { unit })}

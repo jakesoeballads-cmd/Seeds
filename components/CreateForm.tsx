@@ -216,7 +216,7 @@ export function CreateForm({ userId, defaultOrg, activity, admin = false }: { us
         )}
         <label>
           {t('f.date')}
-          <input name="date" type="date" required min={isoDay(activity ? 2 : 0)} defaultValue={activity?.date ?? isoDay(7)} />
+          <input name="date" type="date" max="2100-12-31" required min={isoDay(activity ? 2 : 0)} defaultValue={activity?.date ?? isoDay(7)} />
         </label>
         <label>
           {t('f.max')}

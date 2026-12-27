@@ -55,11 +55,11 @@ export function InForm({ userId, donors }: { userId: string; donors: FbDonor[] }
       <CategoryChips value={v.category} onChange={(category) => setV({ ...v, category })} />
       <label>
         {t('fb.in.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('fb.in.best')}
-        <input type="date" value={v.best} min={v.date} onChange={(e) => setV({ ...v, best: e.target.value })} />
+        <input type="date" max="2100-12-31" value={v.best} min={v.date} onChange={(e) => setV({ ...v, best: e.target.value })} />
       </label>
       <label className="full">
         {t('bs.note')}
@@ -151,7 +151,7 @@ export function OutForm({ userId, recipients, stock }: { userId: string; recipie
       )}
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label className={salur ? '' : 'full'}>
         {t('bs.note')}

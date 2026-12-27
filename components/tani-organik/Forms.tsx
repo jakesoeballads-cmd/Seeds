@@ -83,7 +83,7 @@ export function InputForm({ userId, lands }: { userId: string; lands: OgLand[] }
       <LandSelect lands={lands} value={v.land} onChange={(land) => setV({ ...v, land })} />
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('th.qty')}
@@ -173,7 +173,7 @@ export function LotForm({ userId, lands, codes }: { userId: string; lands: OgLan
       </label>
       <label>
         {t('og.lot.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('og.lot.code')}
@@ -238,7 +238,7 @@ export function SaleForm({ userId, lots, left, from }: { userId: string; lots: O
       </label>
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} min={lot?.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" max="2100-12-31" value={v.date} min={lot?.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         kg

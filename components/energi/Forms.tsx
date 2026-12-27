@@ -44,7 +44,7 @@ export function ReadingForm({ userId, units }: { userId: string; units: EtUnit[]
       </label>
       <label>
         {t('et.rd.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('et.rd.days')}
@@ -102,7 +102,7 @@ export function MaintForm({ userId, units }: { userId: string; units: EtUnit[] }
       </label>
       <label>
         {t('bs.date')}
-        <input type="date" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.date} onChange={(e) => setV({ ...v, date: e.target.value })} required />
       </label>
       <label>
         {t('et.mt.downtime')}

@@ -172,11 +172,11 @@ export function LoanForm({ userId, items, available, names }: { userId: string; 
       </label>
       <label>
         {t('rv.loan.out')}
-        <input type="date" value={v.out_date} onChange={(e) => setV({ ...v, out_date: e.target.value })} required />
+        <input type="date" min="2000-01-01" max="2100-12-31" value={v.out_date} onChange={(e) => setV({ ...v, out_date: e.target.value })} required />
       </label>
       <label>
         {t('rv.loan.due')}
-        <input type="date" value={v.due_date} min={v.out_date} onChange={(e) => setV({ ...v, due_date: e.target.value })} />
+        <input type="date" max="2100-12-31" value={v.due_date} min={v.out_date} onChange={(e) => setV({ ...v, due_date: e.target.value })} />
       </label>
       <label>
         {t('bs.note')}
