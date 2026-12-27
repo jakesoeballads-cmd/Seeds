@@ -37,6 +37,9 @@ export function makeFormat(lang: Lang) {
   const loc = LOCALES[lang];
   const num = (n: number, opts?: Intl.NumberFormatOptions) => new Intl.NumberFormat(loc, opts).format(n);
   const toDate = (d: string | Date) => (typeof d === 'string' ? new Date(d.length === 10 ? d + 'T00:00:00' : d) : d);
+  // Tanggal biasa (2026-10-10) tidak bergantung zona waktu. Timestamp (created_at) dibaca dalam WIB,
+  // supaya server (UTC) dan browser menampilkan hari yang sama dengan yang dialami pengguna di Indonesia.
+  const tz = (d: string | Date): Intl.DateTimeFormatOptions => (typeof d === 'string' && d.length > 10 ? { timeZone: 'Asia/Jakarta' } : {});
   const hm = (s?: string | null) => {
     if (!s) return '';
     const [h, m] = s.split(':').map(Number);
@@ -47,10 +50,10 @@ export function makeFormat(lang: Lang) {
     rp: (n: number) => 'Rp' + num(n),
     km: (n: number) => num(n, { maximumFractionDigits: 1 }),
     pct: (bps: number) => num(bps / 10000, { style: 'percent', maximumFractionDigits: 1 }),
-    date: (d: string | Date) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric' }).format(toDate(d)),
-    monthYear: (d: string | Date) => new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(toDate(d)),
+    date: (d: string | Date) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', ...tz(d) }).format(toDate(d)),
+    monthYear: (d: string | Date) => new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', ...tz(d) }).format(toDate(d)),
     longDate: (d: string | Date) =>
-      new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(toDate(d)),
+      new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', ...tz(d) }).format(toDate(d)),
     hm,
   };
 }
