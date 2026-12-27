@@ -2,6 +2,7 @@
   "doc.title": "Benih prototype",
   "proto": "Prototype with sample data. No login, payment or data is actually processed.",
   "brand.label": "Benih, home",
+  "skip": "Skip to content",
   "lang.label": "Language",
   "nav.explore": "Explore",
   "nav.dashboard": "Dashboard",
