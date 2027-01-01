@@ -1,6 +1,6 @@
 // Service worker Benih: hanya cadangan offline. Halaman tidak disimpan di cache supaya data
 // akun tidak tertinggal di perangkat; bila jaringan putus, tampilkan /offline.html.
-const CACHE = 'benih-v3';
+const CACHE = 'benih-v4';
 const OFFLINE = ['/offline.html', '/icon-192.png'];
 
 self.addEventListener('install', (e) => {
