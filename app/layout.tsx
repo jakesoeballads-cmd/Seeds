@@ -8,6 +8,8 @@ import { Sidebar } from '@/components/Sidebar';
 import { Logo } from '@/components/Logo';
 import { TiltCards } from '@/components/TiltCards';
 import { InstallApp } from '@/components/InstallApp';
+import { SplashScreen } from '@/components/SplashScreen';
+import { SPLASH_SCRIPT } from '@/lib/splash';
 import { getI18n } from '@/lib/i18n-server';
 import { isSupabaseConfigured, supabaseConfigInvalid } from '@/lib/supabase/config';
 
@@ -39,8 +41,11 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { lang, t } = await getI18n();
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
+        <noscript><style>{'#layar-pembuka{display:none}'}</style></noscript>
+        <link rel="preload" href="/video/layar-pembuka-poster.webp" as="image" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
@@ -51,6 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <I18nProvider lang={lang}>
+          <SplashScreen />
           <a className="skip-link" href="#isi">{t('skip')}</a>
           {!isSupabaseConfigured && <div className="notice">{t(supabaseConfigInvalid ? 'setup.invalid' : 'setup.notice')}</div>}
           <header className="topbar">

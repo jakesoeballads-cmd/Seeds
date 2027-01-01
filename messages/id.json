@@ -3,6 +3,7 @@
   "proto": "Prototipe dengan data contoh. Tidak ada login, pembayaran, atau data yang benar-benar diproses.",
   "brand.label": "Benih, beranda",
   "skip": "Langsung ke isi",
+  "splash.skip": "Lewati",
   "lang.label": "Bahasa",
   "nav.explore": "Jelajahi",
   "nav.dashboard": "Dashboard",
